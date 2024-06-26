@@ -92,7 +92,7 @@ namespace ERP6.Controllers
                         }
                     }
                 }
-
+                //test
                 //取得廠商資料
                 var vendorList = await _context.Vendor10.Select(x => new VendorList
                 {
