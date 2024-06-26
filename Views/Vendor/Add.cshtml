@@ -4,11 +4,8 @@
 
 @using Microsoft.AspNetCore.Http;
 @inject IHttpContextAccessor HttpContextAccessor
-@{
-    ViewData["Title"] = "Add";
-    //Layout = "~/Views/Shared/Layout.cshtml";
-    string UserAc = HttpContextAccessor.HttpContext.Session.GetString("UserAc");
-}
+@{ ViewData["Title"] = "Add";
+                string UserAc = HttpContextAccessor.HttpContext.Session.GetString("UserAc"); }
 <!DOCTYPE html>
 <html>
 <head>
@@ -61,12 +58,6 @@
                 </ul>
             </div>
             <div class="header-right">
-                <!-- add system -->
-                @*<div class="header-btn-add">
-                        <a href="">
-                            <i></i><span>新增系統</span>
-                        </a>
-                    </div>*@
                 <!-- user info -->
                 <div class="user-info">
                     <span>帳號名稱</span>
@@ -146,39 +137,6 @@
                             <li>
                                 <button class="tool-btn-leave"><span>離開</span></button>
                             </li>
-                            @*<li>
-                                    <button class="tool-btn-first"><span>首筆</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-prev"><span>前筆</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-next"><span>次筆</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-last"><span>末筆</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-add"><span>新增</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-edit"><span>修改</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-del"><span>刪除</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-search"><span>查詢</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-export"><span>匯出檔案</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-material"><span>相關資料</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-change"><span>編號變更</span></button>
-                                </li>*@
                         </ul>
                     </div>
                 </div>
@@ -194,11 +152,10 @@
                                 <div class="data-list">
                                     @foreach (var item in Model.vendorList)
                                     {
-                                        <div class="data-item">
-                                            <div class="f-1 ta-left">@item.VendorNo</div>
-                                            <div class="f-2 ta-left">@item.Vename</div>
-                                        </div>
-                                    }
+                        <div class="data-item">
+                            <div class="f-1 ta-left">@item.VendorNo</div>
+                            <div class="f-2 ta-left">@item.Vename</div>
+                        </div>}
                                 </div>
                             </div>
                         </div>
@@ -329,12 +286,6 @@
                                                             @Html.TextBoxFor(x => x.LineId)
                                                         </div>
                                                     </div>
-                                                    @*<div class="form-flex f-1">
-                                                            <div class="form-input">
-                                                                <label for="Email">E-mail</label>
-                                                                @Html.TextBoxFor(x => x.Email, new { type = "email" })
-                                                            </div>
-                                                        </div>*@
                                                     <div class="form-flex f-s">
                                                         <div class="form-input unit-percent">
                                                             <label for="">稅率</label>
@@ -382,12 +333,7 @@
                                                     <div class="form-flex f-1">
                                                         <div class="form-input">
                                                             <label for="">進價類別</label>
-                                                            <select name="PriceType" id="PriceType">
-                                                                <option value="">請選擇</option>
-                                                                <option value="進價一">進價一</option>
-                                                                <option value="進價二">進價二</option>
-                                                                <option value="進價三">進價三</option>
-                                                            </select>
+                                                            @Html.DropDownListFor(x => x.PriceType, Model.PriceTypeList, "請選擇")
                                                         </div>
                                                     </div>
                                                     <div class="form-flex f-s"></div>
@@ -413,59 +359,7 @@
                                                         <div class="form-flex f-s">
                                                             <div class="form-input">
                                                                 <label for="">付款銀行</label>
-                                                                <select name="Paybank" id="Paybank">
-                                                                    <option value="">請選擇</option>
-                                                                    <option value="台灣銀行">台灣銀行</option>
-                                                                    <option value="上海銀行">上海銀行</option>
-                                                                    <option value="板信銀行">板信銀行</option>
-                                                                    <option value="淡水信合社">淡水信合社</option>
-                                                                    <option value="中華郵政">中華郵政</option>
-                                                                    <option value="聯邦銀行">聯邦銀行</option>
-                                                                    <option value="遠東銀行">遠東銀行</option>
-                                                                    <option value="元大銀行">元大銀行</option>
-                                                                    <option value="玉山銀行">玉山銀行</option>
-                                                                    <option value="萬泰銀行">萬泰銀行</option>
-                                                                    <option value="華南銀行">華南銀行</option>
-                                                                    <option value="台新銀行">台新銀行</option>
-                                                                    <option value="大眾銀行">大眾銀行</option>
-                                                                    <option value="日盛銀行">日盛銀行</option>
-                                                                    <option value="安泰銀行">安泰銀行</option>
-                                                                    <option value="中國信託商業銀行">中國信託商業銀行</option>
-                                                                    <option value="永豐銀行">永豐銀行</option>
-                                                                    <option value="第一銀行">第一銀行</option>
-                                                                    <option value="合作金庫">合作金庫</option>
-                                                                    <option value="台灣中小銀行">台灣中小銀行</option>
-                                                                    <option value="台北富邦商業銀行">台北富邦商業銀行</option>
-                                                                    <option value="國泰世華商業銀行">國泰世華商業銀行</option>
-                                                                    <option value="土地銀行">土地銀行</option>
-                                                                    <option value="彰化銀行">彰化銀行</option>
-                                                                    <option value="兆豐商銀">兆豐商銀</option>
-                                                                    <option value="花旗(台灣)銀行">花旗(台灣)銀行</option>
-                                                                    <option value="渣打國際商銀">渣打國際商銀</option>
-                                                                    <option value="台中商銀">台中商銀</option>
-                                                                    <option value="京城商銀">京城商銀</option>
-                                                                    <option value="匯豐(台灣)銀行">匯豐(台灣)銀行</option>
-                                                                    <option value="大台北銀行">大台北銀行</option>
-                                                                    <option value="華泰商業銀行">華泰商業銀行</option>
-                                                                    <option value="台灣新光商銀">台灣新光商銀</option>
-                                                                    <option value="台北五信">台北五信</option>
-                                                                    <option value="台北九信">台北九信</option>
-                                                                    <option value="陽信銀行">陽信銀行</option>
-                                                                    <option value="基隆一信">基隆一信</option>
-                                                                    <option value="基隆二信">基隆二信</option>
-                                                                    <option value="淡水一信">淡水一信</option>
-                                                                    <option value="桃園農會">桃園農會</option>
-                                                                    <option value="大溪農會">大溪農會</option>
-                                                                    <option value="楊梅農會">楊梅農會</option>
-                                                                    <option value="大園農會">大園農會</option>
-                                                                    <option value="樹林農會">樹林農會</option>
-                                                                    <option value="鶯歌農會">鶯歌農會</option>
-                                                                    <option value="三峽農會">三峽農會</option>
-                                                                    <option value="八里農會">八里農會</option>
-                                                                    <option value="農會">農會</option>
-                                                                    <option value="信用合作社">信用合作社</option>
-                                                                    <option value="漁會">漁會</option>
-                                                                </select>
+                                                                @Html.DropDownListFor(x => x.Paybank, Model.BankList, "請選擇")
                                                             </div>
                                                         </div>
                                                     </div>

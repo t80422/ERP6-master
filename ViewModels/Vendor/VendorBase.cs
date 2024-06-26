@@ -1,0 +1,78 @@
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace ERP6.ViewModels.Vendor
+{
+    public class VendorBase
+    {
+        public List<SelectListItem> PriceTypeList { get; set; }
+        public List<SelectListItem> BankList { get; set; }
+
+        public VendorBase()
+        {
+            PriceTypeList = new List<SelectListItem>()
+            {
+                new SelectListItem{Text="進價一",Value="進價一"},
+                new SelectListItem{Text="進價二",Value="進價二"},
+                new SelectListItem{Text="進價三",Value="進價三"},
+            };
+
+            BankList = new List<SelectListItem>()
+            {
+                new SelectListItem{Text="臺灣銀行",Value="臺灣銀行"},
+                new SelectListItem{Text="上海銀行",Value="上海銀行"},
+                new SelectListItem{Text="板信銀行",Value="板信銀行"},
+                new SelectListItem{Text="淡水信合社",Value="淡水信合社"},
+                new SelectListItem{Text="中華郵政",Value="中華郵政"},
+                new SelectListItem{Text="聯邦銀行",Value="聯邦銀行"},
+                new SelectListItem{Text="遠東銀行",Value="遠東銀行"},
+                new SelectListItem{Text="元大銀行",Value="元大銀行"},
+                new SelectListItem{Text="玉山銀行",Value="玉山銀行"},
+                new SelectListItem{Text="萬泰銀行",Value="萬泰銀行"},
+                new SelectListItem{Text="華南銀行",Value="華南銀行"},
+                new SelectListItem{Text="台新銀行",Value="台新銀行"},
+                new SelectListItem{Text="大眾銀行",Value="大眾銀行"},
+                new SelectListItem{Text="日盛銀行",Value="日盛銀行"},
+                new SelectListItem{Text="安泰銀行",Value="安泰銀行"},
+                new SelectListItem{Text="中國信託商業銀行",Value="中國信託商業銀行"},
+                new SelectListItem{Text="永豐銀行",Value="永豐銀行"},
+                new SelectListItem{Text="第一銀行",Value="第一銀行"},
+                new SelectListItem{Text="合作金庫",Value="合作金庫"},
+                new SelectListItem{Text="台灣中小銀行",Value="台灣中小銀行"},
+                new SelectListItem{Text="台北富邦商業銀行",Value="台北富邦商業銀行"},
+                new SelectListItem{Text="國泰世華商業銀行",Value="國泰世華商業銀行"},
+                new SelectListItem{Text="土地銀行",Value="土地銀行"},
+                new SelectListItem{Text="彰化銀行",Value="彰化銀行"},
+                new SelectListItem{Text="兆豐商銀",Value="兆豐商銀"},
+                new SelectListItem{Text="花旗(台灣)銀行",Value="花旗(台灣)銀行"},
+                new SelectListItem{Text="渣打國際商銀",Value="渣打國際商銀"},
+                new SelectListItem{Text="台中商銀",Value="台中商銀"},
+                new SelectListItem{Text="京城商銀",Value="京城商銀"},
+                new SelectListItem{Text="匯豐(台灣)銀行",Value="匯豐(台灣)銀行"},
+                new SelectListItem{Text="大台北銀行",Value="大台北銀行"},
+                new SelectListItem{Text="華泰商業銀行",Value="華泰商業銀行"},
+                new SelectListItem{Text="台灣新光商銀",Value="台灣新光商銀"},
+                new SelectListItem{Text="台北五信",Value="台北五信"},
+                new SelectListItem{Text="台北九信",Value="台北九信"},
+                new SelectListItem{Text="陽信銀行",Value="陽信銀行"},
+                new SelectListItem{Text="基隆一信",Value="基隆一信"},
+                new SelectListItem{Text="基隆二信",Value="基隆二信"},
+                new SelectListItem{Text="淡水一信",Value="淡水一信"},
+                new SelectListItem{Text="桃園農會",Value="桃園農會"},
+                new SelectListItem{Text="大溪農會",Value="大溪農會"},
+                new SelectListItem{Text="楊梅農會",Value="楊梅農會"},
+                new SelectListItem{Text="大園農會",Value="大園農會"},
+                new SelectListItem{Text="樹林農會",Value="樹林農會"},
+                new SelectListItem{Text="鶯歌農會",Value="鶯歌農會"},
+                new SelectListItem{Text="三峽農會",Value="三峽農會"},
+                new SelectListItem{Text="八里農會",Value="八里農會"},
+                new SelectListItem{Text="農會",Value="農會"},
+                new SelectListItem{Text="信用合作社",Value="信用合作社"},
+                new SelectListItem{Text="漁會",Value="漁會"},
+            };
+        }
+    }
+}

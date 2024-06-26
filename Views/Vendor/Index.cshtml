@@ -1,14 +1,10 @@
 ﻿@model ERP6.ViewModels.Vendor.VendorIndexViewModel
-@using X.PagedList.Mvc.Core;
-@using X.PagedList;
 
 @using Microsoft.AspNetCore.Http;
 @inject IHttpContextAccessor HttpContextAccessor
-@{
-    ViewData["Title"] = "Index";
-    //Layout = "~/Views/Shared/Layout.cshtml";
-    string UserAc = HttpContextAccessor.HttpContext.Session.GetString("UserAc");
-}
+@{ ViewData["Title"] = "Index";
+    string UserAc = HttpContextAccessor.HttpContext.Session.GetString("UserAc"); }
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -61,12 +57,6 @@
                 </ul>
             </div>
             <div class="header-right">
-                <!-- add system -->
-                @*<div class="header-btn-add">
-                        <a href="">
-                            <i></i><span>新增系統</span>
-                        </a>
-                    </div>*@
                 <!-- user info -->
                 <div class="user-info">
                     <span>帳號名稱</span>
@@ -192,11 +182,10 @@
                                     <!-- example start -->
                                     @foreach (var item in Model.vendorList)
                                     {
-                                        <div class="data-item">
-                                            <div class="f-1 vendor ta-left">@item.VendorNo</div>
-                                            <div class="f-2 ta-left">@item.Vename</div>
-                                        </div>
-                                    }
+                        <div class="data-item">
+                            <div class="f-1 vendor ta-left">@item.VendorNo</div>
+                            <div class="f-2 ta-left">@item.Vename</div>
+                        </div>}
                                     <!-- example end -->
                                 </div>
                             </div>
@@ -204,7 +193,7 @@
                         <div class="container-col-2 fl-4">
                             @using (Html.BeginForm("Index", "Vendor", FormMethod.Post))
                             {
-                                @Html.HiddenFor(x => x.IsSearch)
+                @Html.HiddenFor(x => x.IsSearch)
                                 <div class="inside-wrap">
                                     <div class="inside-overflow">
                                         <div class="form-wrap">
@@ -329,12 +318,6 @@
                                                             @Html.TextBoxFor(x => x.LineId, new { @readonly = "readonly" })
                                                         </div>
                                                     </div>
-                                                    @*<div class="form-flex f-1">
-                                                        <div class="form-input">
-                                                            <label for="">E-mail</label>
-                                                            @Html.TextBoxFor(x => x.Email, new { @readonly = "readonly" })
-                                                        </div>
-                                                    </div>*@
                                                     <div class="form-flex f-s">
                                                         <div class="form-input unit-percent">
                                                             <label for="">稅率</label>
@@ -379,17 +362,14 @@
                                                             @Html.TextBoxFor(x => x.Product, new { @readonly = "readonly" })
                                                         </div>
                                                     </div>
+
                                                     <div class="form-flex f-1">
                                                         <div class="form-input">
                                                             <label for="">進價類別</label>
-                                                            <select name="PriceType" id="PriceType">
-                                                                <option value="">請選擇</option>
-                                                                <option value="進價一">進價一</option>
-                                                                <option value="進價二">進價二</option>
-                                                                <option value="進價三">進價三</option>
-                                                            </select>
+                                                            @Html.DropDownListFor(x => x.PriceType, Model.PriceTypeList, "請選擇", new { @disabled = "" })
                                                         </div>
                                                     </div>
+
                                                     <div class="form-flex f-s"></div>
                                                 </div>
                                             </div>
@@ -413,59 +393,7 @@
                                                         <div class="form-flex f-s">
                                                             <div class="form-input">
                                                                 <label for="">付款銀行</label>
-                                                                <select name="Paybank" id="Paybank">
-                                                                    <option value="">請選擇</option>
-                                                                    <option value="台灣銀行">台灣銀行</option>
-                                                                    <option value="上海銀行">上海銀行</option>
-                                                                    <option value="板信銀行">板信銀行</option>
-                                                                    <option value="淡水信合社">淡水信合社</option>
-                                                                    <option value="中華郵政">中華郵政</option>
-                                                                    <option value="聯邦銀行">聯邦銀行</option>
-                                                                    <option value="遠東銀行">遠東銀行</option>
-                                                                    <option value="元大銀行">元大銀行</option>
-                                                                    <option value="玉山銀行">玉山銀行</option>
-                                                                    <option value="萬泰銀行">萬泰銀行</option>
-                                                                    <option value="華南銀行">華南銀行</option>
-                                                                    <option value="台新銀行">台新銀行</option>
-                                                                    <option value="大眾銀行">大眾銀行</option>
-                                                                    <option value="日盛銀行">日盛銀行</option>
-                                                                    <option value="安泰銀行">安泰銀行</option>
-                                                                    <option value="中國信託商業銀行">中國信託商業銀行</option>
-                                                                    <option value="永豐銀行">永豐銀行</option>
-                                                                    <option value="第一銀行">第一銀行</option>
-                                                                    <option value="合作金庫">合作金庫</option>
-                                                                    <option value="台灣中小銀行">台灣中小銀行</option>
-                                                                    <option value="台北富邦商業銀行">台北富邦商業銀行</option>
-                                                                    <option value="國泰世華商業銀行">國泰世華商業銀行</option>
-                                                                    <option value="土地銀行">土地銀行</option>
-                                                                    <option value="彰化銀行">彰化銀行</option>
-                                                                    <option value="兆豐商銀">兆豐商銀</option>
-                                                                    <option value="花旗(台灣)銀行">花旗(台灣)銀行</option>
-                                                                    <option value="渣打國際商銀">渣打國際商銀</option>
-                                                                    <option value="台中商銀">台中商銀</option>
-                                                                    <option value="京城商銀">京城商銀</option>
-                                                                    <option value="匯豐(台灣)銀行">匯豐(台灣)銀行</option>
-                                                                    <option value="大台北銀行">大台北銀行</option>
-                                                                    <option value="華泰商業銀行">華泰商業銀行</option>
-                                                                    <option value="台灣新光商銀">台灣新光商銀</option>
-                                                                    <option value="台北五信">台北五信</option>
-                                                                    <option value="台北九信">台北九信</option>
-                                                                    <option value="陽信銀行">陽信銀行</option>
-                                                                    <option value="基隆一信">基隆一信</option>
-                                                                    <option value="基隆二信">基隆二信</option>
-                                                                    <option value="淡水一信">淡水一信</option>
-                                                                    <option value="桃園農會">桃園農會</option>
-                                                                    <option value="大溪農會">大溪農會</option>
-                                                                    <option value="楊梅農會">楊梅農會</option>
-                                                                    <option value="大園農會">大園農會</option>
-                                                                    <option value="樹林農會">樹林農會</option>
-                                                                    <option value="鶯歌農會">鶯歌農會</option>
-                                                                    <option value="三峽農會">三峽農會</option>
-                                                                    <option value="八里農會">八里農會</option>
-                                                                    <option value="農會">農會</option>
-                                                                    <option value="信用合作社">信用合作社</option>
-                                                                    <option value="漁會">漁會</option>
-                                                                </select>
+                                                                @Html.DropDownListFor(x => x.Paybank, Model.BankList, "請選擇", new { @disabled = "" })
                                                             </div>
                                                         </div>
                                                     </div>
@@ -513,181 +441,13 @@
                                             <button type="submit" class="btn-submit">確定</button>
                                         </div>
                                     </div>
-                                </div>
-                            }
+                                </div>}
                         </div>
                     </div>
                 </div>
             </div>
         </main>
-        <!-- popup -->
-        <!-- 會計科目-進項科目-視窗畫面  -->
-        <!--<div id="demo1" class="popup-wrap w-large h-large">
-            <button class="popup-close"></button>
-            <div class="popup-main">
-                <div class="p-filter-form">
-                    <div class="p-row">
-                        <div class="p-input">
-                            <label for="">會計科目</label>
-                            <div class="p-flex">
-                                <div class="f-1">
-                                    <input type="text" placeholder="起始值">
-                                </div>
-                                <span>-</span>
-                                <div class="f-1">
-                                    <input type="text" placeholder="終止值">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-row">
-                        <div class="p-input">
-                            <label for="">科目名稱</label>
-                            <div class="p-flex">
-                                <div class="f-1">
-                                    <input type="text">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-btn">
-                        <button class="btn-submit small">查詢</button>
-                        <button class="btn-clean">清除條件</button>
-                    </div>
-                </div>
-                <div class="p-list">
-                    <div class="p-head">
-                        <div class="f-1">
-                            <h2>會計科目</h2>
-                        </div>
-                        <div class="f-3">
-                            <h2><strong>科目名稱</strong></h2>
-                        </div>
-                    </div>
-                    <div class="p-list-ov">
-                        <div class="p-item">
-                            <div class="f-1">
-                                <span>0</span>
-                            </div>
-                            <div class="f-3">
-                                <span>庫存量=0</span>
-                            </div>
-                        </div>-->
-        <!-- example start -->
-        <!--<div class="p-item">
-            <div class="f-1">
-                <span>000</span>
-            </div>
-            <div class="f-3">
-                <span>費用開銷</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>00000000000000</span>
-            </div>
-            <div class="f-3">
-                <span>XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>0</span>
-            </div>
-            <div class="f-3">
-                <span>庫存量=0</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>0</span>
-            </div>
-            <div class="f-3">
-                <span>庫存量=0</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>0</span>
-            </div>
-            <div class="f-3">
-                <span>庫存量=0</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>0</span>
-            </div>
-            <div class="f-3">
-                <span>庫存量=0</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>0</span>
-            </div>
-            <div class="f-3">
-                <span>庫存量=0</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>0</span>
-            </div>
-            <div class="f-3">
-                <span>庫存量=0</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>0</span>
-            </div>
-            <div class="f-3">
-                <span>庫存量=0</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>0</span>
-            </div>
-            <div class="f-3">
-                <span>庫存量=0</span>
-            </div>
-        </div>
-        <div class="p-item">
-            <div class="f-1">
-                <span>0</span>
-            </div>
-            <div class="f-3">
-                <span>庫存量=0</span>
-            </div>
-        </div>-->
-        <!-- example end -->
-        <!--</div>
-                </div>
-                <div class="p-pages">
-                    <button class="btn-prev"></button>
-                    <ul>
-                        <li class="is-active">
-                            <a href="">1</a>
-                        </li>
-                        <li>
-                            <a href="">2</a>
-                        </li>
-                        <li>
-                            <a href="">3</a>
-                        </li>
-                        <li>
-                            <a href="">4</a>
-                        </li>
-                        <li>
-                            <a href="">5</a>
-                        </li>
-                    </ul>
-                    <button class="btn-next"></button>
-                </div>
-            </div>
-        </div>-->
+
         <!-- 編號變更 -->
         <div id="demo2" class="popup-wrap">
             <div class="popup-main">
@@ -1291,8 +1051,6 @@
 
                 $(".popup-wrap.check").removeClass("is-active");
                 $(".popup-overlay").removeClass("is-active");
-
-                        @*window.location.href = "@Url.Action("Search", "Vendor")";*@
                 });
         });
 

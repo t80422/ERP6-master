@@ -6,7 +6,6 @@
 @inject IHttpContextAccessor HttpContextAccessor
 @{
     ViewData["Title"] = "Edit";
-    //Layout = "~/Views/Shared/Layout.cshtml";
     string UserAc = HttpContextAccessor.HttpContext.Session.GetString("UserAc");
 }
 <!DOCTYPE html>
@@ -61,12 +60,6 @@
                 </ul>
             </div>
             <div class="header-right">
-                <!-- add system -->
-                @*<div class="header-btn-add">
-                        <a href="">
-                            <i></i><span>新增系統</span>
-                        </a>
-                    </div>*@
                 <!-- user info -->
                 <div class="user-info">
                     <span>帳號名稱</span>
@@ -146,39 +139,6 @@
                             <li>
                                 <button class="tool-btn-leave"><span>離開</span></button>
                             </li>
-                            @*<li>
-                                    <button class="tool-btn-first"><span>首筆</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-prev"><span>前筆</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-next"><span>次筆</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-last"><span>末筆</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-add"><span>新增</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-edit"><span>修改</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-del"><span>刪除</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-search"><span>查詢</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-export"><span>匯出檔案</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-material"><span>相關資料</span></button>
-                                </li>
-                                <li>
-                                    <button class="tool-btn-change"><span>編號變更</span></button>
-                                </li>*@
                         </ul>
                     </div>
                 </div>
@@ -321,12 +281,6 @@
                                                             @Html.TextBoxFor(x => x.LineId)
                                                         </div>
                                                     </div>
-                                                    @*<div class="form-flex f-1">
-                                                            <div class="form-input">
-                                                                <label for="">E-mail</label>
-                                                                @Html.TextBoxFor(x => x.Email)
-                                                            </div>
-                                                        </div>*@
                                                     <div class="form-flex f-s">
                                                         <div class="form-input unit-percent">
                                                             <label for="">稅率</label>
@@ -375,7 +329,7 @@
                                                         <div class="form-input">
                                                             <label for="">進價類別</label>
                                                             <div class="select">
-                                                                @Html.DropDownListFor(x => x.PriceType, ViewBag.PriceTypeList as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                                                                @Html.DropDownListFor(x => x.PriceType, Model.PriceTypeList,"請選擇")
                                                             </div>
                                                         </div>
                                                     </div>
@@ -403,7 +357,7 @@
                                                             <div class="form-input">
                                                                 <label for="">付款銀行</label>
                                                                 <div class="select">
-                                                                    @Html.DropDownListFor(x => x.Paybank, ViewBag.PayBankList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control" })
+                                                                    @Html.DropDownListFor(x => x.Paybank, Model.BankList, "請選擇")
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -822,7 +776,3 @@
     </script>
 </body>
 </html>
-
-
-
-

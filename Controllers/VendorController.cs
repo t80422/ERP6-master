@@ -97,8 +97,8 @@ namespace ERP6.Controllers
                 var vendorList = await _context.Vendor10.Select(x => new VendorList
                 {
                     VendorNo = x.VendorNo,
-                    Uniform = x.Uniform,
-                    Vename = x.Vename,
+                    Uniform = x.Uniform ?? "",
+                    Vename = x.Vename ?? "",
                     Company = x.Company,
                     Dlien = x.Dlien,
                     Invocomp = x.Invocomp,
@@ -418,19 +418,7 @@ namespace ERP6.Controllers
 
                 ViewBag.TaxTypeList = new SelectList(taxTypeList, "Value", "Text", vendorData.TaxType);
 
-                //進價類別
-                var priceTypeList = new List<SelectListItem>()
-                {
-                   new SelectListItem {Text="請選擇", Value="" },
-                   new SelectListItem {Text="零稅", Value="0" },
-                   new SelectListItem {Text="外加", Value="1" },
-                   new SelectListItem {Text="內含", Value="2" },
-                };
 
-                ViewBag.PriceTypeList = new SelectList(priceTypeList, "Value", "Text", vendorData.TaxType);
-
-                //付款銀行
-                ViewBag.PayBankList = new SelectList(_context.Phase20.Where(x => x.Whereuse == "付款銀行").ToList(), "Phase", "Phase", vendorData.Paybank);
 
                 #endregion
 
