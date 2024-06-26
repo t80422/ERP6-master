@@ -235,6 +235,15 @@ namespace ERP6.Controllers
             {
                 try
                 {
+                    //檢查是否重複新增
+                    var data = await _out3040Service.GetOut30ByIdAsync(vm.Out30.CoNo, vm.Out30.Paymonth);
+
+                    if (data != null)
+                    {
+                        ModelState.AddModelError("", "重複的客戶與結帳月份");
+                        return View(vm);
+                    }
+
                     await _out3040Service.AddAsync(vm);
                     return RedirectToAction("Index");
                 }
@@ -414,7 +423,7 @@ namespace ERP6.Controllers
             {
                 CustomerList = new SelectList(cusList, "Value", "Text"),
                 ProductList = new SelectList(prodList, "Value", "Text"),
-                PrintType="盤點表"
+                PrintType = "盤點表"
             };
             return View(vm);
         }
@@ -441,12 +450,12 @@ namespace ERP6.Controllers
             switch (vm.PrintType)
             {
                 case "盤點表":
-                     filteredData = await _out3040Service.GetConsignInventoryChecksDataAsync(vm);
+                    filteredData = await _out3040Service.GetConsignInventoryChecksDataAsync(vm);
                     return View("PrintConsignInventoryChecks", filteredData);
 
                 case "對帳表":
-                     filteredData = await _out3040Service.GetConsignReconciliationsAsync(vm);
-                    return View("PrintConsignReconciliations",filteredData);
+                    filteredData = await _out3040Service.GetConsignReconciliationsAsync(vm);
+                    return View("PrintConsignReconciliations", filteredData);
 
                 default:
                     return View(vm);

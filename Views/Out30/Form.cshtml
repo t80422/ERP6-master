@@ -7,7 +7,7 @@
                 <div class="inside-wrap">
                     <div class="inside-overflow">
                         @Html.AntiForgeryToken()
-                        @Html.ValidationSummary(true, "", new { @class = "text=danger" })
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                         <div class="form-wrap">
                             <div class="form-group">
                                 <div class="form-row">
@@ -221,7 +221,7 @@
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">折讓金額</label>
-                                            @Html.TextBoxFor(x => x.Out30.SubTot,new { @type="number"})
+                                            @Html.TextBoxFor(x => x.Out30.SubTot, new { @type = "number" })
                                         </div>
                                     </div>
 

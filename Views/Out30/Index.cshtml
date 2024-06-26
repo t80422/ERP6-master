@@ -38,11 +38,8 @@
                     <button class="tool-btn-search"><span>查詢</span></button>
                 </li>
                 <li>
-                    <button class="tool-btn-export" onclick="window.open('@Url.Action("Export")', '_blank')"><span>匯出檔案</span></button>
+                    <button class="tool-btn-export" onclick="window.location.href='@Url.Action("Export")'"><span>匯出檔案</span></button>
                 </li>
-                @*<li>
-                    <button class="tool-btn-change"><span>重新排序</span></button>
-                </li>*@
                 <li>
                     <button class="tool-btn-mcheckout" name="btnAccount" id="btnAccount"><span>過帳</span></button>
                 </li>
@@ -332,7 +329,7 @@
                     if (data.out40List != null && data.out40List.length > 0) {
                         $.each(data.out40List, function (i, v) {
                             $('.sticky').parent().append('<tr><td class="ta-center">' + v.partNo + '</td>' +
-                                '<td class= "ta-center" ><a href=' + "@Url.Action("Index", "Stock")/?PartNo=" + v.partNo + '>' + v.spec + '</a></td >' +
+                                '<td class= "ta-center" ><a href=' + "@Url.Action("Index", "Stock")/?PartNo=" + v.partNo + ' target="_blank">' + v.spec + '</a></td >' +
                                 '<td class= "ta-center" > ' + v.barcode + '</td >' +
                                 '<td class= "ta-center" > ' + v.unit + '</td >' +
                                 '<td class= "ta-center" > ' + v.taxType + '</td >' +

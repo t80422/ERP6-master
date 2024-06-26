@@ -1,90 +1,116 @@
 ﻿@model ERP6.ViewModels.Out30VMs.ExportVM
 @{ Layout = "/Views/Shared/STOLayout.cshtml";}
 
-<div class="container-inner">
-    <!-- top -->
-    <div class="top-wrap">
-        <!-- title -->
-        <div class="top-title">
-            <h2>CP212_寄賣庫存盤點表</h2>
-        </div>
-        <!-- Tool List-->
-        <div class="top-toollist">
-            <ul>
-                <li>
-                    <button class="tool-btn-print" onclick="document.getElementById('form').submit();"><span>列印</span></button>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <!-- Content -->
-    <div class="container-content">
-        <div class="container-column">
-            <div class="container-col-2">
-                <div class="inside-wrap">
-                    <div class="inside-overflow">
-                        <form id="form" method="post" action="@Url.Action("Export")">
-                            <div class="form-wrap">
-                                <div class="form-group">
-                                    <div class="form-row">
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label>客戶編號設定</label>
-                                                @Html.DropDownListFor(x => x.CusNo_Start, Model.CustomerList, "", new { @class = "easyui-combobox" })
-                                            </div>
+<!-- tabs -->
+@using (Html.BeginForm("Export", "Out30", FormMethod.Post, new { target = "_blank" }))
+{
+    <div class="container-tabs">
+        <div class="tabs-wrap">
+            <div class="tabs-nav">
+                <ul>
+                    <li class="tabs-item min-size is-active"><span>CP212_寄賣庫存盤點表</span></li>
+                </ul>
+            </div>
+            <div class="tabs-main">
+                <div class="tabs-content">
+                    <div class="tabs-filter-wrap">
 
-                                            <div class="form-input">
-                                                @Html.DropDownListFor(x => x.CusNo_End, Model.CustomerList, "", new { @class = "easyui-combobox" })
-                                            </div>
-                                        </div>
-
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label>產品編號設定</label>
-                                                @Html.DropDownListFor(x => x.ProductNo_Start, Model.ProductList, "", new { @class = "easyui-combobox" })
-                                            </div>
-
-                                            <div class="form-input">
-                                                @Html.DropDownListFor(x => x.ProductNo_End, Model.ProductList, "", new { @class = "easyui-combobox" })
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-row">
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label>寄賣庫存設定</label>
-                                                @Html.TextBoxFor(x => x.StockThreshold, new { @type = "number" })
-                                            </div>
-                                        </div>
-
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label>結帳月份設定</label>
-                                                @Html.TextBoxFor(x => x.BillingMonthStart, new { @type = "month" })
-                                            </div>
-
-                                            <div class="form-input">
-                                                @Html.TextBoxFor(x => x.BillingMonthEnd, new { @type = "month" })
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-row">
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label>列印類型</label>
-                                            </div>
-                                            @Html.RadioButtonFor(x => x.PrintType, "盤點表")盤點表
-                                            @Html.RadioButtonFor(x => x.PrintType, "對帳表")對帳表
-                                        </div>
-                                    </div>
+                        <div class="tabs-filter-input">
+                            <label>客戶編號</label>
+                            <div class="tabs-filter-row">
+                                <div class="option">
+                                    @Html.DropDownListFor(x => x.CusNo_Start, Model.CustomerList, "", new { @class = "easyui-combobox" })
+                                </div>
+                                <span></span>
+                                <div class="option">
+                                    @Html.DropDownListFor(x => x.CusNo_End, Model.CustomerList, "", new { @class = "easyui-combobox" })
                                 </div>
                             </div>
-                        </form>
+                            <!-- top-toollist -->
+                            <div class="top-toollist">
+                                <ul>
+                                    <li>
+                                        <button class="tool-btn-export"><span>匯出檔案</span></button>
+                                    </li>
+                                    <li>
+                                        <button class="tool-btn-leave" type="button" onclick="window.history.back();"><span>離開</span></button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="tabs-filter-input">
+                            <label>產品分類</label>
+                            <div class="tabs-filter-row">
+                                <div class="option">
+                                    @Html.DropDownListFor(x => x.ProductNo_Start, Model.ProductList, "", new { @class = "easyui-combobox" })
+                                </div>
+                                <span></span>
+                                <div class="option">
+                                    @Html.DropDownListFor(x => x.ProductNo_End, Model.ProductList, "", new { @class = "easyui-combobox" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tabs-filter-input">
+                            <label>寄賣庫存設定</label>
+                            <div class="tabs-filter-row">
+                                <div class="option">
+                                    @Html.TextBoxFor(x => x.StockThreshold, new { @type = "number" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tabs-filter-input">
+                            <label>結帳月份</label>
+                            <div class="tabs-filter-row">
+                                <div class="option">
+                                    @Html.TextBoxFor(x => x.BillingMonthStart, new { @type = "month" })
+                                </div>
+                                <span></span>
+                                <div class="option">
+                                    @Html.TextBoxFor(x => x.BillingMonthEnd, new { @type = "month" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tabs-filter-input">
+                            <label>列印類型</label>
+                            <div class="tabs-filter-row">
+                                <div class="radio">
+                                    @Html.RadioButtonFor(x => x.PrintType, "盤點表", new { id = "r1_1" })
+                                    <label for="r1_1">盤點表</label>
+                                </div>
+                                <div class="radio">
+                                    @Html.RadioButtonFor(x => x.PrintType, "對帳表", new { id = "r1_2" })
+                                    <label for="r1_2">對帳表</label>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+}
+
+<script>
+    // tabs
+    $(function () {
+        $(".tabs-item:first").addClass("is-active");
+        $(".tabs-content:first").addClass("is-active");
+        $(".tabs-item").click(function () {
+            $(this).addClass("is-active");
+            $(this).siblings().removeClass("is-active");
+            $(".tabs-content").siblings().removeClass("is-active");
+            $(".tabs-content").eq($(this).index()).addClass("is-active");
+        });
+
+        $('form').submit(function () {
+            setTimeout(function () {
+                $('.loading-wrap').hide();
+            }, 1000);
+            
+        })
+    });
+</script>
