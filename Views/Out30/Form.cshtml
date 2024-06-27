@@ -1,4 +1,5 @@
 ﻿@model ERP6.ViewModels.Out30VMs.Out30VM
+@Html.AntiForgeryToken()
 
 <div class="container-content">
     <div class="container-column">
@@ -6,9 +7,8 @@
             <form id="form" method="post">
                 <div class="inside-wrap">
                     <div class="inside-overflow">
-                        @Html.AntiForgeryToken()
-                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                         <div class="form-wrap">
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                             <div class="form-group">
                                 <div class="form-row">
                                     <div class="form-flex f-1">

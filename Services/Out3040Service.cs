@@ -4,6 +4,7 @@ using ERP6.Repositories.Customer;
 using ERP6.Repositories.Stock10Repository;
 using ERP6.ViewModels;
 using ERP6.ViewModels.Out30VMs;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -208,9 +209,23 @@ namespace ERP6.Services
 
                     transaction.Commit();
                 }
-                catch
+                catch (DbUpdateException ex)
                 {
                     transaction.Rollback();
+                    if (ex.InnerException != null && ex.InnerException.Message.Contains("Cannot insert duplicate key"))
+                    {
+                        throw new InvalidOperationException("輸入相同的品項");
+                    }
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    if (ex != null && ex.ToString().Contains("another instance with the same key value"))
+                    {
+                        throw new InvalidOperationException("輸入相同的品項");
+                    }
+
                     throw;
                 }
             }
