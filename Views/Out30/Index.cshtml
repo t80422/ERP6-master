@@ -405,23 +405,6 @@
             $('.sticky').nextAll('tr').empty();
         }
 
-        /*20240605*/
-        // 上方控制項控制
-        function ToolsControl(isAll) {
-            if (isAll) {
-                $('.top-toollist ul li').show();
-                $('.tool-btn-confirm').parent('li').hide();
-                $('.tool-btn-cancel').parent('li').hide();
-            }
-            else {
-                $('.top-toollist ul li').hide();
-                $('.tool-btn-confirm').parent('li').show();
-                $('.tool-btn-cancel').parent('li').show();
-            }
-        }
-
-        /*20240605*/
-
         // 首筆資料
         $('.tool-btn-first').on('click', function () {
             OpenReadonly()

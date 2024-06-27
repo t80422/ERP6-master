@@ -1,29 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using ERP6.Models;
+using ERP6.Services;
+using ERP6.ViewModels.Vendor;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using ERP6.Models;
-using Microsoft.AspNetCore.Http;
-using ERP6.ViewModels.Sales;
-using X.PagedList;
-using ERP6.ViewModels.Vendor;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
-using NPOI.SS.Util;
+using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using X.PagedList;
 
 namespace ERP6.Controllers
 {
     public class VendorController : Controller
     {
         private readonly EEPEF01Context _context;
+        private IVendorService _service;
 
-        public VendorController(EEPEF01Context context)
+        public VendorController(EEPEF01Context context, IVendorService service)
         {
             _context = context;
+            _service = service;
         }
 
         /// <summary>
