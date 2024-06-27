@@ -1,29 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using ERP6.Models;
+using ERP6.Services;
+using ERP6.ViewModels.Vendor;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using ERP6.Models;
-using Microsoft.AspNetCore.Http;
-using ERP6.ViewModels.Sales;
-using X.PagedList;
-using ERP6.ViewModels.Vendor;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
-using NPOI.SS.Util;
+using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using X.PagedList;
 
 namespace ERP6.Controllers
 {
     public class VendorController : Controller
     {
         private readonly EEPEF01Context _context;
+        private IVendorService _service;
 
-        public VendorController(EEPEF01Context context)
+        public VendorController(EEPEF01Context context, IVendorService service)
         {
             _context = context;
+            _service = service;
         }
 
         /// <summary>
@@ -92,13 +92,13 @@ namespace ERP6.Controllers
                         }
                     }
                 }
-
+                //test
                 //取得廠商資料
                 var vendorList = await _context.Vendor10.Select(x => new VendorList
                 {
                     VendorNo = x.VendorNo,
-                    Uniform = x.Uniform,
-                    Vename = x.Vename,
+                    Uniform = x.Uniform ?? "",
+                    Vename = x.Vename ?? "",
                     Company = x.Company,
                     Dlien = x.Dlien,
                     Invocomp = x.Invocomp,
@@ -418,19 +418,7 @@ namespace ERP6.Controllers
 
                 ViewBag.TaxTypeList = new SelectList(taxTypeList, "Value", "Text", vendorData.TaxType);
 
-                //進價類別
-                var priceTypeList = new List<SelectListItem>()
-                {
-                   new SelectListItem {Text="請選擇", Value="" },
-                   new SelectListItem {Text="零稅", Value="0" },
-                   new SelectListItem {Text="外加", Value="1" },
-                   new SelectListItem {Text="內含", Value="2" },
-                };
 
-                ViewBag.PriceTypeList = new SelectList(priceTypeList, "Value", "Text", vendorData.TaxType);
-
-                //付款銀行
-                ViewBag.PayBankList = new SelectList(_context.Phase20.Where(x => x.Whereuse == "付款銀行").ToList(), "Phase", "Phase", vendorData.Paybank);
 
                 #endregion
 

@@ -66,13 +66,21 @@ namespace ERP6
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
             // µù¥U¨ãÅéªº Repository
-            services.AddScoped<IOut30Rep, Out30Rep>();
-            services.AddScoped<IOut40Rep, Out40Rep>();
             services.AddScoped<IStock10Rep, Stock10Rep>();
             services.AddScoped<ICustomerRep, CustomerRep>();
+            services.AddScoped<IIn10Rep, In10Rep>();
+            services.AddScoped<IInVo10Rep, InVo10Rep>();
+            services.AddScoped<IIPay10Rep, IPay10Rep>();
+            services.AddScoped<IOut30Rep, Out30Rep>();
+            services.AddScoped<IOut40Rep, Out40Rep>();
+            services.AddScoped<IPCheck10Rep, PCheck10Rep>();
+            services.AddScoped<IPCheck30Rep, PCheck30Rep>();
+            services.AddScoped<IPur10Rep, Pur10Rep>();
+            services.AddScoped<IVendorRep, VendorRep>();
 
             // µù¥U Service
             services.AddScoped<IOut3040Service, Out3040Service>();
+            services.AddScoped<IVendorService, VendorService>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

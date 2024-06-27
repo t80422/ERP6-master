@@ -1,16 +1,16 @@
 // aside
-$(function(){
-    $(".aside-title").on("click", function(e){
-        if($(this).parent().has(".aside-link")) {
+$(function () {
+    $(".aside-title").on("click", function (e) {
+        if ($(this).parent().has(".aside-link")) {
             e.preventDefault();
         }
-        if(!$(this).hasClass("is-active")) {
+        if (!$(this).hasClass("is-active")) {
             $(".aside-link").slideUp();
             $(".aside-title").removeClass("is-active");
             $(this).next(".aside-link").slideDown();
             $(this).addClass("is-active");
         }
-        else if($(this).hasClass("is-active")) {
+        else if ($(this).hasClass("is-active")) {
             $(this).removeClass("is-active");
             $(this).next(".aside-link").slideUp();
         }
@@ -18,24 +18,54 @@ $(function(){
 });
 
 // popup
-$(function(){
-    $(".popup-close").on("click", function(e){
+$(function () {
+    $(".popup-close").on("click", function (e) {
         $(".popup-wrap").removeClass("is-active");
         $(".popup-overlay").removeClass("is-active");
     });
 
-    $(".btn-cancel").on("click", function(e){
+    $(".btn-cancel").on("click", function (e) {
         $(".popup-wrap").removeClass("is-active");
         $(".popup-overlay").removeClass("is-active");
     });
 });
 
-//解除唯讀
-function clearReadonly(container) {
-    const elements = container.querySelectorAll('input','select');
+//開啟唯讀
+function OpenReadonly() {
+    $('#Form input').attr('readonly', true);
+    $('#Form select').attr('disabled', true);
+    ToolsControl(true);
+}
 
-    elements.forEach(x => {
-        x.removeAttribute('readonly');
-        x.removeAttribute('disabled');
-    })
+//解除唯讀
+function CloseReadonly() {
+    $('#Form input').attr('readonly', false);
+    $('#Form select').attr('disabled', false);
+    ToolsControl(false);
+}
+
+//切換Tools
+function ToolsControl(isAll) {
+    if (isAll) {
+        $('.top-toollist ul li').show();
+        $('.tool-btn-confirm').parent('li').hide();
+        $('.tool-btn-cancel').parent('li').hide();
+    }
+    else {
+        $('.top-toollist ul li').hide();
+        $('.tool-btn-confirm').parent('li').show();
+        $('.tool-btn-cancel').parent('li').show();
+    }
+}
+
+//搜尋
+function Search() {
+    CloseReadonly();
+    ClearDatas();
+}
+
+//清空畫面
+function ClearDatas() {
+    $('#Form input').val('');
+    $('#Form select').prop('selectedIndex', 0);
 }
