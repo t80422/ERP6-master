@@ -124,9 +124,9 @@
     padding:0 40px;
 }
 
-.header-wrap.moai ~ .container-wrap .container-inner .top-wrap .top-toollist{
+/*.header-wrap.moai ~ .container-wrap .container-inner .top-wrap .top-toollist{
     right:40px;
-}
+}*/
 
 .pl-0{
     padding-left:0px !important;
@@ -364,4 +364,8 @@
 
 .header-wrap.moai ~ .container-wrap .container-inner .top-wrap .top-toollist {
     left: 347px;
+}
+
+.top-input.right{
+    right:40px;
 }

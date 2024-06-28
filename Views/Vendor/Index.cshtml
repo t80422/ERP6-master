@@ -1,9 +1,5 @@
 ﻿@model ERP6.ViewModels.Vendor.VendorIndexViewModel
-@using Microsoft.AspNetCore.Http;
-@inject IHttpContextAccessor HttpContextAccessor
 @{
-    ViewData["Title"] = "Index";
-    string UserAc = HttpContextAccessor.HttpContext.Session.GetString("UserAc");
     Layout = "/Views/Shared/STOLayout.cshtml";
 }
 
@@ -30,7 +26,7 @@
                     <button class="tool-btn-last"><span>末筆</span></button>
                 </li>
                 <li>
-                    <button class="tool-btn-add"><span>新增</span></button>
+                    <button class="tool-btn-add" onclick="window.location.href = '@Url.Action("Add", "Vendor")'"><span>新增</span></button>
                 </li>
                 <li>
                     <button class="tool-btn-edit"><span>修改</span></button>
@@ -315,16 +311,13 @@
                                                 <div class="form-input">
                                                     <label for="">進項科目</label>
                                                     <div class="option">
-                                                        @Html.DropDownListFor(x => x.Accno1, ViewBag.AccNoList as SelectList, "", new { @class = "easyui-combobox" })
+                                                        @Html.DropDownListFor(x => x.Accno1, ViewBag.AccNoList as SelectList, "", new { @class = "easyui-combobox", @readonly = "" })
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="btn-bottom">
-                                <button type="submit" class="btn-submit">確定</button>
                             </div>
                         </div>
                     </div>
@@ -361,28 +354,6 @@
                 el.scrollIntoView(true);
             }
         }
-    });
-
-    //新增資料
-    $('.tool-btn-add').on('click', function () {
-        $(".popup-wrap.check").addClass("is-active");
-        $(".popup-overlay").addClass("is-active");
-
-        //取消
-        $('.btn-cancel.small.check').on('click', function () {
-
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-        });
-
-        //確定
-        $('.btn-submit.small.check').on('click', function () {
-
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-
-            window.location.href = "@Url.Action("Add", "Vendor")";
-        });
     });
 
     //刪除資料
@@ -428,31 +399,14 @@
 
     //修改資料
     $('.tool-btn-edit').on('click', function () {
-        $(".popup-wrap.check").addClass("is-active");
-        $(".popup-overlay").addClass("is-active");
+        let editVendorNo = $("#VendorNo").val();
 
-        //取消
-        $('.btn-cancel.small.check').on('click', function () {
-
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-        });
-
-        //確定
-            $('.btn-submit.small.check').on('click', function () {
-
-                $(".popup-wrap.check").removeClass("is-active");
-                $(".popup-overlay").removeClass("is-active");
-
-                let editVendorNo = $("#VendorNo").val();
-
-                if (editVendorNo == '') {
-                    alert("找不到編輯資料!");
-                }
-                else {
-                    window.location.href = "@Url.Action("Edit", "Vendor")/?vendorNo=" + editVendorNo;
-                }
-            });
+        if (editVendorNo == '') {
+            alert("找不到編輯資料!");
+        }
+        else {
+            window.location.href = "@Url.Action("Edit", "Vendor")/?vendorNo=" + editVendorNo;
+        }
     });
 
     //首筆資料
@@ -476,37 +430,7 @@
                     data: { 'vendorNo': firstItem },
                     success: function (data) {
                         if (data != null) {
-                            //塞資料
-                            $("#VendorNo").val(data.vendorNo);
-                            $("#Uniform").val(data.uniform);
-                            $("#Vename").val(data.vename);
-                            $("#Company").val(data.company);
-                            $("#Dlien").val(data.dlien);
-                            $("#Invocomp").val(data.invocomp);
-                            $("#Payment").val(data.payment);
-
-                            $("#Tel1").val(data.tel1);
-                            $("#Boss").val(data.boss);
-                            $("#Fax").val(data.fax);
-                            $("#ChehkDay").val(data.chehkDay);
-                            $("#Tel2").val(data.tel2);
-                            $("#Sales").val(data.sales);
-                            $("#Mobile").val(data.mobile);
-
-                            $("#TaxType").val(data.taxType);
-                            $("#Email").val(data.email);
-                            $("#Taxrate").val(data.taxrate);
-                            $("#Invoaddr").val(data.invoaddr);
-                            $("#Ntus").val(data.ntus);
-                            $("#Factaddr").val(data.factaddr);
-                            $("#Discount").val(data.discount);
-
-                            $("#Product").val(data.product);
-                            $("#PriceType").val(data.priceType);
-                            $("#Payaccount").val(data.payaccount);
-                            $("#Paybank").val(data.paybank);
-                            $("#Www").val(data.www);
-                            $("#Memo").val(data.memo);
+                            FillData(data);
                         }
                         else {
                             alert("發生錯誤!");
@@ -547,37 +471,7 @@
                     data: { 'vendorNo': lastItem },
                     success: function (data) {
                         if (data != null) {
-                            //塞資料
-                            $("#VendorNo").val(data.vendorNo);
-                            $("#Uniform").val(data.uniform);
-                            $("#Vename").val(data.vename);
-                            $("#Company").val(data.company);
-                            $("#Dlien").val(data.dlien);
-                            $("#Invocomp").val(data.invocomp);
-                            $("#Payment").val(data.payment);
-
-                            $("#Tel1").val(data.tel1);
-                            $("#Boss").val(data.boss);
-                            $("#Fax").val(data.fax);
-                            $("#ChehkDay").val(data.chehkDay);
-                            $("#Tel2").val(data.tel2);
-                            $("#Sales").val(data.sales);
-                            $("#Mobile").val(data.mobile);
-
-                            $("#TaxType").val(data.taxType);
-                            $("#Email").val(data.email);
-                            $("#Taxrate").val(data.taxrate);
-                            $("#Invoaddr").val(data.invoaddr);
-                            $("#Ntus").val(data.ntus);
-                            $("#Factaddr").val(data.factaddr);
-                            $("#Discount").val(data.discount);
-
-                            $("#Product").val(data.product);
-                            $("#PriceType").val(data.priceType);
-                            $("#Payaccount").val(data.payaccount);
-                            $("#Paybank").val(data.paybank);
-                            $("#Www").val(data.www);
-                            $("#Memo").val(data.memo);
+                            FillData(data);
                         }
                         else {
                             alert("發生錯誤!");
@@ -621,37 +515,7 @@
             data: { 'vendorNo': nextClassValue },
             success: function (data) {
                 if (data != null) {
-                    //塞資料
-                    $("#VendorNo").val(data.vendorNo);
-                    $("#Uniform").val(data.uniform);
-                    $("#Vename").val(data.vename);
-                    $("#Company").val(data.company);
-                    $("#Dlien").val(data.dlien);
-                    $("#Invocomp").val(data.invocomp);
-                    $("#Payment").val(data.payment);
-
-                    $("#Tel1").val(data.tel1);
-                    $("#Boss").val(data.boss);
-                    $("#Fax").val(data.fax);
-                    $("#ChehkDay").val(data.chehkDay);
-                    $("#Tel2").val(data.tel2);
-                    $("#Sales").val(data.sales);
-                    $("#Mobile").val(data.mobile);
-
-                    $("#TaxType").val(data.taxType);
-                    $("#Email").val(data.email);
-                    $("#Taxrate").val(data.taxrate);
-                    $("#Invoaddr").val(data.invoaddr);
-                    $("#Ntus").val(data.ntus);
-                    $("#Factaddr").val(data.factaddr);
-                    $("#Discount").val(data.discount);
-
-                    $("#Product").val(data.product);
-                    $("#PriceType").val(data.priceType);
-                    $("#Payaccount").val(data.payaccount);
-                    $("#Paybank").val(data.paybank);
-                    $("#Www").val(data.www);
-                    $("#Memo").val(data.memo);
+                    FillData(data);
                 }
                 else {
                     alert("發生錯誤!");
@@ -693,37 +557,7 @@
             data: { 'vendorNo': prevClassValue },
             success: function (data) {
                 if (data != null) {
-                    //塞資料
-                    $("#VendorNo").val(data.vendorNo);
-                    $("#Uniform").val(data.uniform);
-                    $("#Vename").val(data.vename);
-                    $("#Company").val(data.company);
-                    $("#Dlien").val(data.dlien);
-                    $("#Invocomp").val(data.invocomp);
-                    $("#Payment").val(data.payment);
-
-                    $("#Tel1").val(data.tel1);
-                    $("#Boss").val(data.boss);
-                    $("#Fax").val(data.fax);
-                    $("#ChehkDay").val(data.chehkDay);
-                    $("#Tel2").val(data.tel2);
-                    $("#Sales").val(data.sales);
-                    $("#Mobile").val(data.mobile);
-
-                    $("#TaxType").val(data.taxType);
-                    $("#Email").val(data.email);
-                    $("#Taxrate").val(data.taxrate);
-                    $("#Invoaddr").val(data.invoaddr);
-                    $("#Ntus").val(data.ntus);
-                    $("#Factaddr").val(data.factaddr);
-                    $("#Discount").val(data.discount);
-
-                    $("#Product").val(data.product);
-                    $("#PriceType").val(data.priceType);
-                    $("#Payaccount").val(data.payaccount);
-                    $("#Paybank").val(data.paybank);
-                    $("#Www").val(data.www);
-                    $("#Memo").val(data.memo);
+                    FillData(data);
                 }
                 else {
                     alert("發生錯誤!");
@@ -753,37 +587,7 @@
                 data: { 'vendorNo': vendorNo },
                 success: function (data) {
                     if (data != null) {
-                        //塞資料
-                        $("#VendorNo").val(data.vendorNo);
-                        $("#Uniform").val(data.uniform);
-                        $("#Vename").val(data.vename);
-                        $("#Company").val(data.company);
-                        $("#Dlien").val(data.dlien);
-                        $("#Invocomp").val(data.invocomp);
-                        $("#Payment").val(data.payment);
-
-                        $("#Tel1").val(data.tel1);
-                        $("#Boss").val(data.boss);
-                        $("#Fax").val(data.fax);
-                        $("#ChehkDay").val(data.chehkDay);
-                        $("#Tel2").val(data.tel2);
-                        $("#Sales").val(data.sales);
-                        $("#Mobile").val(data.mobile);
-
-                        $("#TaxType").val(data.taxType);
-                        $("#Email").val(data.email);
-                        $("#Taxrate").val(data.taxrate);
-                        $("#Invoaddr").val(data.invoaddr);
-                        $("#Ntus").val(data.ntus);
-                        $("#Factaddr").val(data.factaddr);
-                        $("#Discount").val(data.discount);
-
-                        $("#Product").val(data.product);
-                        $("#PriceType").val(data.priceType);
-                        $("#Payaccount").val(data.payaccount);
-                        $("#Paybank").val(data.paybank);
-                        $("#Www").val(data.www);
-                        $("#Memo").val(data.memo);
+                        FillData(data);
                     }
                     else {
                         alert("發生錯誤!");
@@ -836,4 +640,41 @@
         $('#IsSearch').val(true);
         $('#Form').submit();
     })
+
+    function FillData(data) {
+        if (data) {
+            $("#VendorNo").val(data.vendorNo);
+            $("#Uniform").val(data.uniform);
+            $("#Vename").val(data.vename);
+            $("#Company").val(data.company);
+            $("#Dlien").val(data.dlien);
+            $("#Invocomp").val(data.invocomp);
+            $("#Payment").val(data.payment);
+
+            $("#Tel1").val(data.tel1);
+            $("#Boss").val(data.boss);
+            $("#Fax").val(data.fax);
+            $("#ChehkDay").val(data.chehkDay);
+            $("#Tel2").val(data.tel2);
+            $("#Sales").val(data.sales);
+            $("#Mobile").val(data.mobile);
+
+            $("#TaxType").val(data.taxType);
+            $("#Email").val(data.email);
+            $("#Taxrate").val(data.taxrate);
+            $("#Invoaddr").val(data.invoaddr);
+            $("#Ntus").val(data.ntus);
+            $("#Factaddr").val(data.factaddr);
+            $("#Discount").val(data.discount);
+
+            $("#Product").val(data.product);
+            $("#PriceType").val(data.priceType);
+            $("#Payaccount").val(data.payaccount);
+            $("#Paybank").val(data.paybank);
+            $("#Www").val(data.www);
+            $("#Memo").val(data.memo);
+            $('#Accno1').combobox('setValue', data.accno1);
+            $('#LineId').val(data.lineId);
+        }
+    }
 </script>

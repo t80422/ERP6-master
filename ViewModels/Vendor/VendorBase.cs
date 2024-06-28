@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using ERP6.Models;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,15 @@ namespace ERP6.ViewModels.Vendor
     {
         public List<SelectListItem> PriceTypeList { get; set; }
         public List<SelectListItem> BankList { get; set; }
+
+        /// <summary>
+        /// 結帳日選單
+        /// </summary>
+        public List<SelectListItem> AccountDayList { get; set; }
+
+        public List<SelectListItem> TaxTypeList { get; set; }
+
+        public SelectList Accno10List { get; set; }
 
         public VendorBase()
         {
@@ -72,6 +82,23 @@ namespace ERP6.ViewModels.Vendor
                 new SelectListItem{Text="農會",Value="農會"},
                 new SelectListItem{Text="信用合作社",Value="信用合作社"},
                 new SelectListItem{Text="漁會",Value="漁會"},
+            };
+
+            AccountDayList = new List<SelectListItem>()
+            {
+                new SelectListItem{Text="15",Value="15"},
+                new SelectListItem{Text="20",Value="20"},
+                new SelectListItem{Text="25",Value="25"},
+                new SelectListItem{Text="月底",Value="月底"},
+                new SelectListItem{Text="21",Value="21"},
+                new SelectListItem{Text="31",Value="31"},
+            };
+
+            TaxTypeList = new List<SelectListItem>()
+            {
+                new SelectListItem{Text="零稅",Value="0"},
+                new SelectListItem{Text="外加",Value="1"},
+                new SelectListItem{Text="內含",Value="2"},
             };
         }
     }

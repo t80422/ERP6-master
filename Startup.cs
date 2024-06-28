@@ -77,6 +77,7 @@ namespace ERP6
             services.AddScoped<IPCheck30Rep, PCheck30Rep>();
             services.AddScoped<IPur10Rep, Pur10Rep>();
             services.AddScoped<IVendorRep, VendorRep>();
+            services.AddScoped<IAccno10Rep, Accno10Rep>();
 
             // µù¥U Service
             services.AddScoped<IOut3040Service, Out3040Service>();

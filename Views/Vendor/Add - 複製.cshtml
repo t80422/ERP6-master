@@ -1,0 +1,337 @@
+﻿@model ERP6.ViewModels.Vendor.VendorAddViewModel
+@using Microsoft.AspNetCore.Http;
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    ViewData["Title"] = "Add";
+    string UserAc = HttpContextAccessor.HttpContext.Session.GetString("UserAc");
+    Layout = "/Views/Shared/STOLayout.cshtml";
+}
+
+<div class="container-inner">
+    <!-- top -->
+    <div class="top-wrap">
+        <!-- top-title -->
+        <div class="top-title">
+            <h2>C201_廠商基本資料檔</h2>
+        </div>
+        <!-- top-toollist -->
+        <div class="top-toollist">
+            <ul>
+                <li>
+                    <button class="tool-btn-confirm" type="submit" form="form"><span>確認</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-leave"><span>離開</span></button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- content -->
+    <div class="container-content">
+        <div class="container-column">
+            <div class="container-col-2 fl-4">
+                <form id="form" method="post">
+                    <div class="inside-wrap">
+                        <div class="inside-overflow">
+                            <div class="form-wrap">
+                                <div class="form-group">
+                                    <div class="form-row">
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label for="">廠商編號*</label>
+                                                @Html.TextBoxFor(x => x.VendorNo, new { required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label for="">統一編號*</label>
+                                                @Html.TextBoxFor(x => x.Uniform, new { required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">廠商簡稱*</label>
+                                                @Html.TextBoxFor(x => x.Vename, new { required = "required" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label for="">公司名稱</label>
+                                                @Html.TextBoxFor(x => x.Company)
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">結帳日期</label>
+                                                <select name="Dlien" id="Dlien">
+                                                    <option value="">請選擇</option>
+                                                    <option value="15">15</option>
+                                                    <option value="20">20</option>
+                                                    <option value="25">25</option>
+                                                    <option value="月底">月底</option>
+                                                    <option value="21">21</option>
+                                                    <option value="31">31</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label for="">發票抬頭</label>
+                                                @Html.TextBoxFor(x => x.Invocomp)
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">付款方式</label>
+                                                @Html.TextBoxFor(x => x.Payment)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">電話一*</label>
+                                                @Html.TextBoxFor(x => x.Tel1, new { required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">負責人*</label>
+                                                @Html.TextBoxFor(x => x.Boss, new { required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">傳真*</label>
+                                                @Html.TextBoxFor(x => x.Fax, new { required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">票期天數</label>
+                                                @Html.TextBoxFor(x => x.ChehkDay)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">電話二*</label>
+                                                @Html.TextBoxFor(x => x.Tel2, new { required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">聯絡人*</label>
+                                                @Html.TextBoxFor(x => x.Sales, new { required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">行動電話</label>
+                                                @Html.TextBoxFor(x => x.Mobile)
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">稅別</label>
+                                                <select name="TaxType" id="TaxType">
+                                                    <option value="">請選擇</option>
+                                                    <option value="0">零稅</option>
+                                                    <option value="1">外加</option>
+                                                    <option value="2">內含</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label for="">Line ID</label>
+                                                @Html.TextBoxFor(x => x.LineId)
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input unit-percent">
+                                                <label for="">稅率</label>
+                                                @Html.TextBoxFor(x => x.Taxrate)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label for="">通訊地址*</label>
+                                                @Html.TextBoxFor(x => x.Invoaddr, new { required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input">
+                                                <label for="">計價幣別</label>
+                                                <select name="ntus" id="ntus">
+                                                    <option value="NTD">NTD</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label for="">倉庫地址*</label>
+                                                @Html.TextBoxFor(x => x.Factaddr, new { required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s">
+                                            <div class="form-input unit-percent">
+                                                <label for="">折扣率</label>
+                                                @Html.TextBoxFor(x => x.Discount)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label for="">營業項目</label>
+                                                @Html.TextBoxFor(x => x.Product)
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label for="">進價類別</label>
+                                                @Html.DropDownListFor(x => x.PriceType, Model.PriceTypeList, "請選擇")
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-s"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tabs-wrap">
+                                <div class="tabs-nav">
+                                    <ul>
+                                        <li class="tabs-item min-size is-active">資料</li>
+                                        <li class="tabs-item min-size">會計科目</li>
+                                    </ul>
+                                </div>
+                                <div class="tabs-main">
+                                    <div class="tabs-content">
+                                        <div class="form-row">
+                                            <div class="form-flex f-1">
+                                                <div class="form-input">
+                                                    <label for="">付款帳號</label>
+                                                    @Html.TextBoxFor(x => x.Payaccount)
+                                                </div>
+                                            </div>
+                                            <div class="form-flex f-s">
+                                                <div class="form-input">
+                                                    <label for="">付款銀行</label>
+                                                    @Html.DropDownListFor(x => x.Paybank, Model.BankList, "請選擇")
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-flex f-1">
+                                                <div class="form-input">
+                                                    <label for="">電子郵件</label>
+                                                    @Html.TextBoxFor(x => x.Email, new { @type = "email" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-flex f-1">
+                                                <div class="form-input">
+                                                    <label for="">網址</label>
+                                                    @Html.TextBoxFor(x => x.Www)
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-flex f-1">
+                                                <div class="form-input">
+                                                    <label for="">備註</label>
+                                                    @Html.TextBoxFor(x => x.Memo)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tabs-content">
+                                        <div class="form-row">
+                                            <div class="form-flex f-1">
+                                                <div class="form-input">
+                                                    <label for="">進項科目</label>
+                                                    <div class="option">
+                                                        @Html.DropDownListFor(x => x.Accno1, ViewBag.AccNoList as SelectList, "", htmlAttributes: new { @class = "easyui-combobox" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    @*//確認
+    $('.tool-btn-confirm').on('click', function () {
+        var strEmail = $("#Email").val()
+
+        if (strEmail) {
+            let emailRule = /^\w+((-\w+)|(\.\w+))*\@@[A-Za-z0-9]+((\.|-)[A-Za-z0-9]+)*\.[A-Za-z]+$/;
+
+            if (strEmail.search(emailRule) == -1) {
+                alert("Email格式錯誤");
+                return;
+            }
+        }
+
+        $.ajax({
+            url: "@Url.Action("Add", "Vendor")",
+            type: 'POST',
+            success: function (data) {
+                if (data.isTrue) {
+                    alert("新增成功");
+
+                    let addVendorNo = data.vendorNo;
+
+                    window.location.href = "@Url.Action("Index", "Vendor")/?VendorNo=" + addVendorNo;
+
+                }
+                else {
+                    alert(data.errorMessage);
+                }
+            }
+        });
+
+        $(".popup-wrap.check").removeClass("is-active");
+        $(".popup-overlay").removeClass("is-active")
+
+    });*@
+
+    //離開
+    $(function () {
+        $(".tool-btn-leave").on('click', function () {
+            window.location.href = "@Url.Action("Index","Vendor")";
+        });
+    });
+
+    // tabs
+    $(function () {
+        $(".tabs-item:first").addClass("is-active");
+        $(".tabs-content:first").addClass("is-active");
+        $(".tabs-item").click(function () {
+            $(this).addClass("is-active");
+            $(this).siblings().removeClass("is-active");
+            $(".tabs-content").siblings().removeClass("is-active");
+            $(".tabs-content").eq($(this).index()).addClass("is-active");
+        });
+    });
+</script>

@@ -23,7 +23,7 @@ namespace ERP6.ViewModels.Vendor
         public string Uniform { get; set; }
         public string Invoaddr { get; set; }
         public string Factaddr { get; set; }
-        [EmailAddress]
+        [EmailAddress(ErrorMessage="請輸入有效的電子郵件地址")]
         public string Email { get; set; }
         public string Www { get; set; }
         public double? Prenotpay { get; set; }
