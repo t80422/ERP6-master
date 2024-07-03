@@ -1,0 +1,900 @@
+﻿@model ERP6.ViewModels.Out.AddViewModel
+@{Layout = "/Views/Shared/STOLayout.cshtml";}
+
+<div class="container-inner">
+    <!-- TOP -->
+    <div class="top-wrap">
+        <div class="top-title">
+            <h2>C209_出貨單資料建檔</h2>
+        </div>
+        <div class="top-toollist">
+            <ul>
+                <li>
+                    <button class="tool-btn-enter"><span>全品項輸入</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-confirm"><span>確認</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-cancel"><span>取消</span></button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="container-content">
+        <div class="container-column">
+            <!-- OUTLIST -->
+            <!-- OUTCONTAINER -->
+            <div class="container-col-2 fl-5">
+                @using (Html.BeginForm("Add", "Out", FormMethod.Post , new { id = "myForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    <div class="inside-wrap">
+                        <div class="inside-overflow">
+                            <div class="form-wrap">
+                                <div class="form-group">
+                                    <div class="form-row">
+                                        <div class="form-flex f-2">
+                                            <div class="form-input">
+                                                <label>客戶編號</label>
+                                                <div class="option">
+                                                    @Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox font-16"})
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-2">
+                                            <div class="form-input">
+                                                <label>建檔日期</label>
+                                                <div>
+                                                    @Html.TextBoxFor(x => x.KeyinDate, new { type = "date", @readonly = "readonly" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-2">
+                                            <div class="form-input">
+                                                <label>出貨日期</label>
+                                                @Html.TextBoxFor(x => x.OutDate, new { type = "date" })
+                                            </div>
+                                        </div>
+
+                                        <div class="form-flex f-2">
+                                            <div class="form-input">
+                                                <label>結帳日期</label>
+                                                @Html.DropDownListFor(x => x.Dlien, ViewBag.DlienList as IEnumerable<SelectListItem>, new { @class = "form-control" , @disabled = "disabled" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-2">
+                                            <div class="form-input">
+                                                <label>出貨單號</label>
+                                                @Html.TextBoxFor(x => x.OutNo, new { @readonly = "readonly", @placeholder = "系統自動生成" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label>出貨類別</label>
+                                                @Html.DropDownListFor(x => x.OutType, ViewBag.OutTypeList as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-1">
+                                            <div class="form-input">
+                                                <label>計價幣別</label>
+                                                <select name="Ntus" id="Ntus">
+                                                    <option value="NTD">NTD</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-2">
+                                            <div class="form-input">
+                                                <label>帳款月份</label>
+                                                @Html.TextBoxFor(x => x.Paymonth, new { type = "month" })
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-2">
+                                            <div class="form-input">
+                                                <label for="">備註</label>
+                                                <input id="Memo" name="Memo" class="easyui-combobox" />
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-2">
+                                            <div class="form-input">
+                                                <label for="">業務人員</label>
+                                                <input type="text" id="PeNo" class="easyui-combobox" name="PeNo" />
+                                            </div>
+                                        </div>
+                                        <div class="form-flex f-2">
+                                            <div class="form-input">
+                                                <label for="">司機人員</label>
+                                                <input type="text" id="DriveNo" class="easyui-combobox" name="DriveNo" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-link">
+                                    <button type="button" id="addItem" class="link-add">
+                                        <i></i><span>清單資料</span>
+                                    </button>
+                                </div>
+                                <!-- TABLE -->
+                                <div class="table2-wrap pad-t20 pad-b20 pad-r30 pad-l30">
+                                    <div class="table2-title">
+                                        <div class="tabs-item">明細資料</div>
+                                    </div>
+                                    <div class="table2-overflow h-auto minh-300">
+                                        <div class="table2-main">
+                                            <div class="tabs-content is-active">
+                                                <div class="table-width w-100pc">
+                                                    <table>
+                                                        <tr class="sticky">
+                                                            <th class="p-5 ta-center">
+                                                                <span>操作</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>序號</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>促銷</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>狀態</span>
+                                                            </th>
+                                                            <th class="p-21 ta-center">
+                                                                <span>產品編號</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>數量</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>單位</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>稅別</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>牌價</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>單價</span>
+                                                            </th>
+                                                            <th class="p-6 ta-center">
+                                                                <span>折扣率</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>金額</span>
+                                                            </th>
+                                                            <th class="p-7 ta-center">
+                                                                <span>建議售價</span>
+                                                            </th>
+                                                            <th class="p-6 ta-center">
+                                                                <span>庫存</span>
+                                                            </th>
+                                                            <th class="p-17 ta-center">
+                                                                <span>備註</span>
+                                                            </th>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label for="">應稅合計</label>
+                                            @Html.TextBoxFor(x => x.Total1, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label for="">稅額</label>
+                                            @Html.TextBoxFor(x => x.Total1, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label for="">免稅合計</label>
+                                            @Html.TextBoxFor(x => x.Total0, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label for="">金額總計</label>
+                                            @Html.TextBoxFor(x => x.Total, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            <label for="">已收金額</label>
+                                            @Html.TextBoxFor(x => x.YesGet)
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label for="">現金扣%</label>
+                                            <div class="flex">
+                                                <div class="fl-1">
+                                                    @Html.TextBoxFor(x => x.Discount, new { @class = "w-85pc inb"}) %
+                                                </div>
+                                                <div class="fl-1">
+                                                    @Html.TextBoxFor(x => x.CashDis, new { @readonly = "readonly" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label for="">折讓金額</label>
+                                            @Html.TextBoxFor(x => x.SubTot)
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            <label for="">未收金額</label>
+                                            @Html.TextBoxFor(x => x.NotGet, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label for="">建立人員</label>
+                                            @Html.TextBoxFor(x => x.Userid, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label for="">修改人員</label>
+                                            @Html.TextBoxFor(x => x.Editid, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label for="">重量合計</label>
+                                            @Html.TextBoxFor(x => x.Kg, new { @readonly = "readonly", @class = "w-90pc inb" }) kg
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            <label for="">過庫存</label>
+                                            @Html.TextBoxFor(x => x.StockPass, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-a">
+                                        <div class="form-input">
+                                            <label for="">結帳</label>
+                                            @Html.TextBoxFor(x => x.YnClose, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    
+</div>
+    <!-- 送出 -->
+    <script>
+        $('.tool-btn-confirm').click(function () {
+
+            if (!$('input[name="CoNo"]').val()) {
+                alert("請選擇客戶")
+                return;
+            }
+
+            $(".popup-wrap.check").addClass("is-active");
+            $(".popup-overlay").addClass("is-active");
+
+            $('.btn-cancel.small.check').off('click');
+            $('.btn-submit.small.check').off('click');
+            // 取消
+            $('.btn-cancel.small.check').on('click', function () {
+
+                $(".popup-wrap.check").removeClass("is-active");
+                $(".popup-overlay").removeClass("is-active");
+            });
+            // 確認
+            $('.btn-submit.small.check').on('click', function () {
+                if (!$('input[name="CoNo"]').val()) {
+                    alert("請輸入客戶");
+                    $(".popup-wrap.check").removeClass("is-active");
+                    $(".popup-overlay").removeClass("is-active");
+                } else {
+                    $('#myForm').submit()
+                }
+            })
+        })
+        // 取消
+        $('.tool-btn-cancel').click(function () {
+            window.location.href = '@Url.Action("Index","Out")';
+        })
+    </script>
+    <!-- 功能 -->
+    <script>
+        // 存放產品列表
+        var StocksArray;
+        // 存放預設出貨狀態
+        var OutType;
+        // 獲得所有產品
+        function GetStocks(CONO) {
+            $.ajax({
+                type: 'get',
+                url: "@Url.Action("AjaxStockForEasyUI", "Ajaxs")" + "?CoNo=" + CONO,
+                async: false,
+                dataType: 'json',
+                success: function (data) {
+                    StocksArray = JSON.parse(JSON.stringify(data));
+                },
+                error: function () {
+                    console.log(err)
+                    return;
+                }
+            });
+        }
+
+        // 更改結帳月份
+        function getPayMonth(dlien) {
+            var outDate = new Date($('#OutDate').val());
+            var day = outDate.getDate();
+            // 取得出貨年月
+            var outMonth = outDate.getFullYear() + "-" + (outDate.getMonth() + 1).toString().padStart(2, '0');
+            if (dlien != "月底" && dlien != "") {
+                var dday = parseInt(dlien)
+
+                // 結帳日期大於出貨日(這個月)
+                if (dday >= day) {
+                    $('#Paymonth').val(outMonth)
+                }
+                // 結帳日小於出貨日(下個月)
+                else {
+                    var newMonth = new Date((new Date(outMonth)).setMonth((new Date(outMonth)).getMonth() + 1))
+                    $('#Paymonth').val(newMonth.getFullYear() + "-" + (newMonth.getMonth() + 1).toString().padStart(2, '0'))
+                }
+
+            }
+            // 月底
+            else {
+                $('#Paymonth').val(outMonth)
+            }
+            //console.log($('#Paymonth').val())
+
+        }
+
+        /* 上方輸入框事件 */
+        $(function () {
+            OutType = $('#OutType').val();
+            //客戶資料
+            $('#CoNo').combobox({
+                url: "@Url.Action("AjaxCustomerForEasyUI", "Ajaxs")",
+                required: false,
+                valueField: 'id',
+                textField: 'text',
+                onSelect: async function (data) {
+                    if (data.id) {
+                        var CONO = data.id;
+                        $.ajax({
+                            url: "@Url.Action("AjaxGetLastOut","Ajaxs")",
+                            method: "GET",
+                            dataType: "JSON",
+                            data: { CoNo: data.id },
+                            success: function (res) {
+
+                                var data = JSON.parse(JSON.stringify(res));
+                                if (data) {
+                                    $("#Memo").combobox('setText', data != null ? data.memo : "");
+                                    $('#DriveNo').combobox('setValue', data != null ? data.driveNo : "");
+                                    $('#PeNo').combobox('setValue', data != null ? data.peNo : "");
+                                    $('#Discount').val(data != null ? data.discount : 0);
+                                    $('#Dlien').val(data != null ? data.dlien : "")
+                                    if (data.paymonth == "") {
+                                        getPayMonth(data.dlien)
+                                    } else {
+                                        $('#Paymonth').val(data.paymonth)
+                                    }
+                                }
+
+                            },
+                            error: function (err) {
+
+                                console.log(err)
+                                alert("發生錯誤")
+
+                            }
+                        })
+
+                        GetStocks(CONO);
+                    }
+
+                }
+            });
+            //備註資料
+            $('#Memo').combobox({
+                url: "@Url.Action("AjaxCustomerMemoForEasyUI", "Ajaxs")",
+                required: false,
+                valueField: 'id',
+                textField: 'text'
+            });
+            //業務人員
+            $('#PeNo').combobox({
+                url: "@Url.Action("AjaxSalesForEasyUI", "Ajaxs")",
+                required: false,
+                valueField: 'id',
+                textField: 'text'
+            });
+            //司機人員
+            $('#DriveNo').combobox({
+                url: "@Url.Action("AjaxDriveNoForEasyUI", "Ajaxs")",
+                required: false,
+                valueField: 'id',
+                textField: 'text'
+            });
+            // 折扣變動
+            $('#Discount').on('input', function () {
+                OutAmount();
+            })
+            // 已收變動
+            $('#YesGet').on('input', function () {
+                OutAmount();
+            })
+            // 折讓變動
+            $('#SubTot').on('input', function () {
+                OutAmount();
+            })
+            // 出貨日期變更結帳日期
+            $('#OutDate').on('change', function () {
+                getPayMonth($('#Dlien').val())
+            })
+
+            // 出貨狀態變更，明細欄位
+            $('#OutType').on('change', function (e) {
+                let detailsLength = $('.tabs-content tr:not(.sticky)').length
+                if (detailsLength > 0) {
+                    if (!confirm("下方明細將會清空，是否繼續")) {
+                        $(this).val(OutType)
+                        return false;
+                    }
+                }
+                $('.tabs-content tr:not(.sticky)').remove();
+                OutType = $(this).val()
+                ChangeTable($(this).val())
+            })
+        })
+
+        function ChangeTable(outType) {
+            var NewSticky = "";
+            if (outType == "1") {
+                NewSticky = '<th class="p-5 ta-center"><span>操作</span></th>' +
+                    '<th class="p-5 ta-center"><span>序號</span></th>' +
+                    '<th class="p-5 ta-center"><span>促銷</span></th>' +
+                    '<th class="p-5 ta-center"><span>狀態</span></th>' +
+                    '<th class="p-21 ta-center"><span>產品編號</span></th>' +
+                    '<th class="p-5 ta-center"><span>數量</span></th>' +
+                    '<th class="p-5 ta-center"><span>單位</span></th>' +
+                    '<th class="p-5 ta-center"><span>稅別</span></th>' +
+                    '<th class="p-5 ta-center"><span>牌價</span></th>' +
+                    '<th class="p-5 ta-center"><span>單價</span></th>' +
+                    '<th class="p-6 ta-center"><span>折扣率</span></th>' +
+                    '<th class="p-5 ta-center"><span>金額</span></th>' +
+                    '<th class="p-7 ta-center"><span>建議售價</span></th>' +
+                    '<th class="p-6 ta-center"><span>庫存</span></th>' +
+                    '<th class="p-17 ta-center"><span>備註</span></th>';
+            } else if (outType == "2") {
+                NewSticky = '<th class="p-5 ta-center"><span>操作</span></th>' +
+                    '<th class="p-5 ta-center"><span>序號</span></th>' +
+                    '<th class="p-5 ta-center"><span>促銷</span></th>' +
+                    '<th class="p-5 ta-center"><span>狀態</span></th>' +
+                    '<th class="p-21 ta-center"><span>產品編號</span></th>' +
+                    '<th class="p-5 ta-center"><span>破包退回</span></th>' +
+                    '<th class="p-5 ta-center"><span>過期退回</span></th>' +
+                    '<th class="p-5 ta-center"><span>良品入庫</span></th>' +
+                    '<th class="p-5 ta-center"><span>經銷退回</span></th>' +
+                    '<th class="p-5 ta-center"><span>單位</span></th>' +
+                    '<th class="p-5 ta-center"><span>稅別</span></th>' +
+                    '<th class="p-5 ta-center"><span>牌價</span></th>' +
+                    '<th class="p-5 ta-center"><span>單價</span></th>' +
+                    '<th class="p-6 ta-center"><span>折扣率</span></th>' +
+                    '<th class="p-5 ta-center"><span>金額</span></th>' +
+                    '<th class="p-17 ta-center"><span>備註</span></th>';
+            }
+            $('.tabs-content').find('.sticky').html(NewSticky);
+        }
+
+        // 按鈕觸發
+        $(function () {
+            // 新增明細
+            $('#addItem').click(async function () {
+                if (!$('input[name="CoNo"]').val()) {
+                    alert("請選擇客戶");
+                    return false;
+                }
+                if($('#OutType').val() == "1"){
+                    await AddDetail();
+                }else if($('#OutType').val() == "2"){
+                    await AddReturn();
+                }
+            })
+        })
+
+        // 全品項輸入
+        $(function () {
+            // 按鈕觸發
+            $('.tool-btn-enter').on('click', function () {
+                if (!$('input[name="CoNo"]').val()) {
+                    alert("請先選擇客戶");
+                    return false;
+                }
+                $('#demo1').addClass('is-active');
+                $('.popup-overlay').addClass('is-active');
+            })
+            // 點選品項勾選
+            $('#demo1 .p-list-ov .p-item').on('click', function () {
+                var Inpchecked = $(this).find('input[name="phaseItem"]').prop('checked');
+                $(this).find('input[name="phaseItem"]').prop('checked', !Inpchecked);
+
+                if ($('input[name="phaseItem"]:checked').length == $('input[name = "phaseItem"]').length) {
+                    $('#checkAll').prop('checked', true)
+                }
+                else {
+                    $('#checkAll').prop('checked', false)
+                }
+            })
+            // 全選
+            $('#checkAll').on('click', function () {
+                var Checked = $(this).prop('checked');
+                $('input[name="phaseItem"]').prop('checked', Checked);
+            })
+            // 清除條件
+            $('.phase20Clean').on('click', function () {
+                $('input[name="phaseItem"]').prop('checked', false);
+                $('#checkAll').prop('checked', false)
+            })
+            // 查詢
+            $('.phase20Search').on('click', async function () {
+                var phase20Data = [];
+                let CoNo = $('input[name="CoNo"]').val()
+                
+                if (!CoNo) {
+                    alert("請先選擇客戶");
+                    return false;
+                }
+
+                $('input[name="phaseItem"]:checked').each(function (i, v) {
+                    phase20Data.push($(this).val())
+                });
+
+                $('.loading-wrap').show();
+
+                $.ajax({
+                    url: "@Url.Action("SearchPhase20Data","Out")",
+                    data: { Phase20Data: phase20Data },
+                    type: 'POST',
+                    async: false,
+                })
+                // 加入明細
+                .then(
+                    async function (res) {
+                        var data = JSON.parse(JSON.stringify(res));
+                        for (var i = 0; i < data.length; i++) {
+                            if(OutType == "1"){
+                                await AddDetail();
+                            }else if(OutType == "2"){
+                                await AddReturn();
+                            }
+                        }
+                        return data;
+                    },
+                    function (err) {
+                        alert("發生錯誤");
+                        console.log(err);
+                    }
+                )
+                // 加入產品
+                .then(
+                    async function (data) {
+                        var dataLen = data.length;
+                        var totallen = $('.tabs-content tr').length;
+                        var i = 0;
+                        for await (let partNO of data) {
+                            $('.tabs-content tr:eq(' + (totallen - dataLen + i) + ')').find('input.easyui-combobox').combobox('setValue', partNO);
+                            i++;
+                        }
+                    },
+                    function (err) {
+                        console.log(err)
+                        alert("error")
+                    }
+                )
+                // 關閉視窗
+                .then(
+                    function (res) {
+                        $('.loading-wrap').hide();
+                        $('#demo1').removeClass('is-active');
+                        $('.popup-overlay').removeClass('is-active');
+                    }
+                )
+            })
+        })
+
+        // 新增"清單資料"列
+        async function AddDetail() {
+            var LastSerNo = ($('.tabs-content tr').last().find('input[name="out20SerNo"]')).length <= 0 ? 1 : parseInt($('.tabs-content tr').last().find('input[name="out20SerNo"]').val()) + 1;
+            var NewTR = '<tr>' +
+                '<td class="ta-center"><span class="delItem">X</span></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20SerNo" readonly="readonly"  value="' + LastSerNo + '"></td>' +
+                '<td class="ta-center"><div class="order-input-promot"><input type="checkbox" name="out20Sale"  value="' + LastSerNo + '"></div></td>' +
+                '<td class="ta-center"><div class="order-input-stat"><input type="checkbox" name="out20Status"><label></label></div></td>' +
+                '<td class="ta-center"><input class="table-inp easyui-combobox" type="text" name="out20PartNo"><input class="table-inp" type="hidden" name="out20Kg"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20Qty"></td>' +
+                '<td class="ta-center"><select class="table-inp" name="out20Unit">' +
+                '<option selected="true" value="">請選擇</option>';
+
+            var UnitList = "@ViewBag.UnitList";
+            var units = UnitList.split(',');
+            for (var i = 0; i < units.length; i++) {
+                if (units[i]) {
+                    NewTR = NewTR + '<option value="' + units[i] + '">' + units[i] + '</option>';
+                }
+            }
+            NewTR = NewTR + '</select></td > ' +
+                '<td class="ta-center"><select class="table-inp" name="out20Tax">' +
+                '<option selected="true" value="">請選擇</option>';
+
+            var TaxTypeList = "@ViewBag.TaxTypeList";
+            var taxs = TaxTypeList.split(',');
+            for (var i = 0; i < taxs.length; i++) {
+                if (taxs[i]) {
+                    NewTR = NewTR + '<option value="' + taxs[i] + '">' + taxs[i] + '</option>';
+                }
+            }
+            NewTR = NewTR + '</select></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20PPrice" readonly="readonly"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20Price"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20Discount"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20Amount" readonly="readonly"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20SPrice" readonly="readonly"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20IQty" readonly="readonly"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20Memo"></td>' +
+                '</tr>';
+
+            await $('.sticky').parent().append(NewTR);
+
+            let lastTR = $('.tabs-content tr:not(.sticky):last-child');
+
+            await giveCombobox(lastTR);
+
+            KendoCheckBox(lastTR.find('input[name="out20Sale"]'));
+
+            await giveAction(lastTR);
+
+            resetKeyDown();
+
+        }
+        // 新增退回列
+        async function AddReturn(){
+            var LastSerNo = ($('.tabs-content tr').last().find('input[name="out20SerNo"]')).length <= 0 ? 1 : parseInt($('.tabs-content tr').last().find('input[name="out20SerNo"]').val()) + 1;
+            var NewTR = '<tr>' +
+                '<td class="ta-center"><span class="delItem">X</span></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20SerNo" readonly="readonly"  value="' + LastSerNo + '"></td>' +
+                '<td class="ta-center"><div class="order-input-promot"><input type="checkbox" name="out20Sale"  value="' + LastSerNo + '"></div></td>' +
+                '<td class="ta-center"><div class="order-input-stat"><input type="checkbox" name="out20Status"><label></label></div></td>' +
+                '<td class="ta-center"><input class="table-inp easyui-combobox" type="text" name="out20PartNo"><input class="table-inp" type="hidden" name="out20Kg"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="hidden" name="out20Qty"><input class="table-inp" type="text" name="out20BQty"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20EQty"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20PQty"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20OQty"></td>' +
+                '<td class="ta-center"><select class="table-inp" name="out20Unit">' +
+                '<option selected="true" value="">請選擇</option>';
+
+            var UnitList = "@ViewBag.UnitList";
+            var units = UnitList.split(',');
+            for (var i = 0; i < units.length; i++) {
+                if (units[i]) {
+                    NewTR = NewTR + '<option value="' + units[i] + '">' + units[i] + '</option>';
+                }
+            }
+
+            NewTR = NewTR + '</select></td > ' +
+                '<td class="ta-center"><select class="table-inp" name="out20Tax">' +
+                '<option selected="true" value="">請選擇</option>';
+
+            var TaxTypeList = "@ViewBag.TaxTypeList";
+            var taxs = TaxTypeList.split(',');
+            for (var i = 0; i < taxs.length; i++) {
+                if (taxs[i]) {
+                    NewTR = NewTR + '<option value="' + taxs[i] + '">' + taxs[i] + '</option>';
+                }
+            }
+
+            NewTR = NewTR + '</select></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20PPrice" readonly="readonly"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20Price"><input class="table-inp" type="hidden" name="out20SPrice" readonly="readonly"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20Discount"></td>' +
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20Amount" readonly="readonly"></td>' +                
+                '<td class="ta-center"><input class="table-inp" type="text" name="out20Memo"><input class="table-inp" type="hidden" name="out20IQty" readonly="readonly"></td>' +
+                '</tr>';
+
+            await $('.sticky').parent().append(NewTR);
+
+            let lastTR = $('.tabs-content tr:not(.sticky):last-child');
+
+            await giveCombobox(lastTR);
+
+            KendoCheckBox(lastTR.find('input[name="out20Sale"]'));
+
+            await giveAction(lastTR);
+
+            resetKeyDown();
+        }
+        // 新增商品的Combobox
+        async function giveCombobox(lastTR) {
+            var CONO = $('input[name="CoNo"]').val()
+            await lastTR.find('input[name="out20PartNo"]').combobox({
+                data: StocksArray,
+                loadFilter: function (data) {
+                    return ComboboxData(data);
+                },
+                onSelect: async function (data) {
+                    lastTR.find('input[name="out20Sale"]').prop('checked', data.sales);
+                    lastTR.find('input[name="out20Status"]').prop('checked', data.status);
+                    lastTR.find('select[name="out20Unit"]').val(data.unit ?? "")
+                    lastTR.find('select[name="out20Tax"]').val(data.taxType ?? "")
+                    lastTR.find('input[name="out20PPrice"]').val()
+                    lastTR.find('input[name="out20Price"]').val()
+                    lastTR.find('input[name="out20Discount"]').val(data.discount ?? 0)
+                    lastTR.find('input[name="out20Amount"]').val()
+                    lastTR.find('input[name="out20SPrice"]').val()
+                    lastTR.find('input[name="out20IQty"]').val(data.stQty ?? "")
+                    lastTR.find('input[name="out20Memo"]').val(data.memo ?? "")
+                    lastTR.find('input[name="out20Kg"]').val(data.kg ?? 0)
+                    if (data.value && CONO) {
+                        await getPrice(CONO, data.value, lastTR)
+                    }
+                }
+            })
+        }
+        // 獲取商品價格
+        function getPrice(CONO, ID, TR) {
+            $.ajax({
+                url: "@Url.Action("AjaxStockForSelected","Ajaxs")",
+                method: 'GET',
+                async: false,
+                data: { CONO: CONO, PARTNO: ID }
+            })
+                .then(
+                    function (data) {
+                        var STOCKDATA = JSON.parse(JSON.stringify(data));
+                        TR.find('input[name="out20PPrice"]').val(STOCKDATA.PPrice)
+                        TR.find('input[name="out20Price"]').val(STOCKDATA.Price)
+                        TR.find('input[name="out20SPrice"]').val(STOCKDATA.SPrice)
+                        CalculateStockAmount(TR)
+                    },
+                    function (err) {
+                        alert("發生錯誤");
+                        console.log(err)
+                    }
+                )
+        }
+        // 計算商品金額
+        function CalculateStockAmount(getTR) {
+            getTR.find('input[name="out20Amount"]').val("");
+            var p = getTR.find('input[name="out20Price"]').val() ?? 0;
+            var q = getTR.find('input[name="out20Qty"]').val() ?? 0;
+            var d = getTR.find('input[name="out20Discount"]').val() ?? 0;
+            var a = 0;
+            a = MathRound(((p * q) * (100 - d)) / 100);
+            getTR.find('input[name="out20Amount"]').val(a);
+
+            OutAmount();
+        }
+        // 計算出貨單總金額
+        async function OutAmount() {
+            var total0 = 0;
+            var total1 = 0;
+            var total = 0;
+            var yesget = $('#YesGet').val() ?? 0;
+            var cashdis = 0;
+            var subtot = $('#SubTot').val() ?? 0;
+            var notget = 0;
+            var discount = $('#Discount').val() ?? 0;
+            var detaillist = $('.tabs-content tr:not(.sticky)');
+            var KG = 0;
+            detaillist.each(function (index) {
+                var amount = $(this).find('input[name="out20Amount"]').val() ? $(this).find('input[name="out20Amount"]').val() : 0;
+                var kk = $(this).find('input[name="out20Kg"]').val() ? $(this).find('input[name="out20Kg"]').val() : 0;
+                if ($(this).find('select[name="out20Tax"]').val() == "應稅") {
+                    total1 += parseFloat(amount) ?? 0;
+                } else {
+                    total0 += parseFloat(amount) ?? 0;
+                }
+                KG += parseFloat(kk) ?? 0;
+            });
+            total = total1 + total0;
+            cashdis = (total * discount) / 100;
+            notget = MathRound(total - yesget - cashdis - subtot);
+            $('#Total1').val(MathRound(total1));
+            $('#Total0').val(MathRound(total0));
+            $('#Total').val(MathRound(total));
+            $('#CashDis').val(MathRound(cashdis));
+            $('#NotGet').val(notget);
+            $('#Kg').val(MathRound(KG));
+        }
+        // 四捨五入
+        function MathRound(num) {
+            return Math.round(num * 100) / 100;
+        }
+        // 重置enter下個輸入框
+        function resetKeyDown() {
+            $('.tabs-content tr input').keydown(function (e) {
+                if (e.keyCode == 13) {
+                    var index = $('.tabs-content input:not([readonly]):visible:enabled').index(this);
+                    $('.tabs-content input:not([readonly]):visible:enabled:eq(' + (index + 1) + ')').focus();
+                    e.preventDefault();
+                }
+            })
+        }
+        // 將input 加入監聽事件
+        async function giveAction(lastTR) {
+            lastTR.find('input[name="out20Qty"]').on('input', function () {
+                CalculateStockAmount(lastTR)
+            });
+            lastTR.find('input[name="out20Price"]').on('input', function () {
+                CalculateStockAmount(lastTR)
+            });
+            lastTR.find('input[name="out20Discount"]').on('input', function () {
+                CalculateStockAmount(lastTR)
+            });
+            lastTR.find('.delItem').click(function () {
+                lastTR.remove();
+                OutAmount();
+            })
+            lastTR.find('input[name="out20BQty"]').on('input',function(){
+                ReturnAmount(lastTR)
+            })
+            lastTR.find('input[name="out20EQty"]').on('input',function(){
+                ReturnAmount(lastTR)
+            })
+            lastTR.find('input[name="out20PQty"]').on('input',function(){
+                ReturnAmount(lastTR)
+            })
+            lastTR.find('input[name="out20OQty"]').on('input',function(){
+                ReturnAmount(lastTR)
+            })
+        }
+        // 計算退回總數量
+        function ReturnAmount(TR){
+            var BQ = isNaN(parseInt(TR.find('input[name="out20BQty"]').val() ?? 0)) ? 0 : parseInt(TR.find('input[name="out20BQty"]').val())
+            var EQ = isNaN(parseInt(TR.find('input[name="out20EQty"]').val() ?? 0)) ? 0 : parseInt(TR.find('input[name="out20EQty"]').val())
+            var PQ = isNaN(parseInt(TR.find('input[name="out20PQty"]').val() ?? 0)) ? 0 : parseInt(TR.find('input[name="out20PQty"]').val())
+            var OQ = isNaN(parseInt(TR.find('input[name="out20OQty"]').val() ?? 0)) ? 0 : parseInt(TR.find('input[name="out20OQty"]').val())
+            TR.find('input[name="out20Qty"]').val(BQ+EQ+PQ+OQ)
+            CalculateStockAmount(TR)
+        }
+        // 轉換成combobox格式
+        function ComboboxData(data) {
+            return $.map(data, function (v) {
+                return {
+                    value: v.id,
+                    text: v.text,
+                    sales: v.sales,
+                    status: v.status,
+                    unit: v.unit,
+                    taxType: v.taxType,
+                    discount: v.discount,
+                    stQty: v.stQty,
+                    memo: v.memo,
+                    kg: v.kg,
+                    qty: v.qty
+                }
+            })
+        }
+
+    </script>

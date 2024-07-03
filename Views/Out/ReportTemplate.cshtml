@@ -1,0 +1,59 @@
+﻿@model ERP6.ViewModels.Out.ReportData
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雙切-24.1*14</title>
+    <link href="~/css/reportStyle.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="form-wrap">
+        <div class="form-area">
+            <div class="top-wrap">
+                <div></div>
+                <h2>@Model.CompanyName</h2>
+                <div>
+                    <p>地址：@Model.Address</p>
+                    <p class="tel">電話：<span>@Model.PhoneNumber</span></p>
+                </div>
+            </div>
+
+            <div class="form-table">
+                <div class="table">
+                    <table>
+                        <tr>
+                            <th>貨品代號</th>
+                            <th>產品名稱 ( 規格 )</th>
+                            <th>數量</th>
+                            <th>單位</th>
+                            <th>單 價</th>
+                            <th>折扣</th>
+                            <th>金 額</th>
+                            <th>參考售價</th>
+                            <th>稅</th>
+                            <th>備 註</th>
+                        </tr>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.PartNo</td>
+                                <td>@item.ProductName</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.Unit</td>
+                                <td>@item.Price.ToString("C")</td>
+                                <td>@item.Discount.ToString("P")</td>
+                                <td>@item.TotalAmount.ToString("C")</td>
+                                <td>@item.ReferencePrice.ToString("C")</td>
+                                <td>@item.Tax</td>
+                                <td class="notes">@item.Note</td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

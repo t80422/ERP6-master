@@ -1,0 +1,168 @@
+﻿@model ERP6.ViewModels.Out.BatchPrintVM
+@{
+    Layout = "/Views/Shared/STOLayout.cshtml";
+}
+
+<div class="form-wrap">
+    <h3>批次列印設定</h3>
+    @using (Html.BeginForm("BatchPrint", "Out", FormMethod.Post, new { id = "batchPrintForm", enctype = "multipart/form-data" }))
+    {
+        <div class="form-group" id="type">
+            <div class="form-row">
+                <label style="padding-right: 10px;">表單種類</label>
+
+                <div style="padding-right:10px;">
+                    @Html.RadioButtonFor(x => x.FormType, "1", new { id = "Out" })
+                    <label for="Out">出貨單</label>
+                </div>
+
+                <div>
+                    @Html.RadioButtonFor(x => x.FormType, "2", new { id = "Back" })
+                    <label for="Back">退貨單</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group" id="Customer">
+            <div class="form-row">
+                <div class="form-input">
+                    <label for="cusId">客戶</label>
+                    @Html.TextBoxFor(x => x.CusId, new { @class = "easyui-combobox" })
+                </div>                                                                                                                                                                                                                                               
+            </div>
+        </div>
+
+        <div class="form-group" id="Date">
+            <div class="form-row">
+                <div class="form-flex">
+                    <div class="form-input">
+                        <label for="startDate">起始日期</label>
+                        @Html.TextBoxFor(x => x.StartDate, new { @type = "date", @required = "required" })
+                    </div>
+                </div>
+
+                <div class="form-flex">
+                    <div class="form-input">
+                        <label for="endDate">終止日期</label>
+                        @Html.TextBoxFor(x => x.EndDate, new { @type = "date", @required = "required" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-row">
+                <div class="form-flex">
+                    <div class="form-input">
+                        <label for="startOutNo">起始單號</label>
+                        @Html.TextBoxFor(x => x.StartOrderNo)
+                    </div>
+                </div>
+
+                <div class="form-flex">
+                    <div class="form-input">
+                        <label for="endOutNo">終止單號</label>
+                        @Html.TextBoxFor(x => x.EndOrderNo)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-row">
+                <label style="padding-right: 10px;">稅務</label>
+
+                <div style="padding-right:10px;">
+                    @Html.CheckBoxFor(x => x.IsTaxIncluded)
+                    <label for="IsTaxIncluded">應稅</label>
+                </div>
+
+                <div>
+                    @Html.CheckBoxFor(x => x.IsTaxExcluded)
+                    <label for="IsTaxExcluded">未稅</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-row">
+                <label style="padding-right: 10px;">區域</label>
+                @for (int i = 0; i < Model.Salespersons.Count; i++)
+                {
+                    <div style="margin:0 10px 10px 0;">
+                        @Html.HiddenFor(x => Model.Salespersons[i].Id)
+                        @Html.CheckBoxFor(x => Model.Salespersons[i].IsChecked, new { id = "sales_" + Model.Salespersons[i].Id })
+                        @Html.Label("sales_" + Model.Salespersons[i].Id, Model.Salespersons[i].Name)
+                    </div>
+                }
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-cancel" onclick="location.href='@Url.Action("Index")'">取消</button>
+        <button type="submit" class="btn btn-confirm" id="confirmBatchPrint">確定</button>
+    }
+</div>
+
+<script>
+    $(function () {
+        //批次列印客戶列表
+        var formGroups = $('.form-group').not('#Customer').not('#Date').not('#type');
+
+        $('#CusId').combobox({
+            url: "@Url.Action("AjaxCustomerForEasyUI", "Ajaxs")",
+            required: false,
+            valueField: 'id',
+            textField: 'text',
+            onselect: function (record) {
+                if (record && record.id) {
+                    formGroups.hide();
+                }
+            },
+            onunselect: function () {
+                formGroups.show();
+            },
+            onChange: function (newValue) {
+                if (newValue) {
+                    formGroups.hide();
+                } else {
+                    formGroups.show();
+                }
+            }
+        });
+
+        //處理表單提交
+        $('#batchPrintForm').submit(function (e) {
+            e.preventDefault(); // 阻止表單的預設提交行為
+
+            $('.loading-wrap').show(); // 顯示加載動畫
+
+            $.ajax({
+                type: 'POST',
+                url: $(this).attr('action'),
+                data: new FormData(this),
+                contentType: false,
+                processData: false,
+                xhrFields: {
+                    responseType: 'blob' // 處理二進制數據流
+                }
+            }).done(function (response, status, xhr) {
+                // 處理成功情況，進行文件下載
+                var filename = xhr.getResponseHeader("Content-Disposition")?.split(';')[1].split('filename')[1].split('=')[1].trim();
+                var blob = new Blob([response], { type: 'application/pdf' });
+                var downloadUrl = URL.createObjectURL(blob);
+                var a = document.createElement("a");
+                a.href = downloadUrl;
+                a.download = filename || "BatchPrint.pdf";
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(downloadUrl);
+            }).fail(function (xhr, status, error) {
+                // 處理錯誤情況
+                alert("發生錯誤：" + error);
+            }).always(function () {
+                // 不論成功或失敗都會執行的代碼
+                $('.loading-wrap').hide(); // 隱藏加載動畫
+            });
+        });
+    })
+</script>
