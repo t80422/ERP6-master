@@ -709,8 +709,6 @@ namespace ERP6.Controllers
             if (data == null)
                 return Json(null);
 
-            //var aaa = data.Where(x => x.id == "91000").FirstOrDefault();
-
              return Json(data);
         }
 

@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace ERP6.ViewModels.Customer
 {
-    public class StockExportViewModel
+    public class CustomerExportVM
     {
         public string StartCoNo { get; set; }
 

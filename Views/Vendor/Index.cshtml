@@ -249,7 +249,7 @@
                                         <div class="form-flex f-1">
                                             <div class="form-input">
                                                 <label for="">進價類別</label>
-                                                @Html.DropDownListFor(x => x.PriceType, Model.PriceTypeList, "請選擇", new { @disabled = "" })
+                                                @Html.DropDownListFor(x => x.PriceType, Model.InPriceTypeList, "請選擇", new { @disabled = "" })
                                             </div>
                                         </div>
 
@@ -411,7 +411,7 @@
 
     //首筆資料
     $('.tool-btn-first').on('click', function () {
-        ClearDatas();
+        ClearInputs();
         //先清空錨點
         let firstDataItem = $('.data-item.active');
 
@@ -447,7 +447,7 @@
 
     //末筆資料
     $('.tool-btn-last').on('click', function () {
-        ClearDatas();
+        ClearInputs();
         //先清空錨點
         let lastDataItem = $('.data-item.active');
 
@@ -488,7 +488,7 @@
 
     //下一筆資料
     $(".tool-btn-next").on('click', function () {
-        ClearDatas();
+        ClearInputs();
         if ($('.data-item.active').length == 0) {
             alert("請選擇起始資料");
 
@@ -530,7 +530,7 @@
 
     //上一筆資料
     $(".tool-btn-prev").on('click', function () {
-        ClearDatas();
+        ClearInputs();
         if ($('.data-item.active').length == 0) {
             alert("請選擇起始資料");
 
@@ -573,7 +573,7 @@
     //找出廠商資料
     $('.data-item').each(function (i, v) {
         $(this).on('click', function () {
-            ClearDatas();
+            ClearInputs();
             $('.data-item').each(function (i, v) {
                 $(this).removeClass('active');
             });

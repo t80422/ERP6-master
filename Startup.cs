@@ -1,6 +1,5 @@
 using ERP6.Models;
 using ERP6.Repositories;
-using ERP6.Repositories.Customer;
 using ERP6.Repositories.Stock10Repository;
 using ERP6.Services;
 using Microsoft.AspNetCore.Builder;
@@ -78,10 +77,14 @@ namespace ERP6
             services.AddScoped<IPur10Rep, Pur10Rep>();
             services.AddScoped<IVendorRep, VendorRep>();
             services.AddScoped<IAccno10Rep, Accno10Rep>();
+            services.AddScoped<IPepo10Rep, PePo10Rep>();
+            services.AddScoped<IAreaRep, AreaRep>();
+            services.AddScoped<IPriceTypeRep, PriceTypeRep>();
 
             // µù¥U Service
             services.AddScoped<IOut3040Service, Out3040Service>();
             services.AddScoped<IVendorService, VendorService>();
+            services.AddScoped<ICustomerService, CustomerService>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

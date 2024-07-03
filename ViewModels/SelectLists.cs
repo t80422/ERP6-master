@@ -5,25 +5,50 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace ERP6.ViewModels.Vendor
+namespace ERP6.ViewModels
 {
-    public class VendorBase
+    public class SelectLists
     {
-        public List<SelectListItem> PriceTypeList { get; set; }
+        /// <summary>
+        /// 售價類別選單
+        /// </summary>
+        public List<SelectListItem> InPriceTypeList { get; set; }
+
+        /// <summary>
+        /// 銀行選單
+        /// </summary>
         public List<SelectListItem> BankList { get; set; }
 
         /// <summary>
         /// 結帳日選單
         /// </summary>
-        public List<SelectListItem> AccountDayList { get; set; }
+        public List<SelectListItem> DlienList { get; set; }
 
+        /// <summary>
+        /// 稅別選單
+        /// </summary>
         public List<SelectListItem> TaxTypeList { get; set; }
+
+        /// <summary>
+        /// 客戶類別選單
+        /// </summary>
+        public List<SelectListItem> CusTypeList { get; set; }
+
+        /// <summary>
+        /// 單價列印選單
+        /// </summary>
+        public List<SelectListItem> PrintPriceList { get; set; }
+
+        /// <summary>
+        /// 幣別選單
+        /// </summary>
+        public List<SelectListItem> NtusList { get; set; }
 
         public SelectList Accno10List { get; set; }
 
-        public VendorBase()
+        public SelectLists()
         {
-            PriceTypeList = new List<SelectListItem>()
+            InPriceTypeList = new List<SelectListItem>()
             {
                 new SelectListItem{Text="進價一",Value="進價一"},
                 new SelectListItem{Text="進價二",Value="進價二"},
@@ -84,7 +109,7 @@ namespace ERP6.ViewModels.Vendor
                 new SelectListItem{Text="漁會",Value="漁會"},
             };
 
-            AccountDayList = new List<SelectListItem>()
+            DlienList = new List<SelectListItem>()
             {
                 new SelectListItem{Text="15",Value="15"},
                 new SelectListItem{Text="20",Value="20"},
@@ -99,6 +124,23 @@ namespace ERP6.ViewModels.Vendor
                 new SelectListItem{Text="零稅",Value="0"},
                 new SelectListItem{Text="外加",Value="1"},
                 new SelectListItem{Text="內含",Value="2"},
+            };
+
+            CusTypeList = new List<SelectListItem>()
+            {
+                new SelectListItem{Text="銷付",Value="1"},
+                new SelectListItem{Text="進付",Value="2"},
+            };
+
+            PrintPriceList = new List<SelectListItem>()
+            {
+                new SelectListItem{Text="是",Value="Y"},
+                new SelectListItem{Text="否",Value="N"},
+            };
+
+            NtusList = new List<SelectListItem>()
+            {
+                new SelectListItem{Text="NTD",Value="NTD"},
             };
         }
     }

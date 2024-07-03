@@ -3,7 +3,7 @@ using X.PagedList;
 
 namespace ERP6.ViewModels.Vendor
 {
-    public class VendorIndexViewModel:VendorBase
+    public class VendorIndexViewModel:SelectLists
     {
         public string VendorNo { get; set; }
         public string Vename { get; set; }

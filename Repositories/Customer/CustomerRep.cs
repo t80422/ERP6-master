@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace ERP6.Repositories.Customer
+namespace ERP6.Repositories
 {
     public class CustomerRep:Repository<Cstm10>,ICustomerRep
     {

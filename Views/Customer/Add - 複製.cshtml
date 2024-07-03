@@ -1,0 +1,6 @@
+﻿@model ERP6.ViewModels.Customer.CustomerFormVM
+
+@{ Layout = "~/Views/Shared/STOLayout.cshtml";
+                ViewData["Title"] = "新增"; }
+
+@await Html.PartialAsync("Form", Model)

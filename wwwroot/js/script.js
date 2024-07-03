@@ -61,11 +61,23 @@ function ToolsControl(isAll) {
 //搜尋
 function Search() {
     CloseReadonly();
-    ClearDatas();
+    ClearInputs();
 }
 
 //清空畫面
-function ClearDatas() {
+function ClearInputs() {
     $('#Form input').val('');
     $('#Form select').prop('selectedIndex', 0);
 }
+
+// tabs
+$(function () {
+    $(".tabs-item:first").addClass("is-active");
+    $(".tabs-content:first").addClass("is-active");
+    $(".tabs-item").click(function () {
+        $(this).addClass("is-active");
+        $(this).siblings().removeClass("is-active");
+        $(".tabs-content").siblings().removeClass("is-active");
+        $(".tabs-content").eq($(this).index()).addClass("is-active");
+    });
+});

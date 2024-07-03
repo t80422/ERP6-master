@@ -24,10 +24,10 @@
                     <button class="tool-btn-last"><span>末筆</span></button>
                 </li>
                 <li>
-                    <button class="tool-btn-add"><span>新增</span></button>
+                    <button class="tool-btn-add" onclick="window.location.href = '@Url.Action("Add")'"><span>新增</span></button>
                 </li>
                 <li>
-                    <button class="tool-btn-edit"><span>修改</span></button>
+                    <button class="tool-btn-edit" type="button"><span>修改</span></button>
                 </li>
                 <li>
                     <button class="tool-btn-del"><span>刪除</span></button>
@@ -41,21 +41,12 @@
                 <li>
                     <button class="tool-btn-material"><span>相關資料</span></button>
                 </li>
-                <li>
-                    <button class="tool-btn-change"><span>編號變更</span></button>
-                </li>
                 <li style="display:none;">
-                    <button class="tool-btn-confirm"><span>確認</span></button>
+                    <button class="tool-btn-confirm" type="submit" form="Form"><span>確認</span></button>
                 </li>
                 <li style="display:none;">
                     <button class="tool-btn-cancel"><span>取消</span></button>
                 </li>
-                @if (Model.Back)
-                {
-                    <li>
-                        <button class="tool-btn-leave"><span>離開</span></button>
-                    </li>
-                }
             </ul>
         </div>
     </div>
@@ -83,10 +74,10 @@
             </div>
             <!-- CONTAINER -->
             <div class="container-col-2 fl-5">
-                @using (Html.BeginForm("Index", "Customer", FormMethod.Post , new { @id="myForm"}))
+                @using (Html.BeginForm("Index", "Customer", FormMethod.Post, new { @id = "Form" }))
                 {
                     @Html.HiddenFor(x => x.IsSearch)
-                    @Html.HiddenFor(x=>x.Back)
+                    @Html.HiddenFor(x => x.Back)
                     <div class="inside-wrap">
                         <div class="inside-overflow">
                             <div class="form-wrap">
@@ -108,7 +99,7 @@
                                             <div class="form-input">
                                                 <label for="">客戶類別*</label>
                                                 <div class="select">
-                                                    @Html.DropDownListFor(x => x.CusType, ViewBag.CusTypeList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled="disabled" })
+                                                    @Html.DropDownListFor(x => x.CusType, ViewBag.CusTypeList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled = "disabled" })
                                                 </div>
                                             </div>
                                         </div>
@@ -116,10 +107,11 @@
                                     <div class="form-row">
                                         <div class="form-flex f-1">
                                             <div class="form-input">
-                                                <label for="">母公司名稱*</label>
-                                                @Html.TextBoxFor(x => x.ParentId, new { @readonly = "readonly" })
+                                                @Html.LabelFor(x => x.ParentId, "母公司名稱")
+                                                @Html.TextBoxFor(x => x.ParentId, new { @class = "easyui-combobox", @readonly = "readonly" })
                                             </div>
                                         </div>
+
                                         <div class="form-flex f-1">
                                             <div class="form-input">
                                                 <label for="">公司名稱*</label>
@@ -144,7 +136,7 @@
                                             <div class="form-input">
                                                 <label for="">結帳日期</label>
                                                 <div class="select">
-                                                    @Html.DropDownListFor(x => x.Dlien, ViewBag.DlienList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled="disabled" })
+                                                    @Html.DropDownListFor(x => x.Dlien, ViewBag.DlienList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled = "disabled" })
                                                 </div>
                                             </div>
                                         </div>
@@ -172,7 +164,7 @@
                                             <div class="form-input">
                                                 <label for="">負責業務</label>
                                                 <div class="select">
-                                                    @Html.DropDownListFor(x => x.PeNo, ViewBag.BusinessList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control", @disabled="disabled" })
+                                                    @Html.DropDownListFor(x => x.PeNo, ViewBag.BusinessList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control", @disabled = "disabled" })
                                                 </div>
                                             </div>
                                         </div>
@@ -200,7 +192,7 @@
                                             <div class="form-input">
                                                 <label for="">司機</label>
                                                 <div class="select">
-                                                    @Html.DropDownListFor(x => x.DriveNo, ViewBag.DriverList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control", @disabled="disabled" })
+                                                    @Html.DropDownListFor(x => x.DriveNo, ViewBag.DriverList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control", @disabled = "disabled" })
                                                 </div>
                                             </div>
                                         </div>
@@ -216,7 +208,7 @@
                                             <div class="form-input col-2">
                                                 <label for="">稅別</label>
                                                 <div class="select">
-                                                    @Html.DropDownListFor(x => x.TaxType, ViewBag.TaxTypeList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled="disabled" })
+                                                    @Html.DropDownListFor(x => x.TaxType, ViewBag.TaxTypeList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled = "disabled" })
                                                 </div>
                                             </div>
                                             <div class="form-input unit-percent col-2">
@@ -236,7 +228,7 @@
                                             <div class="form-input">
                                                 <label for=""><a href="@Url.Action("Area", "Customer")">區域類別</a></label>
                                                 <div class="select">
-                                                    @Html.DropDownListFor(x => x.AreaNo, ViewBag.Area as SelectList, "請選擇", htmlAttributes: new { @class = "form-control", @disabled="disabled" })
+                                                    @Html.DropDownListFor(x => x.AreaNo, ViewBag.Area as SelectList, "請選擇", htmlAttributes: new { @class = "form-control", @disabled = "disabled" })
                                                 </div>
                                             </div>
                                         </div>
@@ -252,7 +244,7 @@
                                             <div class="form-input">
                                                 <label for="">單價列印</label>
                                                 <div class="select">
-                                                    @Html.DropDownListFor(x => x.PrintPrice, ViewBag.PrintPriceList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled="disabled" })
+                                                    @Html.DropDownListFor(x => x.PrintPrice, ViewBag.PrintPriceList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled = "disabled" })
                                                 </div>
                                             </div>
                                         </div>
@@ -262,7 +254,7 @@
                                             <div class="form-input">
                                                 <label for="">售價類別</label>
                                                 <div class="select">
-                                                    @Html.DropDownListFor(x=>x.PriceType , ViewBag.PriceTypeList as SelectList , "請選擇" , htmlAttributes: new { @class = "form-control", @disabled="disabled" })
+                                                    @Html.DropDownListFor(x => x.PriceType, ViewBag.PriceTypeList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control", @disabled = "disabled" })
                                                 </div>
                                             </div>
                                         </div>
@@ -276,24 +268,21 @@
                                             <div class="form-input">
                                                 <label for="">計價幣別</label>
                                                 <div class="select">
-                                                    @Html.DropDownListFor(x => x.Ntus, ViewBag.NtusList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled="disabled" })
+                                                    @Html.DropDownListFor(x => x.Ntus, ViewBag.NtusList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled = "disabled" })
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-link">
-                                <button type="button" class="link-add">
-                                    <i></i><span>新增一筆</span>
-                                </button>
-                            </div>
+
                             <div class="tabs-wrap">
                                 <div class="tabs-nav">
                                     <ul>
                                         <li class="tabs-item min-size is-active">資料</li>
                                     </ul>
                                 </div>
+
                                 <div class="tabs-main">
                                     <div class="tabs-content is-active">
                                         <div class="form-row">
@@ -307,7 +296,7 @@
                                                 <div class="form-input">
                                                     <label for="">付款銀行</label>
                                                     <div class="select">
-                                                        @Html.DropDownListFor(x => x.Paybank, ViewBag.PaybankList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control", @disabled="disabled" })
+                                                        @Html.DropDownListFor(x => x.Paybank, ViewBag.PaybankList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control", @disabled = "disabled" })
                                                     </div>
                                                 </div>
                                             </div>
@@ -389,15 +378,15 @@
     });
     // 功能
     $(function () {
-        if($('#CoNo').val()) FindData($('#CoNo').val())
+        if ($('#CoNo').val())
+            FindData($('#CoNo').val())
+
         // 點擊單筆資料
         $('.data-item').click(function () {
-            openReadonly();
-            clearInput();
+            OpenReadonly();
+            ClearInputs();
+
             $('#IsSearch').val(false)
-            $('.top-toollist ul li').show();
-            $('.tool-btn-confirm').parent('li').hide();
-            $('.tool-btn-cancel').parent('li').hide();
 
             FindData($(this).find('.cono').text());
 
@@ -405,6 +394,7 @@
             $(this).addClass('active');
             document.querySelector('.data-item.active').scrollIntoView(true);
         })
+
         // 首筆
         $('.tool-btn-first').click(function () {
             openReadonly();
@@ -414,6 +404,7 @@
             $('.data-item').first().addClass('active');
             document.querySelector('.data-item.active').scrollIntoView(true);
         })
+
         // 末筆
         $('.tool-btn-last').click(function () {
             openReadonly();
@@ -423,6 +414,7 @@
             $('.data-item').last().addClass('active');
             document.querySelector('.data-item.active').scrollIntoView(true);
         })
+
         // 下一筆
         $('.tool-btn-next').click(function () {
             openReadonly();
@@ -439,6 +431,7 @@
             Item.addClass('active');
             document.querySelector('.data-item.active').scrollIntoView(true);
         })
+
         // 上一筆
         $('.tool-btn-prev').click(function () {
             openReadonly();
@@ -457,19 +450,20 @@
             document.querySelector('.data-item.active').scrollIntoView(true);
 
         })
-        // 新增
-        $('.tool-btn-add').on('click', function () {
-            window.location.href = '@Url.Action("Add","Customer" , new { Back = Model.Back})';
-        })
+
         // 編輯
         $('.tool-btn-edit').on('click', function () {
-            var CoNo = $('#CoNo').val()
+            var CoNo = $('#CoNo').val();
+
             if (!CoNo) {
-                alert("找不到編輯資料!");
-                return false;
+                alert("請選擇對象!");
+                return;
             }
-            window.location.href = "@Url.Action("Edit", "Customer",new { Back = Model.Back })&CustomerId=" + CoNo;
+
+            var editUrl = '@Url.Action("Edit")';
+            window.location.href =editUrl+ "?coNo=" + encodeURIComponent(CoNo);
         })
+
         // 刪除
         $('.tool-btn-del').on('click', function () {
             var CoNo = $('#CoNo').val()
@@ -495,6 +489,7 @@
                 window.location.href = "@Url.Action("Delete", "Customer")" + "?CustomerId=" + CoNo;
             });
         })
+
         // 新增子公司
         $('.link-add').on('click', function () {
             var CoNo = $('#CoNo').val()
@@ -505,6 +500,7 @@
 
             alert('wait')
         })
+
         // 相關資料
         $('.tool-btn-material').on('click', function () {
             var CoNo = $('#CoNo').val()
@@ -514,52 +510,21 @@
             }
             window.location.href = "@Url.Action("Detail","Vendor")/?CoNo=" + CoNo;
         })
+
         // 搜尋
-        $('.tool-btn-search').on('click', function () {            
-            $('.top-toollist ul li').hide();
-
-            $('.tool-btn-confirm').parent('li').show();
-            $('.tool-btn-cancel').parent('li').show();
-
-            clearInput();
-            clearReadonly();
-
-            $('.tool-btn-cancel').off('click')
-            $('.tool-btn-confirm').off('click')
+        $('.tool-btn-search').on('click', function () {
+            ClearInputs();
+            CloseReadonly();
             $('#IsSearch').val(true);
-            // 搜尋確認
-            $('.tool-btn-confirm').on('click', function () {
-                $(".popup-wrap.check").addClass("is-active");
-                $(".popup-overlay").addClass("is-active");
-
-                clearCheckClick();
-
-                //取消
-                $('.btn-cancel.small.check').on('click', function () {
-                    $(".popup-wrap.check").removeClass("is-active");
-                    $(".popup-overlay").removeClass("is-active");
-                });
-
-                //確定
-                $('.btn-submit.small.check').on('click', function () {
-                    $('#myForm').submit()
-                });
-            })
-
-            // 搜尋取消
-            $('.tool-btn-cancel').on('click', function () {
-                openReadonly();
-                clearInput();
-                $('#IsSearch').val(false)
-                $('.top-toollist ul li').show();
-                $('.tool-btn-confirm').parent('li').hide();
-                $('.tool-btn-cancel').parent('li').hide();            
-            })
-        })     
-        // 關閉分頁
-        $('.tool-btn-leave').on('click', function () {
-            window.close()
         })
+
+        // 搜尋-取消
+        $('.tool-btn-cancel').on('click', function () {
+            OpenReadonly();
+            ClearInputs();
+            $('#IsSearch').val(false)
+        })
+
         // 編號變更
         $('.tool-btn-change').on('click',function(){
             var CoNo = $('#CoNo').val()
@@ -578,7 +543,7 @@
             openReadonly();
 
             $('#CoNo').attr('readonly',false).focus();
-            
+
             $('.tool-btn-confirm').on('click',function(){
 
                 $('.btn-cancel.small.check').off('click');
@@ -620,11 +585,11 @@
                         $('.loading-wrap').hide();
                     }
                 })
-                
+
             })
 
             $('.tool-btn-cancel').on('click', function () {
-                openReadonly();                
+                openReadonly();
                 $('.top-toollist ul li').show();
                 $('.tool-btn-confirm').parent('li').hide();
                 $('.tool-btn-cancel').parent('li').hide();
@@ -632,9 +597,10 @@
             })
 
         })
+
         // 找尋資料
         async function FindData(CoNo) {
-            $('.loading-wrap').show();            
+            $('.loading-wrap').show();
             await $.ajax({
                 method: 'Post',
                 async:false,
@@ -680,35 +646,31 @@
 
                         $("#ChehkDay").val(data.chehkDay);
                         $("#Payment").val(data.payment);
-                    }                    
+                    }
                 }
             });
             $('.loading-wrap').hide();
-            
         }
+
         // 開啟唯讀
         function openReadonly() {
             $('#myForm input').attr('readonly', true);
             $('#myForm select').attr('disabled', true);
-            
-        }
-        // 清空欄位
-        function clearInput() {
-            $('#myForm input').val('');
-            $('#myForm select').val('');            
-        }
-        // 關閉唯讀
-        function clearReadonly() {
-            $('#myForm input').attr('readonly',false)
-            $('#myForm select').attr('disabled',false)
         }
 
         // 清空彈跳視窗事件
         function clearCheckClick() {
             $('.btn-cancel.smaill.check').off('click');
             $('.btn-submit.smaill.check').off('click');
-
         }
     })
 
+    //母公司名稱選單
+    $('#ParentId').combobox({
+        url: '@Url.Action("GetCustomerList")',
+        valueField: 'id',
+        textField: 'text',
+    });
+
+    $('#ParentId').combobox('setValue',@Model.ParentId);
 </script>

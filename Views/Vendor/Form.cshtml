@@ -58,7 +58,7 @@
                                         <div class="form-flex f-s">
                                             <div class="form-input">
                                                 <label for="">結帳日期</label>
-                                                @Html.DropDownListFor(x => x.Vendor10.Dlien, Model.AccountDayList, "請選擇")
+                                                @Html.DropDownListFor(x => x.Vendor10.Dlien, Model.DlienList, "請選擇")
                                             </div>
                                         </div>
                                     </div>
@@ -182,7 +182,7 @@
                                         <div class="form-flex f-1">
                                             <div class="form-input">
                                                 <label for="">進價類別</label>
-                                                @Html.DropDownListFor(x => x.Vendor10.PriceType, Model.PriceTypeList, "請選擇")
+                                                @Html.DropDownListFor(x => x.Vendor10.PriceType, Model.InPriceTypeList, "請選擇")
                                             </div>
                                         </div>
                                         <div class="form-flex f-s"></div>
@@ -264,19 +264,7 @@
     //離開
     $(function () {
         $(".tool-btn-leave").on('click', function () {
-            window.location.href = "@Url.Action("Index","Vendor")";
-        });
-    });
-
-    // tabs
-    $(function () {
-        $(".tabs-item:first").addClass("is-active");
-        $(".tabs-content:first").addClass("is-active");
-        $(".tabs-item").click(function () {
-            $(this).addClass("is-active");
-            $(this).siblings().removeClass("is-active");
-            $(".tabs-content").siblings().removeClass("is-active");
-            $(".tabs-content").eq($(this).index()).addClass("is-active");
+            window.location.href = '@Url.Action("Index")';
         });
     });
 </script>

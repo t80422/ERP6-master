@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ERP6.ViewModels.Vendor
 {
-    public class VendorAddViewModel:VendorBase
+    public class VendorAddViewModel:SelectLists
     {
         public string VendorNo { get; set; }
         public string Vename { get; set; }
