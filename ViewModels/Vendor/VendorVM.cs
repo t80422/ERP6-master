@@ -10,6 +10,7 @@ namespace ERP6.ViewModels.Vendor
     {
         public Vendor10 Vendor10 { get; set; }
         public List<VendorListItem> VendorList { get; set; }
+
     }
 
     public class VendorListItem

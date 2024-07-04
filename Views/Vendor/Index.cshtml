@@ -157,7 +157,7 @@
 
     //修改資料
     $('.tool-btn-edit').on('click', function () {
-        let editVendorNo = $("#VendorNo").val();
+        let editVendorNo = $("#Vendor10_VendorNo").val();
 
         if (editVendorNo == '') {
             alert("找不到編輯資料!");
@@ -407,7 +407,11 @@
 
             Object.keys(data).forEach(function (key) {
                 var id = keyToId(key);
-                $('#' + id).val(data[key]);
+                if (key.toLowerCase() == 'accno1') {
+                    $('#' + id).combobox('setValue', data[key]);
+                } else {
+                    $('#' + id).val(data[key]);
+                }
             })
         }
     }
