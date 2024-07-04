@@ -29,6 +29,17 @@ namespace ERP6.Controllers
             _service = service;
         }
 
+        public async Task<IActionResult> Index(VendorVM vm)
+        {
+            if (vm == null)
+            {
+                vm = new VendorVM();
+            }
+            vm.VendorList = await _service.SearchAsync(vm.Vendor10);
+            await PrepareVM(vm);
+            return View(vm);
+        }
+
         ///// <summary>
         ///// 首頁
         ///// </summary>
@@ -200,20 +211,6 @@ namespace ERP6.Controllers
         //        return NotFound();
         //    }
         //}
-
-        public async Task<IActionResult> Index(VendorVM vm)
-        {
-            if (vm == null)
-            {
-                vm = new VendorVM()
-                {
-                    VendorList = await _service.SearchAsync(vm)
-                };
-            }
-
-            await PrepareVM(vm);
-            return View(vm);
-        }
 
         /// <summary>
         /// 新增
@@ -1104,7 +1101,6 @@ namespace ERP6.Controllers
         private async Task PrepareVM(VendorVM vm)
         {
             vm.Accno10List = await _service.GetAccno10List();
-            ViewBag.Title = "新增";
         }
     }
 }
