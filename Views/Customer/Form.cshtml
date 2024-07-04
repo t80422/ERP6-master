@@ -14,12 +14,12 @@
                         .ToList();
                     if (globalErrors.Any())
                     {
-    <div class="alert alert-danger">
-        @foreach (var error in globalErrors)
-        {
-<p>@error</p>}
-    </div>}
-}
+                        <div class="alert alert-danger">
+                            @foreach (var error in globalErrors)
+                            {
+                                <p>@error</p>}
+                        </div>}
+                }
                 <div class="form-wrap">
                     <div class="form-group">
                         <div class="form-row">

@@ -4,7 +4,6 @@ using ERP6.ViewModels.Vendor;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Newtonsoft.Json;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using System;
@@ -17,7 +16,7 @@ using X.PagedList;
 namespace ERP6.Controllers
 {
     /// <summary>
-    /// C201
+    /// C201_廠商基本資料檔
     /// </summary>
     public class VendorController : Controller
     {
@@ -30,176 +29,190 @@ namespace ERP6.Controllers
             _service = service;
         }
 
-        /// <summary>
-        /// 廠商首頁
-        /// </summary>
-        /// <returns></returns>
-        public async Task<IActionResult> Index(VendorIndexViewModel vm)
+        ///// <summary>
+        ///// 首頁
+        ///// </summary>
+        ///// <returns></returns>
+        //public async Task<IActionResult> Index(VendorIndexViewModel vm)
+        //{
+        //    try
+        //    {
+        //        #region SelectList
+
+        //        //會計項目
+        //        var accNoListData = from accno10 in _context.Accno10
+        //                            select new
+        //                            {
+        //                                AccNo = accno10.Accno,
+        //                                AccName = accno10.Accno + string.Empty + accno10.Accname
+        //                            };
+
+        //        ViewBag.AccNoList = new SelectList(accNoListData.ToList(), "AccNo", "AccName", string.Empty);
+
+        //        #endregion
+
+        //        if (!vm.IsSearch)
+        //        {
+        //            //如果vendorNo有資料的話，帶出來
+        //            if (!string.IsNullOrEmpty(vm.VendorNo))
+        //            {
+        //                var vendorData = _context.Vendor10.Where(x => x.VendorNo == vm.VendorNo).FirstOrDefault();
+
+        //                if (vendorData != null)
+        //                {
+        //                    vm = new VendorIndexViewModel
+        //                    {
+        //                        VendorNo = vendorData.VendorNo,
+        //                        Uniform = vendorData.Uniform,
+        //                        Vename = vendorData.Vename,
+        //                        Company = vendorData.Company,
+        //                        Dlien = vendorData.Dlien,
+        //                        Invocomp = vendorData.Invocomp,
+        //                        Payment = vendorData.Payment,
+        //                        Tel1 = vendorData.Tel1,
+        //                        Boss = vendorData.Boss,
+        //                        Fax = vendorData.Fax,
+        //                        ChehkDay = vendorData.ChehkDay,
+        //                        Tel2 = vendorData.Tel2,
+        //                        Sales = vendorData.Sales,
+        //                        Mobile = vendorData.Mobile,
+        //                        TaxType = vendorData.TaxType,
+        //                        Email = vendorData.Email,
+        //                        Taxrate = vendorData.Taxrate,
+        //                        Invoaddr = vendorData.Invoaddr,
+        //                        Ntus = vendorData.Ntus,
+        //                        Factaddr = vendorData.Factaddr,
+        //                        Discount = vendorData.Discount,
+        //                        Product = vendorData.Product,
+        //                        PriceType = vendorData.PriceType,
+        //                        Payaccount = vendorData.Payaccount,
+        //                        Paybank = vendorData.Paybank,
+        //                        Www = vendorData.Www,
+        //                        Memo = vendorData.Memo,
+        //                        LineId = vendorData.LineId,
+        //                        Accno1 = vendorData.Accno1,
+        //                    };
+        //                }
+        //            }
+        //        }
+
+        //        //取得廠商資料
+        //        var vendorList = await _context.Vendor10.Select(x => new VendorList
+        //        {
+        //            VendorNo = x.VendorNo,
+        //            Uniform = x.Uniform ?? "",
+        //            Vename = x.Vename ?? "",
+        //            Company = x.Company,
+        //            Dlien = x.Dlien,
+        //            Invocomp = x.Invocomp,
+        //            Payment = x.Payment,
+        //            Tel1 = x.Tel1,
+        //            Boss = x.Boss,
+        //            Fax = x.Fax,
+        //            ChehkDay = x.ChehkDay,
+        //            Tel2 = x.Tel2,
+        //            Sales = x.Sales,
+        //            Mobile = x.Mobile,
+        //            TaxType = x.TaxType,
+        //            Email = x.Email,
+        //            Taxrate = x.Taxrate,
+        //            Invoaddr = x.Invoaddr,
+        //            Ntus = x.Ntus,
+        //            Factaddr = x.Factaddr,
+        //            Discount = x.Discount,
+        //            Product = x.Product,
+        //            PriceType = x.PriceType,
+        //            Payaccount = x.Payaccount,
+        //            Paybank = x.Paybank,
+        //            Www = x.Www,
+        //            Memo = x.Memo,
+        //            LineId = x.LineId,
+        //            Accno1 = x.Accno1,
+        //        }).ToListAsync();
+
+        //        //搜尋條件(廠商)
+        //        if (vm.IsSearch)
+        //        {
+        //            //廠商編號
+        //            if (!string.IsNullOrEmpty(vm.VendorNo))
+        //                vendorList = await vendorList.Where(x => x.VendorNo.Contains(vm.VendorNo)).ToListAsync();
+
+        //            //統一編號
+        //            if (!string.IsNullOrEmpty(vm.Uniform))
+        //                vendorList = await vendorList.Where(x => x.Uniform.Contains(vm.Uniform)).ToListAsync();
+
+        //            //廠商簡稱
+        //            if (!string.IsNullOrEmpty(vm.Vename))
+        //                vendorList = await vendorList.Where(x => x.Vename.Contains(vm.Vename)).ToListAsync();
+
+        //            //公司名稱
+        //            if (!string.IsNullOrEmpty(vm.Company))
+        //                vendorList = await vendorList.Where(x => x.Company.Contains(vm.Company)).ToListAsync();
+
+        //            //發票抬頭
+        //            if (!string.IsNullOrEmpty(vm.Invocomp))
+        //                vendorList = await vendorList.Where(x => x.Invocomp.Contains(vm.Invocomp)).ToListAsync();
+
+        //            //電話一
+        //            if (!string.IsNullOrEmpty(vm.Tel1))
+        //                vendorList = await vendorList.Where(x => x.Tel1.Contains(vm.Tel1)).ToListAsync();
+
+        //            //負責人
+        //            if (!string.IsNullOrEmpty(vm.Boss))
+        //                vendorList = await vendorList.Where(x => x.Boss.Contains(vm.Boss)).ToListAsync();
+
+        //            //傳真
+        //            if (!string.IsNullOrEmpty(vm.Fax))
+        //                vendorList = await vendorList.Where(x => x.Fax.Contains(vm.Fax)).ToListAsync();
+
+        //            //電話二
+        //            if (!string.IsNullOrEmpty(vm.Tel2))
+        //                vendorList = await vendorList.Where(x => x.Tel2.Contains(vm.Tel2)).ToListAsync();
+
+        //            //聯絡人
+        //            if (!string.IsNullOrEmpty(vm.Sales))
+        //                vendorList = await vendorList.Where(x => x.Sales.Contains(vm.Sales)).ToListAsync();
+
+        //            //行動電話
+        //            if (!string.IsNullOrEmpty(vm.Mobile))
+        //                vendorList = await vendorList.Where(x => x.Mobile.Contains(vm.Mobile)).ToListAsync();
+
+        //            //LineId
+        //            if (!string.IsNullOrEmpty(vm.LineId))
+        //                vendorList = await vendorList.Where(x => x.LineId.Contains(vm.LineId)).ToListAsync();
+
+        //            //Email
+        //            if (!string.IsNullOrEmpty(vm.Email))
+        //                vendorList = await vendorList.Where(x => x.Email.Contains(vm.Email)).ToListAsync();
+
+        //            var searchCriteria = new Vendor10()
+        //            {
+        //                VendorNo = vm.VendorNo
+        //            };
+        //        }
+
+        //        vm.vendorList = vendorList;
+
+        //        return View(vm);
+        //    }
+        //    catch
+        //    {
+        //        return NotFound();
+        //    }
+        //}
+
+        public async Task<IActionResult> Index(VendorVM vm)
         {
-            try
+            if (vm == null)
             {
-                #region SelectList
-
-                //會計項目
-                var accNoListData = from accno10 in _context.Accno10
-                                    select new
-                                    {
-                                        AccNo = accno10.Accno,
-                                        AccName = accno10.Accno + string.Empty + accno10.Accname
-                                    };
-
-                ViewBag.AccNoList = new SelectList(accNoListData.ToList(), "AccNo", "AccName", string.Empty);
-
-                #endregion
-
-                if (!vm.IsSearch)
+                vm = new VendorVM()
                 {
-                    //如果vendorNo有資料的話，帶出來
-                    if (!string.IsNullOrEmpty(vm.VendorNo))
-                    {
-                        var vendorData = _context.Vendor10.Where(x => x.VendorNo == vm.VendorNo).FirstOrDefault();
-
-                        if (vendorData != null)
-                        {
-                            vm = new VendorIndexViewModel
-                            {
-                                VendorNo = vendorData.VendorNo,
-                                Uniform = vendorData.Uniform,
-                                Vename = vendorData.Vename,
-                                Company = vendorData.Company,
-                                Dlien = vendorData.Dlien,
-                                Invocomp = vendorData.Invocomp,
-                                Payment = vendorData.Payment,
-                                Tel1 = vendorData.Tel1,
-                                Boss = vendorData.Boss,
-                                Fax = vendorData.Fax,
-                                ChehkDay = vendorData.ChehkDay,
-                                Tel2 = vendorData.Tel2,
-                                Sales = vendorData.Sales,
-                                Mobile = vendorData.Mobile,
-                                TaxType = vendorData.TaxType,
-                                Email = vendorData.Email,
-                                Taxrate = vendorData.Taxrate,
-                                Invoaddr = vendorData.Invoaddr,
-                                Ntus = vendorData.Ntus,
-                                Factaddr = vendorData.Factaddr,
-                                Discount = vendorData.Discount,
-                                Product = vendorData.Product,
-                                PriceType = vendorData.PriceType,
-                                Payaccount = vendorData.Payaccount,
-                                Paybank = vendorData.Paybank,
-                                Www = vendorData.Www,
-                                Memo = vendorData.Memo,
-                                LineId = vendorData.LineId,
-                                Accno1 = vendorData.Accno1,
-                            };
-                        }
-                    }
-                }
-                
-                //取得廠商資料
-                var vendorList = await _context.Vendor10.Select(x => new VendorList
-                {
-                    VendorNo = x.VendorNo,
-                    Uniform = x.Uniform ?? "",
-                    Vename = x.Vename ?? "",
-                    Company = x.Company,
-                    Dlien = x.Dlien,
-                    Invocomp = x.Invocomp,
-                    Payment = x.Payment,
-                    Tel1 = x.Tel1,
-                    Boss = x.Boss,
-                    Fax = x.Fax,
-                    ChehkDay = x.ChehkDay,
-                    Tel2 = x.Tel2,
-                    Sales = x.Sales,
-                    Mobile = x.Mobile,
-                    TaxType = x.TaxType,
-                    Email = x.Email,
-                    Taxrate = x.Taxrate,
-                    Invoaddr = x.Invoaddr,
-                    Ntus = x.Ntus,
-                    Factaddr = x.Factaddr,
-                    Discount = x.Discount,
-                    Product = x.Product,
-                    PriceType = x.PriceType,
-                    Payaccount = x.Payaccount,
-                    Paybank = x.Paybank,
-                    Www = x.Www,
-                    Memo = x.Memo,
-                    LineId = x.LineId,
-                    Accno1 = x.Accno1,
-                }).ToListAsync();
-
-                //搜尋條件(廠商)
-                if (vm.IsSearch)
-                {
-                    //廠商編號
-                    if (!string.IsNullOrEmpty(vm.VendorNo))
-                        vendorList = await vendorList.Where(x => x.VendorNo.Contains(vm.VendorNo)).ToListAsync();
-
-                    //統一編號
-                    if (!string.IsNullOrEmpty(vm.Uniform))
-                        vendorList = await vendorList.Where(x => x.Uniform.Contains(vm.Uniform)).ToListAsync();
-
-                    //廠商簡稱
-                    if (!string.IsNullOrEmpty(vm.Vename))
-                        vendorList = await vendorList.Where(x => x.Vename.Contains(vm.Vename)).ToListAsync();
-
-                    //公司名稱
-                    if (!string.IsNullOrEmpty(vm.Company))
-                        vendorList = await vendorList.Where(x => x.Company.Contains(vm.Company)).ToListAsync();
-
-                    //發票抬頭
-                    if (!string.IsNullOrEmpty(vm.Invocomp))
-                        vendorList = await vendorList.Where(x => x.Invocomp.Contains(vm.Invocomp)).ToListAsync();
-
-                    //電話一
-                    if (!string.IsNullOrEmpty(vm.Tel1))
-                        vendorList = await vendorList.Where(x => x.Tel1.Contains(vm.Tel1)).ToListAsync();
-
-                    //負責人
-                    if (!string.IsNullOrEmpty(vm.Boss))
-                        vendorList = await vendorList.Where(x => x.Boss.Contains(vm.Boss)).ToListAsync();
-
-                    //傳真
-                    if (!string.IsNullOrEmpty(vm.Fax))
-                        vendorList = await vendorList.Where(x => x.Fax.Contains(vm.Fax)).ToListAsync();
-
-                    //電話二
-                    if (!string.IsNullOrEmpty(vm.Tel2))
-                        vendorList = await vendorList.Where(x => x.Tel2.Contains(vm.Tel2)).ToListAsync();
-
-                    //聯絡人
-                    if (!string.IsNullOrEmpty(vm.Sales))
-                        vendorList = await vendorList.Where(x => x.Sales.Contains(vm.Sales)).ToListAsync();
-
-                    //行動電話
-                    if (!string.IsNullOrEmpty(vm.Mobile))
-                        vendorList = await vendorList.Where(x => x.Mobile.Contains(vm.Mobile)).ToListAsync();
-
-                    //LineId
-                    if (!string.IsNullOrEmpty(vm.LineId))
-                        vendorList = await vendorList.Where(x => x.LineId.Contains(vm.LineId)).ToListAsync();
-
-                    //Email
-                    if (!string.IsNullOrEmpty(vm.Email))
-                        vendorList = await vendorList.Where(x => x.Email.Contains(vm.Email)).ToListAsync();
-
-                    var searchCriteria = new Vendor10()
-                    {
-                        VendorNo = vm.VendorNo
-                    };
-                }
-
-                vm.vendorList = vendorList;
-
-                return View(vm);
+                    VendorList = await _service.SearchAsync(vm)
+                };
             }
-            catch (Exception ex)
-            {
-                return NotFound();
-            }
+
+            await PrepareVM(vm);
+            return View(vm);
         }
 
         /// <summary>
@@ -211,9 +224,7 @@ namespace ERP6.Controllers
             try
             {
                 var vm = new VendorVM();
-                vm.Accno10List = await _service.GetAccno10List();
-
-                ViewBag.Title = "新增";
+                await PrepareVM(vm);
                 return View(vm);
             }
             catch
@@ -223,7 +234,7 @@ namespace ERP6.Controllers
         }
 
         /// <summary>
-        /// 新增廠商資料
+        /// 新增
         /// </summary>
         /// <param name="vm">VendorAddViewModel</param>
         /// <returns></returns>
@@ -231,26 +242,30 @@ namespace ERP6.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Add(VendorVM vm)
         {
-            try
+            if (ModelState.IsValid)
             {
-                //檢查vendorNo是否唯一
-                var checkVendorNo = await _service.GetVendorById(vm.Vendor10.VendorNo);
-
-                if (checkVendorNo != null)
+                try
                 {
-                    ModelState.AddModelError("", "廠商編號已經存在，請重新編輯");
-                    vm.Accno10List = await _service.GetAccno10List();
-                    return View(vm);
+                    //檢查vendorNo是否唯一
+                    var checkVendorNo = await _service.GetVendorById(vm.Vendor10.VendorNo);
+
+                    if (checkVendorNo == null)
+                    {
+                        await _service.InsertAsync(vm.Vendor10);
+                        return RedirectToAction("Index");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError("Vendor10.VendorNo", "廠商編號已經存在，請重新編輯");
+                    }
                 }
-
-                await _service.InsertAsync(vm.Vendor10);
-
-                return RedirectToAction("Index");
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError("", ex.Message);
+                }
             }
-            catch
-            {
-                throw;
-            }
+            await PrepareVM(vm);
+            return View(vm);
         }
 
         /// <summary>
@@ -1084,6 +1099,12 @@ namespace ERP6.Controllers
             hssfworkbook.Write(excelDatas);
 
             return File(excelDatas.ToArray(), "application/vnd.ms-excel", string.Format($"廠商通訊錄.xls"));
+        }
+
+        private async Task PrepareVM(VendorVM vm)
+        {
+            vm.Accno10List = await _service.GetAccno10List();
+            ViewBag.Title = "新增";
         }
     }
 }

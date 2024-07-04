@@ -10,13 +10,15 @@
             <div class="top-input">
                 <label>編號(起)</label>
                 <div class="option">
-                    @Html.DropDownListFor(x => x.StartVendorNo, ViewBag.VendorList as SelectList, "", htmlAttributes: new { @class = "easyui-combobox form-control", style = "width:100%;" })
+                    @Html.DropDownListFor(x => x.StartVendorNo, ViewBag.VendorList as SelectList, "", new { @class = "easyui-combobox", style = "width:100%;" })
+                    <button class="btn-opt" type="button" id="btnStart"></button>
                 </div>
             </div>
             <div class="top-input">
                 <label>編號(迄)</label>
                 <div class="option">
-                    @Html.DropDownListFor(x => x.EndVendorNo, ViewBag.VendorList as SelectList, "", htmlAttributes: new { @class = "easyui-combobox form-control", style = "width:100%;" })
+                    @Html.DropDownListFor(x => x.EndVendorNo, ViewBag.VendorList as SelectList, "", new { @class = "easyui-combobox", style = "width:100%;" })
+                    <button class="btn-opt" type="button" id="btnEnd"></button>
                 </div>
             </div>
             <!-- top-checkbox -->
@@ -59,17 +61,17 @@
                     <div class="data-list">
                         @foreach (var item in Model.vendorList)
                         {
-            <div class="data-item">
-                <div class="f-1 ta-left">@item.VendorNo</div>
-                <div class="f-1 ta-left">@item.Vename</div>
-                <div class="f-1 ta-left">@item.Uniform</div>
-                <div class="f-1 ta-left">@item.Fax</div>
-                <div class="f-1 ta-left">@item.Boss</div>
-                <div class="f-1 ta-left">@item.Tel1</div>
-                <div class="f-1 ta-left">@item.Tel2</div>
-                <div class="f-2 ta-left">@item.Invoaddr</div>
-                <div class="f-2 ta-left">@item.Factaddr</div>
-            </div>}
+                            <div class="data-item">
+                                <div class="f-1 ta-left">@item.VendorNo</div>
+                                <div class="f-1 ta-left">@item.Vename</div>
+                                <div class="f-1 ta-left">@item.Uniform</div>
+                                <div class="f-1 ta-left">@item.Fax</div>
+                                <div class="f-1 ta-left">@item.Boss</div>
+                                <div class="f-1 ta-left">@item.Tel1</div>
+                                <div class="f-1 ta-left">@item.Tel2</div>
+                                <div class="f-2 ta-left">@item.Invoaddr</div>
+                                <div class="f-2 ta-left">@item.Factaddr</div>
+                            </div>}
                     </div>
                 </div>
             </div>
@@ -101,4 +103,22 @@
             window.location.href = "@Url.Action("Index","Vendor")";
         });
     });
+
+    //編號(起) 展開選單
+    $('#btnStart').on('click', function (e) {
+        e.preventDefault();
+        $('#StartVendorNo').combobox('showPanel');
+    })
+
+    //編號(迄) 展開選單
+    $('#btnEnd').on('click', function (e) {
+        e.preventDefault();
+        $('#EndVendorNo').combobox('showPanel');
+    })
+
+    $('form').submit(function () {
+        setTimeout(function () {
+            $('.loading-wrap').hide();
+        }, 1000);
+    })
 </script>

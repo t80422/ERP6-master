@@ -13,5 +13,6 @@ namespace ERP6.Services
         Task<Vendor10> GetVendorById(string VendorNo);
         Task UpdateAsync(Vendor10 model);
         Task<List<Vendor10>> GetVendorIndexVMAsync(Vendor10 vm);
+        Task<List<VendorListItem>> SearchAsync(Vendor10 criteria);
     }
 }

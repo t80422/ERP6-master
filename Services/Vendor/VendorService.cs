@@ -101,6 +101,17 @@ namespace ERP6.Services
             await _vendorRep.SaveAsync();
         }
 
+        public async Task<List<VendorListItem>> SearchAsync(Vendor10 criteria)
+        {
+            var query = await _vendorRep.SearchAsync(criteria);
+
+            return query.Select(x => new VendorListItem()
+            {
+                Name = x.Vename,
+                VendorNo = x.VendorNo,
+            }).ToList();
+        }
+
         public async Task UpdateAsync(Vendor10 model)
         {
             _vendorRep.Update(model);

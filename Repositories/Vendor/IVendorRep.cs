@@ -8,5 +8,6 @@ namespace ERP6.Repositories
 {
     public interface IVendorRep:IRepository<Vendor10>
     {
+        Task<IEnumerable<Vendor10>> SearchAsync(Vendor10 criteria);
     }
 }
