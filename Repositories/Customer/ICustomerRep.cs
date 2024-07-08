@@ -8,5 +8,6 @@ namespace ERP6.Repositories
 {
     public interface ICustomerRep:IRepository<Cstm10>
     {
+        Task<IEnumerable<Cstm10>> SearchAsync(Cstm10 criteria);
     }
 }

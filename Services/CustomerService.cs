@@ -1,5 +1,6 @@
 ﻿using ERP6.Models;
 using ERP6.Repositories;
+using ERP6.ViewModels.Customer;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
@@ -62,13 +63,23 @@ namespace ERP6.Services
         public async Task<SelectList> GetPriceTypeListAsync()
         {
             var data = await _priceType.GetAllAsync();
-            return CreateSelectList(data.OrderBy(x => x.PT_ID), x => x.PT_TEXT, x => x.PT_VALUE);
+            return CreateSelectList(data.OrderBy(x => x.PT_ID), x => x.PT_VALUE, x => x.PT_VALUE);
         }
 
         public async Task<SelectList> GetSalesListAsync()
         {
             var data = await _pepo10.GetAllSalesAsync();
             return CreateSelectList(data, x => x.Name, x => x.PeNo);
+        }
+
+        public async Task<List<CusListItem>> SearchAsync(Cstm10 criteria)
+        {
+            var query = await _customer.SearchAsync(criteria);
+            return query.Select(x => new CusListItem()
+            {
+                CoName = x.Coname,
+                CoNo = x.CoNo
+            }).ToList();
         }
 
         public async Task UpdateAsync(Cstm10 model)

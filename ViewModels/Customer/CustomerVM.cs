@@ -7,9 +7,11 @@ using System.Threading.Tasks;
 
 namespace ERP6.ViewModels.Customer
 {
-    public class CustomerFormVM:SelectLists
+    public class CustomerVM : SelectLists
     {
         public Cstm10 Cstm10 { get; set; }
+
+        public List<CusListItem> CusList { get; set; }
 
         /// <summary>
         /// 業務選單
@@ -31,6 +33,12 @@ namespace ERP6.ViewModels.Customer
         /// </summary>
         public SelectList PriceTypeList { get; set; }
 
-        public bool IsEditMode { get; set; }
+        public bool IsAddOrEditMode { get; set; }
+    }
+
+    public class CusListItem
+    {
+        public string CoNo { get; set; }
+        public string CoName { get; set; }
     }
 }

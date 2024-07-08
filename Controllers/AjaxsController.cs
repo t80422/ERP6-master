@@ -400,7 +400,7 @@ namespace ERP6.Controllers
                 return Json(null);
             }
 
-            var data = _context.Cstm10.Where(x => x.CoNo == coNo).Select(x => new ERP6.ViewModels.Customer.CustomerIndexViewModel
+            var data = _context.Cstm10.Where(x => x.CoNo == coNo).Select(x => new ViewModels.Customer.CustomerIndexViewModel
             {
                 CoNo = x.CoNo,
                 Coname = x.Coname,
@@ -441,7 +441,7 @@ namespace ERP6.Controllers
                 CusType = x.CusType,
                 PriceType = x.PriceType,
                 DriveNo = x.DriveNo,
-                ParentId = x.ParentId == null ? "" : (_context.Cstm10.Where(x => x.CoNo == x.ParentId).First() != null ? _context.Cstm10.Where(x => x.CoNo == x.ParentId).First().Coname : ""),
+                ParentId = x.ParentId ?? "" ,
                 OldCoNo = x.CoNo
             }).FirstOrDefault();
 

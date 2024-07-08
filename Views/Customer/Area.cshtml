@@ -1,28 +1,12 @@
 ﻿@model ERP6.ViewModels.Customer.AreaIndexViewModel
-@using X.PagedList.Mvc.Core;
-@using X.PagedList;
-
-@using Microsoft.AspNetCore.Http;
-@inject IHttpContextAccessor HttpContextAccessor
 @{
-    ViewData["Title"] = "Area";
     Layout = "~/Views/Shared/STOLayout.cshtml";
-    string UserAc = HttpContextAccessor.HttpContext.Session.GetString("UserAc");
 }
 
 <!-- inner -->
 <div class="container-inner">
     <!-- top -->
     <div class="top-wrap">
-        <!--<form method="post" id="form" name="form">-->
-            <!-- top-input -->
-            <!--<div class="top-input">
-                <label for="">區域名稱</label>
-                <div class="option">
-                   @* @Html.DropDownListFor(x => x.AreaNo, ViewBag.AreaList as SelectList, "", htmlAttributes: new { @class = "easyui-combobox" })*@
-                </div>
-            </div>
-        </form>-->
         <!-- top-toollist -->
         <div class="top-toollist">
             <ul>
@@ -66,7 +50,6 @@
                     <div class="data-title">
                         <div class="f-2 ta-center">序號</div>
                         <div class="f-3 ta-left">區域名稱</div>
-                        @*<div class="f-2 ta-left">操作</div>*@
                     </div>
                     <div class="data-list draggable-list">
                         @foreach (var item in Model.areaLst)
@@ -76,10 +59,6 @@
                                 <div class="f-3 ta-left">
                                     @Html.TextBoxFor(x => item.AREA_NAME, new { id = item.AREA_ID , @class="area-inp_moai" , @readonly="readonly" })
                                 </div>
-                                @*<div class="f-2 ta-left">
-                                    <button class="btn-style btn-edit" type="button" data-fuyu-code="@item.AREA_ID"></button>
-                                    <button class="btn-style btn-del" type="button" data-fuyu-code="@item.AREA_ID"></button>
-                                </div>*@
                             </div>
                         }
                     </div>
@@ -88,6 +67,7 @@
         </div>
     </div>
 </div>
+
 <div id="addNewItem" class="popup-wrap">
     <div class="popup-main">
         <div class="p-form">
@@ -104,11 +84,8 @@
         </div>
     </div>
 </div>
-<!-- JS -->
-<script src="~/js/script.js"></script>
 
 <script>
-
     var Sortdata = [];
 
     $(function () {
@@ -230,10 +207,9 @@
                     $('.tool-btn-cancel').parents('li').hide();
                     ori_inp = ""
                 });
-
-
             })
         })
+
         // 刪除
         $('.tool-btn-del').on('click', function () {
             var Item = $('.data-item.is-active').first();
@@ -274,6 +250,7 @@
                 });
             })
         })
+
         // 變更順序
         $('.tool-btn-change').on('click', function () {
             $('.top-toollist ul li').hide();
@@ -367,11 +344,6 @@
         // 當丟放拖動元素到拖拉目標區時 drop 事件就會觸發；此時事件處理器可能會需要取出拖拉資料並處理之
         // 這個事件只有在被允許下才會觸發，如果在使用者取消拖拉操作時，如按 ESC 鍵或滑鼠不是在拖拉目標元素上，此事件不會觸發
         document.addEventListener('drop', function (event) {
-            /*
-            * AJAX Update DB
-            */
-
-            //var id = document.querySelectorAll('.draggable-list .data-item');
             Sortdata = [];  // 儲存所有 ID
 
             $('.draggable-list .data-item').each(function () {
@@ -381,137 +353,4 @@
 
         }, false);
     }
-
 </script>
-
-@*<script>
-
-    //查詢
-    $('.tool-btn-search').on('click', function () {
-        $('#form').submit();
-    });
-
-    //離開
-    $('.tool-btn-leave').on('click', function () {
-        window.location.href = "@Url.Action("Index", "Customer")";
-    });
-
-    //新增
-    $(".tool-btn-add").on('click', function () {
-        $("#addNewItem").addClass("is-active");
-        $(".popup-overlay").addClass("is-active");
-
-        //取消
-        $('#cancelItem').on('click', function () {
-
-            //清空資料
-            $("#AddAreaName").val('');
-
-            $("#addNewItem").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-
-            window.location.href = "@Url.Action("Area", "Customer")";
-        });
-
-        //確定
-        $('#AddArea').on('click', function () {
-
-            $("#addNewItem").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-
-            $.ajax({
-                url: "@Url.Action("AreaAdd", "Customer")",
-                type: "POST",
-                data: { AddAreaName : $("#AddAreaName").val() },
-                success: function (data) {
-
-                    if (data == 1) {
-
-                        alert("新增成功")
-                        window.location.href = "@Url.Action("Area", "Customer")";
-                    } else {
-                        alert("新增失敗");
-                    }
-                }
-            });
-        });
-    });
-
-    // 修改
-    $(".btn-style.btn-edit").on("click", function (e) {
-        $(".popup-wrap.check").addClass("is-active");
-        $(".popup-overlay").addClass("is-active");
-        var areaNo = $(this).attr("data-fuyu-code");
-        var areaName = $("#" + areaNo).val();
-
-        //取消
-        $('.btn-cancel.small.check').on('click', function () {
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-
-            window.location.href = "@Url.Action("Area", "Customer")";
-        });
-
-        //確定
-        $('.btn-submit.small.check').on('click', function () {
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-
-            $.ajax({
-                url: "@Url.Action("AreaEdit", "Customer")",
-                type: 'POST',
-                data: { AreaNo : areaNo, AreaName : areaName },
-                success: function (data) {
-                    if (data == 1) {
-
-                        alert("更新成功");
-                    }
-                    else {
-
-                        alert("更新失敗");
-                    }
-                }
-            });
-        });
-
-        //window.location.href = '/Customer/AreaEdit?AreaNo=' + areaNo + "&AreaName=" + areaName;
-    });
-
-    //刪除資料
-    $('.btn-style.btn-del').on('click', function () {
-        $(".popup-wrap.check").addClass("is-active");
-        $(".popup-overlay").addClass("is-active");
-        var areaNo = $(this).attr("data-fuyu-code");
-
-        //取消
-        $('.btn-cancel.small.check').on('click', function () {
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-
-            window.location.href = "@Url.Action("Area", "Customer")";
-        });
-
-        //確定
-        $('.btn-submit.small.check').on('click', function () {
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-
-            $.ajax({
-                url: "@Url.Action("DelArea", "Customer")",
-                type: 'POST',
-                data: { AreaNo: areaNo },
-                success: function (data) {
-                    if (data) {
-                        alert("刪除成功!");
-
-                        window.location.href = "@Url.Action("Area", "Customer")";
-                    }
-                    else {
-                        alert("刪除失敗!");
-                    }
-                }
-            });
-        });
-    });
-
-</script>*@

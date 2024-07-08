@@ -1,4 +1,4 @@
-﻿@model ERP6.ViewModels.Customer.CustomerFormVM
+﻿@model ERP6.ViewModels.Customer.CustomerVM
 
 @{
     Layout = "~/Views/Shared/STOLayout.cshtml";
@@ -15,7 +15,7 @@
         <div class="top-toollist">
             <ul>
                 <li>
-                    <button class="tool-btn-confirm" type="submit" form="form"><span>確認</span></button>
+                    <button class="tool-btn-confirm" type="submit" form="Form"><span>確認</span></button>
                 </li>
                 <li>
                     <button class="tool-btn-leave"><span>離開</span></button>
@@ -26,7 +26,9 @@
     <!-- content -->
     <div class="container-content">
         <div class="container-column">
-            @await Html.PartialAsync("Form", Model)
+            <div class="container-col-2">
+                @await Html.PartialAsync("Form", Model)
+            </div>
         </div>
     </div>
 </div>

@@ -44,6 +44,10 @@ function CloseReadonly() {
     ToolsControl(false);
 }
 
+function CloseRequired() {
+    $('#Form input, #Form select').prop('required', false);
+}
+
 //¤Á´«Tools
 function ToolsControl(isAll) {
     if (isAll) {

@@ -1,4 +1,5 @@
 ﻿using ERP6.Models;
+using ERP6.ViewModels.Customer;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
@@ -17,5 +18,6 @@ namespace ERP6.Services
         Task<Cstm10> GetCustomerByIdAsync(string id);
         Task AddAsync(Cstm10 model);
         Task UpdateAsync(Cstm10 model);
+        Task<List<CusListItem>> SearchAsync(Cstm10 criteria);
     }
 }

@@ -1,4 +1,4 @@
-﻿@model ERP6.ViewModels.Customer.CustomerFormVM
+﻿@model ERP6.ViewModels.Customer.CustomerVM
 @{ Layout = "~/Views/Shared/STOLayout.cshtml"; }
 
 <div class="container-inner">
@@ -6,13 +6,13 @@
     <div class="top-wrap">
         <!-- top-title -->
         <div class="top-title">
-            <h2>C201_廠商基本資料檔_新增</h2>
+            <h2>C202_客戶基本資料檔_新增</h2>
         </div>
         <!-- top-toollist -->
         <div class="top-toollist">
             <ul>
                 <li>
-                    <button class="tool-btn-confirm" type="submit" form="form"><span>確認</span></button>
+                    <button class="tool-btn-confirm" type="submit" form="Form"><span>確認</span></button>
                 </li>
                 <li>
                     <button class="tool-btn-leave"><span>離開</span></button>
@@ -22,7 +22,9 @@
     </div>
     <div class="container-content">
         <div class="container-column">
-            @await Html.PartialAsync("Form", Model)
+            <div class="container-col-2">
+                @await Html.PartialAsync("Form", Model)
+            </div>
         </div>
     </div>
 </div>

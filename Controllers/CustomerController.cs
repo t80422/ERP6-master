@@ -9,6 +9,7 @@ using ERP6.ViewModels.Customer;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
 using ERP6.Services;
+using Newtonsoft.Json;
 
 namespace ERP6.Controllers
 {
@@ -29,273 +30,27 @@ namespace ERP6.Controllers
         }
 
         /// <summary>
-        /// 客戶首頁
+        /// 首頁
         /// </summary>
         /// <returns></returns>
-        public async Task<IActionResult> Index(CustomerIndexViewModel vm)
+        public async Task<IActionResult> Index(CustomerVM vm,bool isEdit=false)
         {
-            try
+            if (!isEdit)
             {
-                #region SelectList
-
-                //區域類別
-                ViewBag.Area = new SelectList(_context.STO_AREA.Where(x => x.AREA_STATE == 1).ToList(), "AREA_NAME", "AREA_NAME", string.Empty);
-
-                //業務人員
-                ViewBag.BusinessList = new SelectList(_context.Pepo10.Where(x => x.Dep == "業務部").ToList(), "PeNo", "Name", string.Empty);
-
-                //司機人員
-                ViewBag.DriverList = new SelectList(_context.Pepo10.Where(x => x.Posi == "司機").ToList(), "PeNo", "Name", string.Empty);
-
-                //客戶類別
-                var orderStatsList = new List<SelectListItem>()
-                {
-                   new SelectListItem {Text="請選擇", Value="" },
-                   new SelectListItem {Text="銷付", Value="1" },
-                   new SelectListItem {Text="進付", Value="2" },
-                };
-
-                ViewBag.CusTypeList = new SelectList(orderStatsList, "Value", "Text", string.Empty);
-
-                //結帳日期
-                var dlienList = new List<SelectListItem>()
-                {
-                   new SelectListItem {Text="請選擇", Value="" },
-                   new SelectListItem {Text="15", Value="15" },
-                   new SelectListItem {Text="20", Value="20" },
-                   new SelectListItem {Text="25", Value="25" },
-                   new SelectListItem {Text="月底", Value="月底" },
-                   new SelectListItem {Text="21", Value="21" },
-                   new SelectListItem {Text="31", Value="31" },
-                };
-
-                ViewBag.DlienList = new SelectList(dlienList, "Value", "Text", string.Empty);
-
-                //稅別
-                var taxTypeList = new List<SelectListItem>()
-                {
-                   new SelectListItem {Text="請選擇", Value="" },
-                   new SelectListItem {Text="零稅", Value="0" },
-                   new SelectListItem {Text="外加", Value="1" },
-                   new SelectListItem {Text="內含", Value="2" },
-                };
-
-                ViewBag.TaxTypeList = new SelectList(taxTypeList, "Value", "Text", string.Empty);
-
-                //單價列印
-                var printPriceList = new List<SelectListItem>()
-                {
-                   new SelectListItem {Text="請選擇", Value="" },
-                   new SelectListItem {Text="是", Value="Y" },
-                   new SelectListItem {Text="否", Value="N" },
-                };
-
-                ViewBag.PrintPriceList = new SelectList(printPriceList, "Value", "Text", string.Empty);
-
-                ViewBag.PriceTypeList = new SelectList(_context.PriceType.OrderBy(x => x.PT_ID).ToList(), "PT_VALUE", "PT_TEXT", string.Empty);
-
-                //計價幣別
-                var ntusList = new List<SelectListItem>()
-                {
-                   new SelectListItem {Text="請選擇", Value="" },
-                   new SelectListItem {Text="NTD", Value="NTD" },
-                };
-
-                ViewBag.NtusList = new SelectList(ntusList, "Value", "Text", string.Empty);
-
-                //付款銀行
-                ViewBag.Paybank = new SelectList(_context.Phase20.Where(x => x.Whereuse == "付款銀行").ToList(), "Phase", "Phase", string.Empty);
-
-                #endregion
-
-                var CSTMList = await _context.Cstm10.Select(x => new CustomerList
-                {
-                    CoNo = x.CoNo,
-                    Coname = x.Coname ?? "",
-                    Company = x.Company ?? "",
-                    Invocomp = x.Invocomp ?? "",
-                    Dlien = x.Dlien,
-                    Fax = x.Fax ?? "",
-                    PrintPrice = x.PrintPrice,
-                    Boss = x.Boss ?? "",
-                    Sales = x.Sales ?? "",
-                    Memo = x.Memo ?? "",
-                    TaxType = x.TaxType,
-                    Tel1 = x.Tel1 ?? "",
-                    Tel2 = x.Tel2 ?? "",
-                    Uniform = x.Uniform ?? "",
-                    Compaddr = x.Compaddr ?? "",
-                    Sendaddr = x.Sendaddr ?? "",
-                    Payaccount = x.Payaccount ?? "",
-                    Paybank = x.Paybank,
-                    Email = x.Email ?? "",
-                    Www = x.Www ?? "",
-                    Prenotget = x.Prenotget,
-                    Total1 = x.Total1,
-                    Tax = x.Tax,
-                    Total2 = x.Total2,
-                    YesGet = x.YesGet,
-                    SubTot = x.SubTot,
-                    NotGet = x.NotGet,
-                    PeNo = x.PeNo,
-                    Product = x.Product ?? "",
-                    AreaNo = x.AreaNo,
-                    Payment = x.Payment ?? "",
-                    ChehkDay = x.ChehkDay,
-                    Ntus = x.Ntus,
-                    Taxrate = x.Taxrate,
-                    Mobile = x.Mobile ?? "",
-                    Discount = x.Discount,
-                    CusType = x.CusType,
-                    PriceType = x.PriceType,
-                    DriveNo = x.DriveNo,
-                    ParentId = x.ParentId ?? _context.Cstm10.Where(x => x.CoNo == x.ParentId).First().Coname,
-                }).ToListAsync();
-
-                //搜尋條件(客戶)
-                if (vm.IsSearch)
-                {
-                    //客戶編號
-                    if (!string.IsNullOrEmpty(vm.CoNo))
-                        CSTMList = await CSTMList.Where(x => x.CoNo.Contains(vm.CoNo)).ToListAsync();
-
-                    //統一編號
-                    if (!string.IsNullOrEmpty(vm.Uniform))
-                        CSTMList = await CSTMList.Where(x => x.Uniform.Contains(vm.Uniform)).ToListAsync();
-
-                    //客戶類別
-                    if (!string.IsNullOrEmpty(vm.CusType))
-                        CSTMList = await CSTMList.Where(x => x.CusType == vm.CusType).ToListAsync();
-
-                    //客戶簡稱
-                    if (!string.IsNullOrEmpty(vm.Coname))
-                        CSTMList = await CSTMList.Where(x => x.Coname.Contains(vm.Coname)).ToListAsync();
-
-                    //公司名稱
-                    if (!string.IsNullOrEmpty(vm.Company))
-                        CSTMList = await CSTMList.Where(x => x.Company.Contains(vm.Company)).ToListAsync();
-
-                    //發票抬頭
-                    if (!string.IsNullOrEmpty(vm.Invocomp))
-                        CSTMList = await CSTMList.Where(x => x.Invocomp.Contains(vm.Invocomp)).ToListAsync();
-
-                    //結帳日期
-                    if (!string.IsNullOrEmpty(vm.Dlien))
-                        CSTMList = await CSTMList.Where(x => x.Dlien == vm.Dlien).ToListAsync();
-
-                    //電話一
-                    if (!string.IsNullOrEmpty(vm.Tel1))
-                        CSTMList = await CSTMList.Where(x => x.Tel1.Contains(vm.Tel1)).ToListAsync();
-
-                    //負責人
-                    if (!string.IsNullOrEmpty(vm.Boss))
-                        CSTMList = await CSTMList.Where(x => x.Boss.Contains(vm.Boss)).ToListAsync();
-
-                    //傳真
-                    if (!string.IsNullOrEmpty(vm.Fax))
-                        CSTMList = await CSTMList.Where(x => x.Fax.Contains(vm.Fax)).ToListAsync();
-
-                    //負責業務
-                    if (!string.IsNullOrEmpty(vm.PeNo))
-                        CSTMList = await CSTMList.Where(x => x.PeNo == vm.PeNo).ToListAsync();
-
-                    //電話二
-                    if (!string.IsNullOrEmpty(vm.Tel2))
-                        CSTMList = await CSTMList.Where(x => x.Tel2.Contains(vm.Tel2)).ToListAsync();
-
-                    //聯絡人
-                    if (!string.IsNullOrEmpty(vm.Sales))
-                        CSTMList = await CSTMList.Where(x => x.Sales.Contains(vm.Sales)).ToListAsync();
-
-                    //行動電話
-                    if (!string.IsNullOrEmpty(vm.Mobile))
-                        CSTMList = await CSTMList.Where(x => x.Mobile.Contains(vm.Mobile)).ToListAsync();
-
-                    //司機
-                    if (!string.IsNullOrEmpty(vm.DriveNo))
-                        CSTMList = await CSTMList.Where(x => x.DriveNo == vm.DriveNo).ToListAsync();
-
-                    //通訊地址
-                    if (!string.IsNullOrEmpty(vm.Compaddr))
-                        CSTMList = await CSTMList.Where(x => x.Compaddr.Contains(vm.Compaddr)).ToListAsync();
-
-                    //稅別
-                    if (!string.IsNullOrEmpty(vm.TaxType))
-                        CSTMList = await CSTMList.Where(x => x.TaxType == vm.TaxType).ToListAsync();
-
-                    //稅率
-                    if (vm.Taxrate != null)
-                        CSTMList = await CSTMList.Where(x => x.Taxrate == vm.Taxrate).ToListAsync();
-
-                    //倉庫地址
-                    if (!string.IsNullOrEmpty(vm.Sendaddr))
-                        CSTMList = await CSTMList.Where(x => x.Sendaddr.Contains(vm.Sendaddr)).ToListAsync();
-
-                    //區域類別
-                    if (!string.IsNullOrEmpty(vm.AreaNo))
-                        CSTMList = await CSTMList.Where(x => x.AreaNo == vm.AreaNo).ToListAsync();
-
-                    //營業項目
-                    if (!string.IsNullOrEmpty(vm.Product))
-                        CSTMList = await CSTMList.Where(x => x.Product.Contains(vm.Product)).ToListAsync();
-
-                    //單價列印
-                    if (!string.IsNullOrEmpty(vm.PrintPrice))
-                        CSTMList = await CSTMList.Where(x => x.PrintPrice == vm.PrintPrice).ToListAsync();
-
-                    //售價類別
-                    if (!string.IsNullOrEmpty(vm.PriceType))
-                        CSTMList = await CSTMList.Where(x => x.PriceType == vm.PriceType).ToListAsync();
-
-                    //現金扣%
-                    if (vm.Discount != null)
-                        CSTMList = await CSTMList.Where(x => x.Discount == vm.Discount).ToListAsync();
-
-                    //計價幣別
-                    if (!string.IsNullOrEmpty(vm.Ntus))
-                        CSTMList = await CSTMList.Where(x => x.Ntus == vm.Ntus).ToListAsync();
-
-                    //付款帳號
-                    if (!string.IsNullOrEmpty(vm.Payaccount))
-                        CSTMList = await CSTMList.Where(x => x.Payaccount.Contains(vm.Payaccount)).ToListAsync();
-
-                    //付款銀行
-                    if (!string.IsNullOrEmpty(vm.Paybank))
-                        CSTMList = await CSTMList.Where(x => x.Paybank == vm.Paybank).ToListAsync();
-
-                    //付款方式
-                    if (!string.IsNullOrEmpty(vm.Payment))
-                        CSTMList = await CSTMList.Where(x => x.Payment.Contains(vm.Payment)).ToListAsync();
-
-                    //電子郵件
-                    if (!string.IsNullOrEmpty(vm.Email))
-                        CSTMList = await CSTMList.Where(x => x.Email.Contains(vm.Email)).ToListAsync();
-
-                    //票期天數
-                    if (vm.ChehkDay != null)
-                        CSTMList = await CSTMList.Where(x => x.ChehkDay == vm.ChehkDay).ToListAsync();
-
-                    //網址
-                    if (!string.IsNullOrEmpty(vm.Www))
-                        CSTMList = await CSTMList.Where(x => x.Www.Contains(vm.Www)).ToListAsync();
-
-                    //備註
-                    if (!string.IsNullOrEmpty(vm.Memo))
-                        CSTMList = await CSTMList.Where(x => x.Memo.Contains(vm.Memo)).ToListAsync();
-                }
-
-                vm.customerList = await CSTMList.Select(x => new CSTMList
-                {
-                    CoName = x.Coname,
-                    CoNo = x.CoNo
-                }).ToListAsync();
-
-                return View(vm);
+                TempData["SearchCriteria"] = JsonConvert.SerializeObject(vm.Cstm10);
             }
-            catch (Exception)
+            else
             {
-                throw;
+                var savedCriteria = TempData["SearchCriteria"] as string;
+
+                if (!string.IsNullOrEmpty(savedCriteria))
+                    vm.Cstm10 = JsonConvert.DeserializeObject<Cstm10>(savedCriteria);
             }
+            vm.CusList = await _service.SearchAsync(vm.Cstm10);
+
+            await PrepareVM(vm);
+            vm.IsAddOrEditMode = false;
+            return View(vm);
         }
 
         /// <summary>
@@ -304,8 +59,11 @@ namespace ERP6.Controllers
         /// <returns></returns>
         public async Task<IActionResult> Add()
         {
-            var vm = new CustomerFormVM();
-            await InitDropdownList(vm);
+            var vm = new CustomerVM()
+            {
+                IsAddOrEditMode = true
+            };
+            await PrepareVM(vm);
             return View(vm);
         }
 
@@ -316,7 +74,7 @@ namespace ERP6.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Add(CustomerFormVM vm)
+        public async Task<IActionResult> Add(CustomerVM vm)
         {
             if (ModelState.IsValid)
             {
@@ -330,8 +88,17 @@ namespace ERP6.Controllers
                     HandleException(ex);
                 }
             }
-
-            await InitDropdownList(vm);
+            else
+            {
+                foreach (var modelState in ModelState.Values)
+                {
+                    foreach (var error in modelState.Errors)
+                    {
+                        System.Diagnostics.Debug.WriteLine(error.ErrorMessage);
+                    }
+                }
+            }
+            await PrepareVM(vm);
             return View(vm);
         }
 
@@ -342,13 +109,13 @@ namespace ERP6.Controllers
         /// <returns></returns>
         public async Task<IActionResult> Edit(string coNo)
         {
-            var vm = new CustomerFormVM()
+            var vm = new CustomerVM()
             {
                 Cstm10 = await _service.GetCustomerByIdAsync(coNo),
-                IsEditMode = true
+                IsAddOrEditMode=true
             };
 
-            await InitDropdownList(vm);
+            await PrepareVM(vm);
 
             return View(vm);
         }
@@ -360,13 +127,21 @@ namespace ERP6.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(CustomerFormVM vm)
+        public async Task<IActionResult> Edit(CustomerVM vm)
         {
             try
             {
                 if (ModelState.IsValid)
                 {
                     await _service.UpdateAsync(vm.Cstm10);
+                    var savedCriteria = TempData["SearchCriteria"] as string;
+
+                    if (!string.IsNullOrEmpty(savedCriteria))
+                    {
+                        var searchCriteria = JsonConvert.DeserializeObject<Cstm10>(savedCriteria);
+                        TempData["SearchCriteria"] = savedCriteria;
+                        return RedirectToAction("Index", new { isEdit=true });
+                    }
                     return RedirectToAction("Index");
                 }
             }
@@ -374,10 +149,8 @@ namespace ERP6.Controllers
             {
                 HandleException(ex);
             }
-
-            await InitDropdownList(vm);
+            await PrepareVM(vm);
             return View(vm);
-
         }
 
         /// <summary>
@@ -439,7 +212,7 @@ namespace ERP6.Controllers
             }
         }
 
-        private async Task InitDropdownList(CustomerFormVM vm)
+        private async Task PrepareVM(CustomerVM vm)
         {
             vm.SalesList = await _service.GetSalesListAsync();
             vm.DriverList = await _service.GetDriveListAsync();
@@ -677,226 +450,152 @@ namespace ERP6.Controllers
         //    return "資料不足";
         //}
 
-        //#region 區域管理
+        public async Task<IActionResult> Area(string AreaNo)
+        {
+            try
+            {
+                #region SelectList
 
-        //public async Task<IActionResult> Area(string AreaNo)
-        //{
-        //    try
-        //    {
-        //        #region SelectList
+                var areaListData = from stoArea in _context.STO_AREA
+                                   select new
+                                   {
+                                       AreaId = stoArea.AREA_ID,
+                                       AreaName = stoArea.AREA_ID + string.Empty + stoArea.AREA_NAME,
+                                   };
 
-        //        var areaListData = from stoArea in _context.STO_AREA
-        //                           select new
-        //                           {
-        //                               AreaId = stoArea.AREA_ID,
-        //                               AreaName = stoArea.AREA_ID + string.Empty + stoArea.AREA_NAME,
-        //                           };
+                ViewBag.AreaList = new SelectList(areaListData.ToList(), "AreaId", "AreaName", string.Empty);
 
-        //        ViewBag.AreaList = new SelectList(areaListData.ToList(), "AreaId", "AreaName", string.Empty);
+                #endregion
 
-        //        #endregion
+                //找出區域資料
+                var areaData = await _context.STO_AREA.Select(x => new AreaList
+                {
+                    AREA_ID = x.AREA_ID,
+                    AREA_NAME = x.AREA_NAME,
+                    AREA_ORDER = x.AREA_ORDER
+                }).ToListAsync();
 
-        //        //找出區域資料
-        //        var areaData = await _context.STO_AREA.Select(x => new AreaList
-        //        {
-        //            AREA_ID = x.AREA_ID,
-        //            AREA_NAME = x.AREA_NAME,
-        //            AREA_ORDER = x.AREA_ORDER
-        //        }).ToListAsync();
+                AreaIndexViewModel vm = new AreaIndexViewModel();
 
-        //        AreaIndexViewModel vm = new AreaIndexViewModel();
+                if (!string.IsNullOrEmpty(AreaNo))
+                {
+                    areaData = await areaData.Where(x => x.AREA_NAME.Contains(AreaNo)).ToListAsync();
+                }
+                vm.areaLst = await areaData.OrderBy(x => x.AREA_ORDER).ToListAsync();
 
-        //        if (!string.IsNullOrEmpty(AreaNo))
-        //        {
-        //            areaData = await areaData.Where(x => x.AREA_NAME.Contains(AreaNo)).ToListAsync();
-        //        }
-        //        vm.areaLst = await areaData.OrderBy(x => x.AREA_ORDER).ToListAsync();
+                return View(vm);
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
 
-        //        return View(vm);
-        //    }
-        //    catch (Exception)
-        //    {
-        //        throw;
-        //    }
-        //}
+        public async Task<IActionResult> AreaEdit(string AreaNo, string AreaName)
+        {
+            try
+            {
+                var intAreaNo = 0;
 
-        //public async Task<IActionResult> AreaEdit(string AreaNo, string AreaName)
-        //{
-        //    try
-        //    {
-        //        var intAreaNo = 0;
+                if (string.IsNullOrEmpty(AreaNo))
+                {
+                    return NotFound();
+                }
 
-        //        if (string.IsNullOrEmpty(AreaNo))
-        //        {
-        //            return NotFound();
-        //        }
+                intAreaNo = int.Parse(AreaNo);
 
-        //        intAreaNo = int.Parse(AreaNo);
+                var areaEditData = await _context.STO_AREA.Where(x => x.AREA_ID == intAreaNo).FirstOrDefaultAsync();
 
-        //        var areaEditData = await _context.STO_AREA.Where(x => x.AREA_ID == intAreaNo).FirstOrDefaultAsync();
+                if (areaEditData != null)
+                {
+                    areaEditData.AREA_NAME = AreaName;
+                    areaEditData.AREA_TIME = DateTime.Now;
+                    areaEditData.AREA_CODE = DateTime.Now.ToString("yyyyMMddhhmmss");
+                }
 
-        //        if (areaEditData != null)
-        //        {
-        //            areaEditData.AREA_NAME = AreaName;
-        //            areaEditData.AREA_TIME = DateTime.Now;
-        //            areaEditData.AREA_CODE = DateTime.Now.ToString("yyyyMMddhhmmss");
-        //        }
+                _context.STO_AREA.Update(areaEditData);
+                await _context.SaveChangesAsync();
 
-        //        _context.STO_AREA.Update(areaEditData);
-        //        await _context.SaveChangesAsync();
+                return Json(1);
+            }
+            catch (Exception)
+            {
 
-        //        return Json(1);
-        //    }
-        //    catch (Exception)
-        //    {
+                throw;
+            }
+        }
 
-        //        throw;
-        //    }
-        //}
+        public async Task<IActionResult> AreaAdd(string AddAreaName)
+        {
+            try
+            {
+                var insertData = new STO_AREA
+                {
+                    AREA_NAME = AddAreaName,
+                    AREA_TIME = DateTime.Now,
+                    AREA_CODE = DateTime.Now.ToString("yyyyMMddhhmmss"),
+                    AREA_ORDER = 0,
+                    AREA_STATE = 1,
+                };
 
-        //public async Task<IActionResult> AreaAdd(string AddAreaName)
-        //{
-        //    try
-        //    {
-        //        var insertData = new STO_AREA
-        //        {
-        //            AREA_NAME = AddAreaName,
-        //            AREA_TIME = DateTime.Now,
-        //            AREA_CODE = DateTime.Now.ToString("yyyyMMddhhmmss"),
-        //            AREA_ORDER = 0,
-        //            AREA_STATE = 1,
-        //        };
+                _context.STO_AREA.Add(insertData);
+                await _context.SaveChangesAsync();
 
-        //        _context.STO_AREA.Add(insertData);
-        //        await _context.SaveChangesAsync();
+                return Json(1);
+            }
+            catch (Exception)
+            {
 
-        //        return Json(1);
-        //    }
-        //    catch (Exception)
-        //    {
+                throw;
+            }
+        }
 
-        //        throw;
-        //    }
-        //}
+        public async Task<IActionResult> DelArea(string AreaNo)
+        {
+            try
+            {
+                var intAreaNo = 0;
 
-        //public async Task<IActionResult> DelArea(string AreaNo)
-        //{
-        //    try
-        //    {
-        //        var intAreaNo = 0;
+                if (string.IsNullOrEmpty(AreaNo))
+                {
+                    return NotFound();
+                }
 
-        //        if (string.IsNullOrEmpty(AreaNo))
-        //        {
-        //            return NotFound();
-        //        }
+                intAreaNo = int.Parse(AreaNo);
 
-        //        intAreaNo = int.Parse(AreaNo);
+                var delData = await _context.STO_AREA.Where(x => x.AREA_ID == intAreaNo).FirstOrDefaultAsync();
 
-        //        var delData = await _context.STO_AREA.Where(x => x.AREA_ID == intAreaNo).FirstOrDefaultAsync();
+                _context.STO_AREA.Remove(delData);
+                await _context.SaveChangesAsync();
 
-        //        _context.STO_AREA.Remove(delData);
-        //        await _context.SaveChangesAsync();
+                return Json(1);
+            }
+            catch (Exception)
+            {
 
-        //        return Json(1);
-        //    }
-        //    catch (Exception)
-        //    {
+                throw;
+            }
+        }
 
-        //        throw;
-        //    }
-        //}
+        public async Task<IActionResult> OrderArea(string[] AreaNos)
+        {
+            try
+            {
+                for (var i = 0; i < AreaNos.Length; i++)
+                {
+                    var areano = Convert.ToInt32(AreaNos[i]);
+                    var data = _context.STO_AREA.Where(x => x.AREA_ID == areano).FirstOrDefault();
+                    data.AREA_ORDER = i + 1;
+                }
 
-        //public async Task<IActionResult> OrderArea(string[] AreaNos)
-        //{
-        //    try
-        //    {
-        //        for (var i = 0; i < AreaNos.Length; i++)
-        //        {
-        //            var areano = Convert.ToInt32(AreaNos[i]);
-        //            var data = _context.STO_AREA.Where(x => x.AREA_ID == areano).FirstOrDefault();
-        //            data.AREA_ORDER = i + 1;
-        //        }
+                await _context.SaveChangesAsync();
 
-        //        await _context.SaveChangesAsync();
-
-        //        return Json(1);
-        //    }
-        //    catch
-        //    {
-        //        throw;
-        //    }
-        //}
-
-        //#endregion 區域管理
-
-        //#region 子公司
-
-        //public async Task<IActionResult> AddNewItem(CustomerIndexViewModel vm)
-        //{
-        //    try
-        //    {
-        //        //檢查是否有母公司編號
-        //        if (string.IsNullOrEmpty(vm.OldCoNo))
-        //        {
-        //            return Json(0);
-        //        }
-
-        //        //檢查子公司編號是否重複
-        //        var checkData = _context.Cstm10.Where(x => x.CoNo == vm.NewItemCoNo).Any();
-
-        //        if (checkData)
-        //        {
-        //            return Json(0);
-        //        }
-
-        //        var insertData = new Cstm10
-        //        {
-        //            CoNo = vm.NewItemCoNo,
-        //            Uniform = vm.NewItemUniform,
-        //            CusType = vm.NewItemCusType,
-        //            Company = vm.NewItemCompany,
-        //            Coname = vm.NewItemConame,
-        //            Invocomp = vm.NewItemInvocomp,
-        //            Dlien = vm.NewItemDlien,
-        //            Tel1 = vm.NewItemTel1,
-        //            Boss = vm.NewItemBoss,
-        //            Fax = vm.NewItemFax,
-        //            PeNo = vm.NewItemPeNo,
-        //            Tel2 = vm.NewItemTel2,
-        //            Sales = vm.NewItemSales,
-        //            Mobile = vm.NewItemMobile,
-        //            DriveNo = vm.NewItemDriveNo,
-        //            Compaddr = vm.NewItemCompaddr,
-        //            TaxType = vm.NewItemTaxType,
-        //            Taxrate = vm.NewItemTaxrate,
-        //            Sendaddr = vm.NewItemSendaddr,
-        //            AreaNo = vm.NewItemAreaNo,
-        //            Product = vm.NewItemProduct,
-        //            PrintPrice = vm.NewItemPrintPrice,
-        //            PriceType = vm.NewItemPriceType,
-        //            Discount = vm.NewItemDiscount,
-        //            Ntus = vm.NewItemNtus,
-
-        //            Payaccount = vm.NewItemPayaccount,
-        //            Paybank = vm.NewItemPaybank,
-        //            Email = vm.NewItemEmail,
-        //            Www = vm.NewItemWww,
-        //            Memo = vm.NewItemMemo,
-        //            ParentId = vm.OldCoNo,
-        //        };
-
-        //        _context.Cstm10.Add(insertData);
-        //        await _context.SaveChangesAsync();
-
-        //        return Json(1);
-        //    }
-        //    catch (Exception)
-        //    {
-
-        //        throw;
-        //    }
-        //}
-
-        //#endregion 子公司
+                return Json(1);
+            }
+            catch
+            {
+                throw;
+            }
+        }
     }
 }
