@@ -12,15 +12,16 @@ using Microsoft.AspNetCore.Http;
 using System.IO;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
+using System.Diagnostics;
 
 namespace ERP6.Controllers
 {
     public class StockController : Controller
     {
         private readonly EEPEF01Context _context;
-        private readonly AjaxsController _ajax;        
+        private readonly AjaxsController _ajax;
 
-        public StockController(EEPEF01Context context , AjaxsController ajax)
+        public StockController(EEPEF01Context context, AjaxsController ajax)
         {
             _context = context;
             _ajax = ajax;
@@ -208,15 +209,15 @@ namespace ERP6.Controllers
                 vm.GPM3 = ((vm.SPrice3 ?? 0 - vm.Price3 ?? 0) - (vm.Price3 ?? 0)) / vm.SPrice3 ?? 0 * 100;
 
                 // 價格名稱
-                var PriceTypeList = await _context.PriceType.OrderBy(x => x.PT_ID).Select(x=>new PriceTypeList 
+                var PriceTypeList = await _context.PriceType.OrderBy(x => x.PT_ID).Select(x => new PriceTypeList
                 {
-                    PT_ID = x.PT_ID ,
-                    PT_TEXT = x.PT_TEXT ,
+                    PT_ID = x.PT_ID,
+                    PT_TEXT = x.PT_TEXT,
                     PT_VALUE = x.PT_VALUE
                 }).ToListAsync();
 
                 ViewBag.PriceTypeList = PriceTypeList;
-                
+
                 var PriceTypes = new Dictionary<string, string>();
                 PriceTypes["First"] = PriceTypeList.Where(x => x.PT_ID == 1).FirstOrDefault()?.PT_VALUE;
                 PriceTypes["Second"] = PriceTypeList.Where(x => x.PT_ID == 2).FirstOrDefault()?.PT_VALUE;
@@ -517,8 +518,8 @@ namespace ERP6.Controllers
                 vm.LastModidate = DateTime.ParseExact(updateData.LastModidate, "yyyyMMdd", null).ToString("yyyy-MM-dd");
                 vm.LastModiuser = updateData.LastModiuser;
                 vm.ST_PS = updateData.ST_PS;
-                vm.IsOpen = (bool)updateData.IsOpen;
-                vm.IsShow = (bool)updateData.IsShow;
+                vm.IsOpen = updateData.IsOpen ?? false;
+                vm.IsShow = updateData.IsShow ?? false;
                 vm.UnitPara1 = updateData.UnitPara1;
                 vm.UnitPara2 = updateData.UnitPara2;
                 vm.UnitPara3 = updateData.UnitPara3;
@@ -871,8 +872,9 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
+                Debug.Write(ex.StackTrace);
                 throw;
             }
 
@@ -895,21 +897,21 @@ namespace ERP6.Controllers
                 {
                     var stockData = _context.Stock10.Find(vm.PartNo);
 
-                    if(stockData != null)
+                    if (stockData != null)
                     {
                         string imagePath = stockData.ImagePath ?? "";
                         string imageName = stockData.ImageName ?? "";
 
                         // 更新圖片
                         if (vm.Image != null && vm.Image.Length > 0)
-                        {                        
+                        {
                             // 先儲存舊檔名
                             string OldFile = imagePath;
                             // 儲存圖片
                             imagePath = await _ajax.UploadFile(vm.Image, "image/stock10");
                             imageName = vm.Image.FileName.ToString();
                             // 刪除舊圖片
-                            _ajax.DeleteFile(OldFile,"image/stock10");
+                            _ajax.DeleteFile(OldFile, "image/stock10");
                         }
 
                         stockData.Barcode = vm.Barcode ?? "";
@@ -1316,13 +1318,13 @@ namespace ERP6.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public async Task<string> ChangePartNo(string PartNo , string NewPartNo)
+        public async Task<string> ChangePartNo(string PartNo, string NewPartNo)
         {
             string result = "";
             if (!String.IsNullOrEmpty(PartNo) && !String.IsNullOrEmpty(NewPartNo))
             {
                 var NewProduct = await _context.Stock10.FindAsync(NewPartNo);
-                if(NewProduct != null) { return "產品編號已存在，請重新輸入"; }
+                if (NewProduct != null) { return "產品編號已存在，請重新輸入"; }
 
                 //var Product = await _context.Stock10.Where(x => x.PartNo == PartNo).FirstOrDefaultAsync();
                 var Product = await _context.Stock10.FindAsync(PartNo);
@@ -1340,7 +1342,7 @@ namespace ERP6.Controllers
 
                         return "success";
                     }
-                    catch(Exception e)
+                    catch (Exception e)
                     {
                         return "發生錯誤";
                     }
@@ -1393,14 +1395,14 @@ namespace ERP6.Controllers
 
                 return Json(1);
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 return Json(0);
             }
         }
 
         [HttpPost]
-        public async Task<IActionResult> EditType(int TypeNo , string TypeName , bool TypeStatus)
+        public async Task<IActionResult> EditType(int TypeNo, string TypeName, bool TypeStatus)
         {
             try
             {
@@ -1417,7 +1419,7 @@ namespace ERP6.Controllers
                     return Json(0);
                 }
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 return Json(0);
             }
@@ -1431,7 +1433,7 @@ namespace ERP6.Controllers
                 if (TypeNo > 0)
                 {
                     var Type = await _context.StockTypes.FindAsync(TypeNo);
-                    if(Type != null)
+                    if (Type != null)
                     {
                         _context.StockTypes.Remove(Type);
                         await _context.SaveChangesAsync();
@@ -1442,9 +1444,9 @@ namespace ERP6.Controllers
                 else
                 {
                     return Json(0);
-                }                
+                }
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 return Json(0);
             }
@@ -1455,34 +1457,34 @@ namespace ERP6.Controllers
         {
             try
             {
-                if(TypeNos.Length > 0)
+                if (TypeNos.Length > 0)
                 {
-                    for(var i = 0; i < TypeNos.Length; i++)
+                    for (var i = 0; i < TypeNos.Length; i++)
                     {
                         var Type = await _context.StockTypes.FindAsync(TypeNos[i]);
                         Type.TYPE_ORDER = i + 1;
                     }
-                    await _context.SaveChangesAsync();                    
+                    await _context.SaveChangesAsync();
                 }
                 return Json(1);
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 return Json(0);
             }
         }
 
         [HttpPost]
-        public async Task<IActionResult> ChangePriceName(int[] PT_ID , string[] PT_TEXT , string[] PT_VALUE)
+        public async Task<IActionResult> ChangePriceName(int[] PT_ID, string[] PT_TEXT, string[] PT_VALUE)
         {
-            if(PT_ID.Length > 0)
+            if (PT_ID.Length > 0)
             {
-                for(var i = 0; i < PT_ID.Length; i++)
+                for (var i = 0; i < PT_ID.Length; i++)
                 {
                     if (PT_ID[i] > 0)
                     {
                         var PriceType = _context.PriceType.Find(PT_ID[i]);
-                        if(PriceType != null)
+                        if (PriceType != null)
                         {
                             PriceType.PT_TEXT = PT_TEXT[i] ?? "";
                             PriceType.PT_VALUE = PT_VALUE[i] ?? "";
