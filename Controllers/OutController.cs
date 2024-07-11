@@ -242,7 +242,7 @@ namespace ERP6.Controllers
             return View(vm);
         }
 
-        public async Task<IActionResult> BatchPrintSettings()
+        public IActionResult BatchPrintSettings()
         {
             var vm = new BatchPrintVM()
             {
@@ -447,29 +447,61 @@ namespace ERP6.Controllers
             {
                 var autoOutNo = string.Empty;
                 var strDate = DateTime.Now.ToString("yyyyMM");
-                var Out10DataCount = _context.Out10.Where(x => x.OutNo.Contains(strDate) && x.OutType == vm.OutType).Count();
-                // 無資料取新的
-                if (Out10DataCount == 0)
+                //var Out10DataCount = _context.Out10.Where(x => x.OutNo.Contains(strDate) && x.OutType == vm.OutType).Count();
+
+                //// 無資料取新的
+                //if (Out10DataCount == 0)
+                //{
+                //    autoOutNo = strDate + (vm.OutType == "1" ? "5001" : "8001");
+                //}
+                //else
+                //{
+                //    var LastOutNo = "";
+
+                //    if (vm.OutType == "1")
+                //    {
+                //        LastOutNo = _context.Out10.Where(x => x.OutNo.Contains(strDate + "5") && x.OutType == "1").OrderByDescending(x => x.OutNo).FirstOrDefault().OutNo;
+                //    }
+                //    else
+                //    {
+                //        var DefaultOut = _context.Out10.Where(x => x.OutNo.Contains(strDate) && !x.OutNo.Contains(strDate + "5") && x.OutType == vm.OutType).OrderByDescending(x => x.OutNo).FirstOrDefault();
+                //        LastOutNo = DefaultOut != null ? DefaultOut.OutNo : strDate + "8000";
+                //    }
+
+                //    var lastDataNum = int.Parse(LastOutNo) + 1;
+
+                //    autoOutNo = lastDataNum.ToString();
+                //}
+
+                string prefix = vm.OutType == "1" ? "5" : "8";
+                string fullPrefix = strDate + prefix;
+                var lastOutNo = _context.Out10
+                    .Where(x => x.OutNo.StartsWith(fullPrefix) && x.OutType == vm.OutType)
+                    .OrderByDescending(x => x.OutNo)
+                    .Select(x => x.OutNo)
+                    .FirstOrDefault();
+
+                if (string.IsNullOrEmpty(lastOutNo))
                 {
-                    autoOutNo = strDate + (vm.OutType == "1" ? "5001" : "8001");
+                    autoOutNo = fullPrefix + "001";
                 }
                 else
                 {
-                    var LastOutNo = "";
-                    if (vm.OutType == "1")
-                    {
-                        LastOutNo = _context.Out10.Where(x => x.OutNo.Contains(strDate)).OrderByDescending(x => x.OutNo).FirstOrDefault().OutNo;
-                    }
-                    else
-                    {
-                        var DefaultOut = _context.Out10.Where(x => x.OutNo.Contains(strDate) && !x.OutNo.Contains(strDate + "5") && x.OutType == vm.OutType).OrderByDescending(x => x.OutNo).FirstOrDefault();
-                        LastOutNo = DefaultOut != null ? DefaultOut.OutNo : strDate + "8000";
-                    }
-
-                    var lastDataNum = int.Parse(LastOutNo) + 1;
-
-                    autoOutNo = lastDataNum.ToString();
+                    autoOutNo = (int.Parse(lastOutNo) + 1).ToString();
                 }
+
+
+
+                //if (vm.OutType == "1")
+                //{
+                //    var lastOutNo = _context.Out10.Where(x => x.OutNo.Contains(strDate + "5") && x.OutType == "1")?.OrderByDescending(x => x.OutNo).FirstOrDefault().OutNo;
+                //    autoOutNo = lastOutNo == null ? "5001" : (int.Parse(lastOutNo) + 1).ToString();
+                //}
+                //else if (vm.OutType=="2")
+                //{
+                //    var lastOutNo = _context.Out10.Where(x => x.OutNo.Contains(strDate + "8") && x.OutType == "2")?.OrderByDescending(x => x.OutNo).FirstOrDefault().OutNo;
+                //    autoOutNo = lastOutNo == null ? "8001" : (int.Parse(lastOutNo) + 1).ToString();
+                //}
 
                 vm.OutNo = autoOutNo;
 
@@ -477,8 +509,8 @@ namespace ERP6.Controllers
                 {
                     OutNo = vm.OutNo ?? "",
                     OutType = vm.OutType ?? "",
-                    OutDate = !String.IsNullOrEmpty(vm.OutDate) ? vm.OutDate.Replace("-", "") : "",
-                    Paymonth = !String.IsNullOrEmpty(vm.Paymonth) ? vm.Paymonth.Replace("-", "") : "",
+                    OutDate = !string.IsNullOrEmpty(vm.OutDate) ? vm.OutDate.Replace("-", "") : "",
+                    Paymonth = !string.IsNullOrEmpty(vm.Paymonth) ? vm.Paymonth.Replace("-", "") : "",
                     Ntus = vm.Ntus ?? "",
                     CoNo = vm.CoNo ?? "",
                     Memo = vm.Memo ?? "",
@@ -509,30 +541,30 @@ namespace ERP6.Controllers
 
                 for (var i = 0; i < out20SerNo.Count(); i++)
                 {
-                    if (!String.IsNullOrEmpty(out20PartNo[i]))
+                    if (!string.IsNullOrEmpty(out20PartNo[i]))
                     {
                         var insertOut20Data = new Out20()
                         {
                             OutNo = vm.OutNo ?? "",
                             Serno = i + 1,
                             PartNo = out20PartNo[i] ?? "",
-                            Qty = !String.IsNullOrEmpty(out20Qty[i]) ? Convert.ToDouble(out20Qty[i]) : 0,
-                            Price = !String.IsNullOrEmpty(out20Price[i]) ? Convert.ToDouble(out20Price[i]) : 0,
-                            Amount = !String.IsNullOrEmpty(out20Amount[i]) ? Convert.ToDouble(out20Amount[i]) : 0,
-                            Discount = !String.IsNullOrEmpty(out20Discount[i]) ? Convert.ToDouble(out20Discount[i]) : 0,
+                            Qty = !string.IsNullOrEmpty(out20Qty[i]) ? Convert.ToDouble(out20Qty[i]) : 0,
+                            Price = !string.IsNullOrEmpty(out20Price[i]) ? Convert.ToDouble(out20Price[i]) : 0,
+                            Amount = !string.IsNullOrEmpty(out20Amount[i]) ? Convert.ToDouble(out20Amount[i]) : 0,
+                            Discount = !string.IsNullOrEmpty(out20Discount[i]) ? Convert.ToDouble(out20Discount[i]) : 0,
                             Unit = out20Unit[i] ?? "",
                             Memo = out20Memo[i] ?? "",
-                            SPrice = !String.IsNullOrEmpty(out20SPrice[i]) ? Convert.ToDouble(out20SPrice[i]) : 0,
-                            PPrice = !String.IsNullOrEmpty(out20PPrice[i]) ? Convert.ToDouble(out20PPrice[i]) : 0,
+                            SPrice = !string.IsNullOrEmpty(out20SPrice[i]) ? Convert.ToDouble(out20SPrice[i]) : 0,
+                            PPrice = !string.IsNullOrEmpty(out20PPrice[i]) ? Convert.ToDouble(out20PPrice[i]) : 0,
                             IsPromise = out20Sale.Contains(out20SerNo[i]) ? "1" : null,
                         };
 
                         if (vm.OutType == "2")
                         {
-                            insertOut20Data.BROKEN = !String.IsNullOrEmpty(out20BQty[i]) ? Convert.ToInt32(out20BQty[i]) : 0;
-                            insertOut20Data.PERFECT = !String.IsNullOrEmpty(out20PQty[i]) ? Convert.ToInt32(out20PQty[i]) : 0;
-                            insertOut20Data.EXPIRED = !String.IsNullOrEmpty(out20EQty[i]) ? Convert.ToInt32(out20EQty[i]) : 0;
-                            insertOut20Data.OTHER = !String.IsNullOrEmpty(out20OQty[i]) ? Convert.ToInt32(out20OQty[i]) : 0;
+                            insertOut20Data.BROKEN = !string.IsNullOrEmpty(out20BQty[i]) ? Convert.ToInt32(out20BQty[i]) : 0;
+                            insertOut20Data.PERFECT = !string.IsNullOrEmpty(out20PQty[i]) ? Convert.ToInt32(out20PQty[i]) : 0;
+                            insertOut20Data.EXPIRED = !string.IsNullOrEmpty(out20EQty[i]) ? Convert.ToInt32(out20EQty[i]) : 0;
+                            insertOut20Data.OTHER = !string.IsNullOrEmpty(out20OQty[i]) ? Convert.ToInt32(out20OQty[i]) : 0;
                         }
 
                         await _context.Out20.AddAsync(insertOut20Data);
