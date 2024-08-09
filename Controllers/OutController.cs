@@ -1,4 +1,5 @@
 ﻿using ERP6.Models;
+using ERP6.Services;
 using ERP6.ViewModels.Out;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -12,15 +13,20 @@ using X.PagedList;
 
 namespace ERP6.Controllers
 {
+    /// <summary>
+    /// C209_出貨單資料建檔
+    /// </summary>
     public class OutController : Controller
     {
         private readonly EEPEF01Context _context;
         private readonly AjaxsController _ajax;
+        private readonly IOutService _servive;
 
-        public OutController(EEPEF01Context context, AjaxsController ajax)
+        public OutController(EEPEF01Context context, AjaxsController ajax,IOutService outService)
         {
             _context = context;
             _ajax = ajax;
+            _servive = outService;
         }
 
         ///<summary>
@@ -28,6 +34,7 @@ namespace ERP6.Controllers
         ///</summary>
         public async Task<IActionResult> Index(IndexViewModel vm)
         {
+            vm.SalesList = await _servive.GetSalesListAsync();
             var outTypeList = new List<SelectListItem>()
                 {
                    new SelectListItem {Text="請選擇", Value="" },
@@ -35,21 +42,6 @@ namespace ERP6.Controllers
                    new SelectListItem {Text="出貨退回", Value="2" },
                 };
             ViewBag.OutTypeList = new SelectList(outTypeList, "Value", "Text", string.Empty);
-
-            //=====20240531=====
-            //var dlienList = new List<SelectListItem>()
-            //{
-            //   new SelectListItem {Text="請選擇", Value="" },
-            //   new SelectListItem {Text="15", Value="15" },
-            //   new SelectListItem { Text = "20", Value = "20" },
-            //   new SelectListItem {Text="25", Value="25" },
-            //   new SelectListItem {Text="月底", Value="月底" },
-            //   new SelectListItem {Text="21", Value="21" },
-            //   new SelectListItem {Text="31", Value="31" },
-            //};
-
-            //ViewBag.DlienList = new SelectList(dlienList, "Value", "Text", string.Empty);
-            //=====20240531=====
 
             var USERS = _context.Users.ToList();
 
@@ -326,7 +318,6 @@ namespace ERP6.Controllers
             vm.Editid = outno != null ? outno.Editid : "";
             vm.Tallyid = outno != null ? outno.Tallyid : "";
 
-
             // 上筆訂單
             var LastOut = _context.Out10.Where(x => x.CoNo == vm.CoNo && String.Compare(x.OutNo, OutNo) <= 0 && x.OutNo != OutNo && x.OutType == "1").OrderByDescending(x => x.OutNo).FirstOrDefault();
             var ListOutNO = LastOut != null ? LastOut.OutNo : "";
@@ -334,14 +325,7 @@ namespace ERP6.Controllers
             // 所有訂購過的產品編號
             var LastOutPart = _context.Out20.Join(_context.Out10.Where(x => x.CoNo == vm.CoNo && String.Compare(x.OutNo, OutNo) <= 0 && x.OutNo != OutNo && x.OutType == "1")
                     , x => x.OutNo, y => y.OutNo, (x, y) => new { PartNo = x.PartNo, Qty = x.Qty }).Where(x => x.Qty > 0).Select(x => x.PartNo).Distinct().ToList();
-            //var LastOutPart = LastOut != null ? _context.Out20.Where(x => x.OutNo == ListOutNO).OrderBy(x => x.Serno).Select(x => x.PartNo).ToList() : new List<string>();
 
-
-            //var test = await _context.Out20.Where(x => x.OutNo == OutNo).ToListAsync();
-
-            //var test2 = await _context.Out20.Join(_context.Stock10, x => x.PartNo, y => y.PartNo, (x, y) => new { x, y }).ToListAsync();
-
-            //var test3 = await _context.Out20.Join(_context.Stock10, x => x.PartNo, y => y.PartNo, (x, y) => new { x , y } ).Where(z=>z.x.OutNo == OutNo).ToListAsync();
             //子表列表資料
             vm.out20List = await _context.Out20.Join(_context.Stock10, x => x.PartNo, y => y.PartNo, (x, y) => new Out20List
             {

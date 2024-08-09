@@ -43,6 +43,8 @@ namespace ERP6.ViewModels.Out
         /// </summary>
         public List<SelectListItem> DlienList { get; set; }
 
+        public SelectList SalesList { get; set; }
+
         public IndexViewModel()
         {
             DlienList = new List<SelectListItem>()

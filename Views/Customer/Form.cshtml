@@ -3,7 +3,7 @@
 <form id="Form" method="post">
     <div class="inside-wrap">
         <div class="inside-overflow">
-            @Html.ValidationSummary(true,"", new { @class = "text-danger" })
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
             <div class="form-wrap">
                 <div class="form-group">
                     <div class="form-row">
@@ -95,7 +95,7 @@
                         <div class="form-flex f-s">
                             <div class="form-input">
                                 @Html.LabelFor(x => x.Cstm10.PeNo, "負責業務*")
-                                @Html.DropDownListFor(x => x.Cstm10.PeNo, Model.SalesList, "請選擇", new { @class = "form-control" , @required = "required" })
+                                @Html.DropDownListFor(x => x.Cstm10.PeNo, Model.SalesList, "請選擇", new { @class = "form-control", @required = "required" })
                             </div>
                         </div>
                     </div>
@@ -142,8 +142,8 @@
 
                         <div class="form-flex f-s">
                             <div class="form-input col-2">
-                                @Html.LabelFor(x => x.Cstm10.TaxType, "稅別")
-                                @Html.DropDownListFor(x => x.Cstm10.TaxType, Model.TaxTypeList, "請選擇")
+                                @Html.LabelFor(x => x.Cstm10.TaxType, "稅別*")
+                                @Html.DropDownListFor(x => x.Cstm10.TaxType, Model.TaxTypeList, "請選擇", new { @required = "required" })
                             </div>
 
                             <div class="form-input unit-percent col-2">
@@ -189,7 +189,7 @@
                         <div class="form-flex f-1">
                             <div class="form-input">
                                 @Html.LabelFor(x => x.Cstm10.PriceType, "售價類別*")
-                                @Html.DropDownListFor(x => x.Cstm10.PriceType, Model.PriceTypeList, "請選擇", new { @class = "form-control" , @required = "required" })
+                                @Html.DropDownListFor(x => x.Cstm10.PriceType, Model.PriceTypeList, "請選擇", new { @class = "form-control", @required = "required" })
                             </div>
                         </div>
 

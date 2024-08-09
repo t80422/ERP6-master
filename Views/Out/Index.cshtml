@@ -111,10 +111,7 @@
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label>結帳日期</label>
-                                                <!--20240531-->
-                                                @*@Html.DropDownListFor(x => x.Dlien, ViewBag.DlienList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled = "disabled" })*@
                                                 @Html.DropDownListFor(x => x.Dlien, Model.DlienList, "請選擇", new { @class = "form-control", @disabled = "disabled" })
-                                                <!--20240531-->
                                             </div>
                                         </div>
                                         <div class="form-flex f-2">
@@ -154,7 +151,7 @@
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label for="">業務人員</label>
-                                                <input type="text" id="PeNo" class="easyui-combobox" readonly="readonly" name="PeNo" />
+                                                @Html.DropDownListFor(x => x.PeNo, Model.SalesList, "請選擇", new { @class = "form-control", @disabled = "disabled" })
                                             </div>
                                         </div>
                                         <div class="form-flex f-2">
@@ -456,12 +453,12 @@
         });
 
         //業務人員
-        $('#PeNo').combobox({
+        @*$('#PeNo').combobox({
             url: "@Url.Action("AjaxSalesForEasyUI", "Ajaxs")",
             required: false,
             valueField: 'id',
             textField: 'text'
-        });
+        });*@
 
         //司機人員
         $('#DriveNo').combobox({
@@ -572,7 +569,6 @@
                 method: "POST",
                 data: { OutNo: outNo },
                 success: function (data) {
-                    //console.log(data)
                     $("#OutNo").val(data.outNo);
                     $("#OutType").val(data.outType);
                     $("#OutDate").val(data.outDate);
@@ -584,7 +580,7 @@
                     $("#Userid").val(data.userid);
                     $("#StockPass").val(data.stockPass);
                     $("#YnClose").val(data.ynClose);
-                    $("#PeNo").combobox('setValue', data.peNo);
+                    $('#PeNo').val(data.peNo)
                     $("#KeyinDate").val(data.keyinDate);
                     $("#YesGet").val(data.yesGet);
                     $("#CashDis").val(data.cashDis);
@@ -682,7 +678,6 @@
 
         // 關閉輸入狀態
         function openReadonly() {
-
             $('#IsSearch').val(false)
 
             $('.top-toollist ul li').show();
@@ -702,7 +697,8 @@
             $("#Userid").attr('readonly',true);
             $("#StockPass").attr('readonly',true);
             $("#YnClose").attr('readonly',true);
-            $("#PeNo").combobox('readonly', true);
+            //$("#PeNo").combobox('disabled', true);
+            $('#PeNo').attr('disabled',true)
             $("#KeyinDate").attr('readonly',true);
             $("#YesGet").attr('readonly',true);
             $("#CashDis").attr('readonly',true);
@@ -814,7 +810,7 @@
             $("#Userid").val('');
             $("#StockPass").val('');
             $("#YnClose").val('');
-            $("#PeNo").combobox('setValue', '');
+            $("#PeNo").val('');
             $("#KeyinDate").val('');
             $("#YesGet").val('');
             $("#CashDis").val('');
@@ -847,7 +843,7 @@
             $("#Userid").removeAttr('readonly');
             $("#StockPass").removeAttr('readonly');
             $("#YnClose").removeAttr('readonly');
-            $("#PeNo").combobox('readonly', false);
+            $("#PeNo").removeAttr('disabled');
             $("#KeyinDate").removeAttr('readonly');
             $("#YesGet").removeAttr('readonly');
             $("#CashDis").removeAttr('readonly');
@@ -909,9 +905,7 @@
 
         $('.toCstm').click(function () {
             var cono = $('input[name="CoNo"]').val()
-            //var outno = $('input[name="OutNo"]').val()
             if (cono) {
-                //location.href = "@Url.Action("CSTMEdit","Out")" + "?CoNo=" + cono + "&OutNo=" + outno;
                 window.open("@Url.Action("Index","Customer")" + "?CoNo=" + cono + "&Back=true&IsSearch=true")
             }
         })
@@ -927,25 +921,9 @@
             if (!outNo) {
                 alert("找不到編輯資料!");
             } else {
-                //$.ajax({
-                //    url:"@Url.Action("Print","Out")",
-                //    method:'POST',
-                //    data:{OutNo:outNo},
-                //    async:false,
-                //    success:function(){
-                //        console.log("success")
-                //        $('.loading-wrap').hide()
-                //    },
-                //    error:function(err){
-                //        alert("發生錯誤")
-                //        console.log(err)
-                //        $('.loading-wrap').hide()
-                //    }
-                //})
                 window.location.href='@Url.Action("Print","Out")'+"?OutNo="+outNo;
                 $('.loading-wrap').hide();
             }
-
         })
     })
 </script>

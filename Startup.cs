@@ -85,6 +85,7 @@ namespace ERP6
             services.AddScoped<IOut3040Service, Out3040Service>();
             services.AddScoped<IVendorService, VendorService>();
             services.AddScoped<ICustomerService, CustomerService>();
+            services.AddScoped<IOutService, OutService>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
