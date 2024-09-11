@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ERP6.ViewModels
 {
-    public class SelectLists
+    public class CommonSelectLists
     {
         /// <summary>
         /// 售價類別選單
@@ -46,7 +46,7 @@ namespace ERP6.ViewModels
 
         public SelectList Accno10List { get; set; }
 
-        public SelectLists()
+        public CommonSelectLists()
         {
             InPriceTypeList = new List<SelectListItem>()
             {

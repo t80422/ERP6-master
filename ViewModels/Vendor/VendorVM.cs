@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ERP6.ViewModels.Vendor
 {
-    public class VendorVM : SelectLists
+    public class VendorVM : CommonSelectLists
     {
         public Vendor10 Vendor10 { get; set; }
         public List<VendorListItem> VendorList { get; set; }

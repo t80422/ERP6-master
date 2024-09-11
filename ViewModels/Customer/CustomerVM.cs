@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ERP6.ViewModels.Customer
 {
-    public class CustomerVM : SelectLists
+    public class CustomerVM : CommonSelectLists
     {
         public Cstm10 Cstm10 { get; set; }
 
