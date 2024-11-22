@@ -415,7 +415,6 @@ namespace ERP6.Controllers
             vm.OutType = "1";
             vm.KeyinDate = DateTime.Today.ToString("yyyy-MM-dd");
             vm.OutDate = DateTime.Today.AddDays(1).ToString("yyyy-MM-dd");
-            //vm.Paymonth = DateTime.Today.AddDays(25).ToString("yyyy-MM");
             vm.Paymonth = "";
 
             return View(vm);
@@ -431,39 +430,17 @@ namespace ERP6.Controllers
             {
                 var autoOutNo = string.Empty;
                 var strDate = DateTime.Now.ToString("yyyyMM");
-                //var Out10DataCount = _context.Out10.Where(x => x.OutNo.Contains(strDate) && x.OutType == vm.OutType).Count();
-
-                //// 無資料取新的
-                //if (Out10DataCount == 0)
-                //{
-                //    autoOutNo = strDate + (vm.OutType == "1" ? "5001" : "8001");
-                //}
-                //else
-                //{
-                //    var LastOutNo = "";
-
-                //    if (vm.OutType == "1")
-                //    {
-                //        LastOutNo = _context.Out10.Where(x => x.OutNo.Contains(strDate + "5") && x.OutType == "1").OrderByDescending(x => x.OutNo).FirstOrDefault().OutNo;
-                //    }
-                //    else
-                //    {
-                //        var DefaultOut = _context.Out10.Where(x => x.OutNo.Contains(strDate) && !x.OutNo.Contains(strDate + "5") && x.OutType == vm.OutType).OrderByDescending(x => x.OutNo).FirstOrDefault();
-                //        LastOutNo = DefaultOut != null ? DefaultOut.OutNo : strDate + "8000";
-                //    }
-
-                //    var lastDataNum = int.Parse(LastOutNo) + 1;
-
-                //    autoOutNo = lastDataNum.ToString();
-                //}
-
                 string prefix = vm.OutType == "1" ? "5" : "8";
                 string fullPrefix = strDate + prefix;
-                var lastOutNo = _context.Out10
-                    .Where(x => x.OutNo.StartsWith(fullPrefix) && x.OutType == vm.OutType)
-                    .OrderByDescending(x => x.OutNo)
-                    .Select(x => x.OutNo)
-                    .FirstOrDefault();
+                //var lastOutNo = _context.Out10.Where(x => x.OutNo.StartsWith(fullPrefix) && x.OutType == vm.OutType)
+                //                              .OrderByDescending(x => x.OutNo)
+                //                              .Select(x => x.OutNo)
+                //                              .FirstOrDefault();
+
+                var lastOutNo = _context.Out10.Where(x => x.OutNo.StartsWith(fullPrefix))
+                                              .OrderByDescending(x => x.OutNo)
+                                              .Select(x => x.OutNo)
+                                              .FirstOrDefault();
 
                 if (string.IsNullOrEmpty(lastOutNo))
                 {
@@ -473,19 +450,6 @@ namespace ERP6.Controllers
                 {
                     autoOutNo = (int.Parse(lastOutNo) + 1).ToString();
                 }
-
-
-
-                //if (vm.OutType == "1")
-                //{
-                //    var lastOutNo = _context.Out10.Where(x => x.OutNo.Contains(strDate + "5") && x.OutType == "1")?.OrderByDescending(x => x.OutNo).FirstOrDefault().OutNo;
-                //    autoOutNo = lastOutNo == null ? "5001" : (int.Parse(lastOutNo) + 1).ToString();
-                //}
-                //else if (vm.OutType=="2")
-                //{
-                //    var lastOutNo = _context.Out10.Where(x => x.OutNo.Contains(strDate + "8") && x.OutType == "2")?.OrderByDescending(x => x.OutNo).FirstOrDefault().OutNo;
-                //    autoOutNo = lastOutNo == null ? "8001" : (int.Parse(lastOutNo) + 1).ToString();
-                //}
 
                 vm.OutNo = autoOutNo;
 

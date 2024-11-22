@@ -1,15 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using ERP6.Models;
+using ERP6.ViewModels.Home;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using NETCore.Encrypt;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using ERP6.Models;
-using Microsoft.AspNetCore.Http;
-using System.Text;
-using ERP6.ViewModels.Home;
-using NETCore.Encrypt;
 
 namespace ERP6.Controllers
 {
@@ -38,8 +35,6 @@ namespace ERP6.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            var test = EncryptPwd("12345");
-
             //如果有再檢查新密碼欄位是否有資料
             if (!string.IsNullOrEmpty(checkdata.NewPwd))
             {
@@ -51,7 +46,7 @@ namespace ERP6.Controllers
                 {
                     password = EncryptPwd(userPW);
                 }
-                
+
                 var result = await _context.Users.Where(x => x.Userid == userAC && x.NewPwd == password).FirstOrDefaultAsync();
                 var permission = result != null ? (result.PERMISSIONS).Split('_') : new string[1] { "0" };
                 //新增權限
@@ -79,24 +74,6 @@ namespace ERP6.Controllers
 
                 return RedirectToAction(nameof(Index), "Home", new HomeIndexViewModel { UserAC = userAC });
             }
-
-            //var Result = await _context.Users.Where(x => x.Userid == userAC).FirstOrDefaultAsync();
-
-            //if (Result == null)
-            //{
-            //    HttpContext.Session.SetString("msg", "帳密錯誤");
-            //    return RedirectToAction(nameof(Index));
-            //}
-            //else
-            //{
-            //    HttpContext.Session.SetString("msg", "");
-
-            //    HttpContext.Session.SetString("UserAc", Result.Userid);
-            //    HttpContext.Session.SetString("UserName", Result.Username);
-
-            //}
-
-            //return RedirectToAction(nameof(Index), "Home", new HomeIndexViewModel { UserAC = userAC, UserPW = userPW });
         }
 
         public async Task<IActionResult> Out()
