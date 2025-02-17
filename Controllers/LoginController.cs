@@ -36,7 +36,7 @@ namespace ERP6.Controllers
             }
 
             //如果有再檢查新密碼欄位是否有資料
-            if (!string.IsNullOrEmpty(checkdata.NewPwd))
+            if (!string.IsNullOrEmpty(checkdata.Newpwd))
             {
                 //如果新密碼欄位有資料
                 //密碼檢查
@@ -47,8 +47,8 @@ namespace ERP6.Controllers
                     password = EncryptPwd(userPW);
                 }
 
-                var result = await _context.Users.Where(x => x.Userid == userAC && x.NewPwd == password).FirstOrDefaultAsync();
-                var permission = result != null ? (result.PERMISSIONS).Split('_') : new string[1] { "0" };
+                var result = await _context.Users.Where(x => x.Userid == userAC && x.Newpwd == password).FirstOrDefaultAsync();
+                var permission = result != null ? (result.Permissions).Split('_') : new string[1] { "0" };
                 //新增權限
                 if (result == null || Convert.ToInt32(permission[0]) < 99)
                 {

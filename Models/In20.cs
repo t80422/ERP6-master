@@ -19,5 +19,6 @@ namespace ERP6.Models
         public string Memo { get; set; }
         public double? Discount { get; set; }
         public string Unit { get; set; }
+        public DateTime? ExpiryDate { get; set; }
     }
 }

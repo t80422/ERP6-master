@@ -44,6 +44,22 @@ function CloseReadonly() {
     ToolsControl(false);
 }
 
+function SetReadonly(fieldIds, isReadonly) {
+    fieldIds.forEach(x => {
+        var $field = $(`#${x}`);
+
+        if ($field.length === 0) return;
+
+        if ($field.hasClass('easyui-combobox')) {
+            isReadonly ? $field.combobox('disable') : $field.combobox('enable');
+        } else if ($field.is('select')) {
+            $field.prop('disabled', isReadonly)
+        } else {
+            $field.prop('readonly', isReadonly);
+        }
+    });
+}
+
 function CloseRequired() {
     $('#Form input, #Form select').prop('required', false);
 }

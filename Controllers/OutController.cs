@@ -383,7 +383,7 @@ namespace ERP6.Controllers
 
             ViewBag.DlienList = new SelectList(dlienList, "Value", "Text", string.Empty);
 
-            ViewBag.phaseList = await _context.StockTypes.Where(x => x.TYPE_ISOPEN == true).OrderBy(x => x.TYPE_ORDER).Select(x => new Phase20List
+            ViewBag.phaseList = await _context.STOCK_TYPE.Where(x => x.TYPE_ISOPEN == true).OrderBy(x => x.TYPE_ORDER).Select(x => new Phase20List
             {
                 WhereUser = "",
                 Phase = x.TYPE_NAME,
@@ -402,9 +402,6 @@ namespace ERP6.Controllers
             ViewBag.UnitList = unitString;
 
             ViewBag.TaxTypeList = "應稅,免稅";
-
-
-            // ViewBag.TaxTypeList
 
             AddViewModel vm = new AddViewModel();
 
@@ -556,7 +553,7 @@ namespace ERP6.Controllers
 
             ViewBag.DlienList = new SelectList(dlienList, "Value", "Text", string.Empty);
 
-            ViewBag.phaseList = await _context.StockTypes.Where(x => x.TYPE_ISOPEN == true).OrderBy(x => x.TYPE_ORDER).Select(x => new Phase20List
+            ViewBag.phaseList = await _context.STOCK_TYPE.Where(x => x.TYPE_ISOPEN == true).OrderBy(x => x.TYPE_ORDER).Select(x => new Phase20List
             {
                 WhereUser = "",
                 Phase = x.TYPE_NAME,
@@ -844,7 +841,7 @@ namespace ERP6.Controllers
             ViewBag.PrintPriceList = new SelectList(printPriceList, "Value", "Text", cstm.PrintPrice);
 
             //售價類別
-            ViewBag.PriceTypeList = new SelectList(_context.PriceType.OrderBy(x => x.PT_ID).ToList(), "PT_VALUE", "PT_TEXT", string.Empty);
+            ViewBag.PriceTypeList = new SelectList(_context.PRICE_TYPE.OrderBy(x => x.PT_ID).ToList(), "PT_VALUE", "PT_TEXT", string.Empty);
 
             //計價幣別
             var ntusList = new List<SelectListItem>()

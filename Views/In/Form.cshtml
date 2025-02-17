@@ -1,0 +1,378 @@
+﻿@model ERP6.ViewModels.In.InVM
+
+<div class="container-content">
+    <div class="container-column">
+        <div class="container-col-2">
+            <form id="Form" method="post">
+                <input type="hidden" id="formAction" value="@ViewData["formAction"]" />
+
+                <div class="inside-wrap">
+                    <div class="inside-overflow">
+                        <div class="form-wrap">
+                            <div class="form-group">
+                                <div class="form-row">
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.VendorNo, "廠商編號*")
+                                            @Html.TextBoxFor(x => x.In10.VendorNo, new { @class = "easyui-combobox" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.InDate, "進貨日期")
+                                            @Html.TextBoxFor(x => x.In10.InDate, new { type = "date" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.InNo, "進貨單號")
+                                            @Html.TextBoxFor(x => x.In10.InNo, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.InType, "進貨類別")
+                                            @Html.DropDownListFor(x => x.In10.InType, Model.PurchaseCategoryList, "請選擇")
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.InvoiceNo, "發票號碼")
+                                            @Html.TextBoxFor(x => x.In10.InvoiceNo)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.Paymonth, "帳款月份")
+                                            @Html.TextBoxFor(x => x.In10.Paymonth, new { type = "month" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.Memo, "備註")
+                                            @Html.DropDownListFor(x => x.In10.Memo, Model.MemoList, "請選擇", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-link">
+                                    <button type="button" id="AddDetail" class="link-add">
+                                        <i></i><span>清單資料</span>
+                                    </button>
+                                </div>
+
+                                <div class="table2-wrap pad-t20 pad-b20 pad-r30 pad-l30">
+                                    <div class="table2-title">
+                                        <div class="tabs-item">明細資料</div>
+                                    </div>
+
+                                    <div class="table2-overflow">
+                                        <div class="table2-main">
+                                            <div class="tabs-content">
+                                                <div class="table-width">
+                                                    <table id="detailsTable">
+                                                        <tr class="sticky">
+                                                            @if (ViewData["formAction"] as string != "index")
+                                                            {
+                                                                <th class="p-5 ta-center">操作</th>
+                                                            }
+                                                            <th class="p-5 ta-center">序號</th>
+                                                            <th class="p-11 ta-center">採購單號</th>
+                                                            <th class="p-18 ta-center">品名規格</th>
+                                                            <th class="p-5 ta-center">數量</th>
+                                                            <th class="p-5 ta-center">單位</th>
+                                                            <th class="p-5 ta-center">稅別</th>
+                                                            <th class="p-5 ta-center">單價</th>
+                                                            <th class="p-6 ta-center">折扣率</th>
+                                                            <th class="p-6 ta-center">金額</th>
+                                                            <th class="p-6 ta-center">有效日期</th>
+                                                            <th class="p-17 ta-center">備註</th>
+                                                        </tr>
+                                                        @* @if (Model.in20List != null && Model.in20List.Count > 0)
+                                                        {
+                                                            foreach (var in20Item in Model.in20List)
+                                                            {
+                                                                <tr>
+                                                                    <td class="ta-center">
+                                                                        <span>@in20Item.Serno</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@in20Item.InNo</span>
+                                                                    </td>
+                                                                    <td class="ta-left">
+                                                                        <span>@in20Item.PartNo</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@in20Item.Qty</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@in20Item.Unit</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@in20Item.TaxType</span>
+                                                                    </td>
+                                                                    <td class="ta-right">
+                                                                        <span>@in20Item.Price</span>
+                                                                    </td>
+                                                                    <td class="ta-right">
+                                                                        <span>@in20Item.Discount</span>
+                                                                    </td>
+                                                                    <td class="ta-right">
+                                                                        <span>@in20Item.Amount</span>
+                                                                    </td>
+                                                                    <td class="ta-right">
+                                                                        <span>@in20Item.Memo</span>
+                                                                    </td>
+                                                                </tr>
+                                                            }
+                                                        } *@
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.Total1, "應稅合計")
+                                            @Html.TextBoxFor(x => x.In10.Total1, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.Total0, "免稅合計")
+                                            @Html.TextBoxFor(x => x.In10.Total0, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.Total, "合計金額")
+                                            @Html.TextBoxFor(x => x.In10.Total, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.YesGet, "已付金額")
+                                            @Html.TextBoxFor(x => x.In10.YesGet, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input col-2">
+                                            @Html.LabelFor(x => x.In10.Discount, "現金扣%")
+                                            @Html.TextBoxFor(x => x.In10.Discount, new { @readonly = "readonly" })
+                                        </div>
+
+                                        <div class="form-input col-2">
+                                            @Html.LabelFor(x => x.In10.CashDis, "")
+                                            @Html.TextBoxFor(x => x.In10.CashDis, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.SubTot, "折讓金額")
+                                            @Html.TextBoxFor(x => x.In10.SubTot, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.NotGet, "未付金額")
+                                            @Html.TextBoxFor(x => x.In10.NotGet, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.Userid, "輸入人員")
+                                            @Html.TextBoxFor(x => x.In10.Userid, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.YnClose, "結帳")
+                                            @Html.TextBoxFor(x => x.In10.YnClose, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-s">
+                                        <div class="form-input">
+                                            @Html.LabelFor(x => x.In10.StockPass, "過庫存")
+                                            @Html.TextBoxFor(x => x.In10.StockPass, new { @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-bottom">
+                            <button type="button" class="btn-clean search">清除條件</button>
+                            <button type="submit" class="btn-submit">確定</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function(){
+        //廠商資料
+        $('#In10_VendorNo').combobox({
+            url: "@Url.Action("AjaxVendorForEasyUI", "Ajaxs")",
+            valueField: 'id',
+            textField: 'text',
+            required:true
+        });
+
+        // 設定唯讀
+        const editableFields=[
+            'In10_VendorNo',
+            'In10_InDate',
+            'In10_InType',
+            'In10_InvoiceNo',
+            'In10_Paymonth',
+            'In10_Memo'
+        ]
+
+        SetReadonly(editableFields,$("#formAction").val()==="index");
+
+        // 新增明細
+        $('#AddDetail').on('click',function(){
+            const vendorNo=getVendorNo();
+
+            if(!vendorNo){
+                alert('請先選擇廠商');
+                return;
+            }
+
+            var newIndex=$('#detailsTable tr').length-1;
+            var newRow=`<tr>
+                <td class="ta-center">
+                    <span class="delItem">X</span>
+                </td>
+                <td class="ta-center">
+                    <input class="table-inp" type="text" name="InDetails[${newIndex}].Serno" value="${newIndex+1}" readonly/>
+                </td>
+                <td class="ta-center">
+                    <input class="table-inp" type="text" name="InDetails[${newIndex}].InNo"/>
+                </td>
+                <td class="ta-left">
+                    <input class="table-inp easyui-combobox" type="text" name="InDetails[${newIndex}].PartNo" id="PartNo_${newIndex}"/>
+                </td>
+                <td class="ta-center">
+                    <input class="table-inp" type="number" name="InDetails[${newIndex}].Qty"/>
+                </td>
+                <td class="ta-center">
+                    <input class="table-inp" type="text" name="InDetails[${newIndex}].Unit" readonly/>
+                </td>
+                <td class="ta-center">
+                    <input class="table-inp" type="text" name="InDetails[${newIndex}].TaxType" readonly/>
+                </td>
+                <td class="ta-right">
+                    <input class="table-inp" type="number" name="InDetails[${newIndex}].Price"/>
+                </td>
+                <td class="ta-right">
+                    <input class="table-inp" type="number" name="InDetails[${newIndex}].Discount"/>
+                </td>
+                <td class="ta-right">
+                    <input class="table-inp" type="number" name="InDetails[${newIndex}].Amount" readonly/>
+                </td>
+                <td class="ta-right">
+                    <input class="table-inp" type="date" name="InDetails[${newIndex}].ExpiryDate"/>
+                </td>
+                <td class="ta-right">
+                    <input class="table-inp" type="text" name="InDetails[${newIndex}].Memo"/>
+                </td>
+            </tr>`;
+
+            $('#detailsTable').append(newRow);
+
+            initProductCmb('#PartNo_'+newIndex);
+        })
+
+        // 初始化產品列表
+        function initProductCmb(cmb){
+            var $cmb=$(cmb);
+
+            $cmb.combobox({
+                url:'@Url.Action("GetProducts")',
+                method:'get',
+                valueField:'id',
+                textField:'text',
+                prompt:'請選擇商品',
+                loadFilter:function(data){
+                    return data.data;
+                },
+                onSelect:function(item){
+                    if(!item.id) return;
+
+                    var row=$cmb.closest('tr');
+
+                    row.find('[name$=".Unit"]').val(item.unit);
+                    row.find('[name$=".TaxType"]').val(item.taxType);
+                    row.find('[name$=".Qty"]').val('');
+                    row.find('[name$=".Amount"]').val('');
+
+                    var vendorNo=getVendorNo();
+
+                    $.get('@Url.Action("GetVendorLastProductInfo")',{
+                        productId:item.id,
+                        vendorId:vendorNo
+                    })
+                    .done(function(response){
+                        console.log(response);
+                        if(response.onLoadSuccess && response.data){
+                            row.find('[name$=".Price"]').val(response.data.price || '');
+                            row.find('[name$=".Discount"]').val(response.data.discount || '');
+                            row.find('[name$=".Memo"]').val(response.data.memo || '');
+                        }
+                    })
+                    .fail(function(response){
+                        alert(response.message);
+                    });
+                }
+            });
+        }
+    });
+
+    function SetReadonly(fieldIds, isReadonly) {
+        fieldIds.forEach(x => {
+            var $field = $(`#${x}`);
+
+            if ($field.length === 0) return;
+
+            if ($field.hasClass('easyui-combobox')) {
+                isReadonly ? $field.combobox('disable') : $field.combobox('enable');
+            } else if ($field.is('select')) {
+                $field.prop('disabled', isReadonly)
+            } else {
+                $field.prop('readonly', isReadonly);
+            }
+        });
+    }
+
+    function getVendorNo(){
+        return $('#In10_VendorNo').combobox('getValue');
+    }
+</script>

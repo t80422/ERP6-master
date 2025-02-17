@@ -1,25 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using ERP6.Models;
-using Microsoft.AspNetCore.Http;
+﻿using ERP6.Models;
 using ERP6.ViewModels.Ajax;
-using NETCore.Encrypt;
 using ERP6.ViewModels.OGet;
-using Microsoft.AspNetCore.Hosting;
-using NPOI.OpenXmlFormats.Dml;
-using System.IO;
-
 using iText.Html2pdf;
-using iText.Layout.Font;
 using iText.Html2pdf.Resolver.Font;
+using iText.IO.Font;
 using iText.Kernel.Pdf;
 using iText.Kernel.Utils;
-using iText.IO.Font;
+using iText.Layout.Font;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using NETCore.Encrypt;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 
 //// iText 1.7.18
 
@@ -29,7 +26,7 @@ namespace ERP6.Controllers
     {
         private readonly EEPEF01Context _context;
         private readonly IWebHostEnvironment _hostingEnviroment;
-        public AjaxsController(EEPEF01Context context , IWebHostEnvironment hostingEnvironment)
+        public AjaxsController(EEPEF01Context context, IWebHostEnvironment hostingEnvironment)
         {
             _context = context;
             _hostingEnviroment = hostingEnvironment;
@@ -73,7 +70,7 @@ namespace ERP6.Controllers
                     PdfDocument pdf = new PdfDocument(new PdfWriter(ms));
                     // 輸出的樣式
                     ConverterProperties converterProperties = new ConverterProperties();
-                    FontProvider fontProvider = new DefaultFontProvider(false,false,false);
+                    FontProvider fontProvider = new DefaultFontProvider(false, false, false);
                     fontProvider.AddFont(FontProgramFactory.CreateFont(arialFontPath));
                     fontProvider.AddFont(FontProgramFactory.CreateFont(chMsjhFontPath));
                     converterProperties.SetFontProvider(fontProvider);
@@ -122,7 +119,7 @@ namespace ERP6.Controllers
             return null;
         }
 
-        public async Task<byte[]> BatchExport(List<Dictionary<string, string>> DataLists,double sum)
+        public async Task<byte[]> BatchExport(List<Dictionary<string, string>> DataLists, double sum)
         {
             string HtmlTemp = ""; // html範本                
             string chMsjhFontPath = @"wwwroot/fonts/msjh.ttc,0"; // 微軟正黑體
@@ -211,9 +208,9 @@ namespace ERP6.Controllers
             }
         }
 
-        public async Task<string> UploadFile(IFormFile file , string path)
+        public async Task<string> UploadFile(IFormFile file, string path)
         {
-            if(file.Length > 0 && !String.IsNullOrEmpty(path))
+            if (file.Length > 0 && !String.IsNullOrEmpty(path))
             {
                 path = $"{_hostingEnviroment.WebRootPath}/{path}";
 
@@ -243,9 +240,9 @@ namespace ERP6.Controllers
             return "";
         }
 
-        public void DeleteFile(string fileName , string path)
+        public void DeleteFile(string fileName, string path)
         {
-            if(!String.IsNullOrEmpty(fileName) && !String.IsNullOrEmpty(path))
+            if (!String.IsNullOrEmpty(fileName) && !String.IsNullOrEmpty(path))
             {
                 path = $"{_hostingEnviroment.WebRootPath}/{path}/{fileName}";
 
@@ -255,11 +252,12 @@ namespace ERP6.Controllers
                 }
             }
         }
-        public JsonResult AjaxGetLastOut(string? CoNo , string? OutNo)
+        public JsonResult AjaxGetLastOut(string? CoNo, string? OutNo)
         {
             if (!String.IsNullOrEmpty(OutNo) && !String.IsNullOrEmpty(CoNo))
             {
-                var result1 = _context.Out10.Where(x => x.OutNo == OutNo && x.CoNo == CoNo).Select(x => new {
+                var result1 = _context.Out10.Where(x => x.OutNo == OutNo && x.CoNo == CoNo).Select(x => new
+                {
                     OutNo = x.OutNo,
                     Memo = x.Memo,
                     PeNo = x.PeNo,
@@ -269,17 +267,18 @@ namespace ERP6.Controllers
                     Paymonth = !string.IsNullOrEmpty(x.Paymonth) ? DateTime.ParseExact(x.Paymonth, "yyyyMM", null).ToString("yyyy-MM") : "",
 
                 }).OrderByDescending(x => x.OutNo).FirstOrDefault();
-                
+
                 if (result1 != null)
                 {
                     return Json(result1);
-                }                
+                }
             }
-            
+
             var CSTM10 = _context.Cstm10.Find(CoNo);
             var discount = CSTM10 != null ? CSTM10?.Discount : 0;
 
-            var result = _context.Out10.Where(x => x.CoNo == CoNo && x.OutType == "1").Select(x => new {
+            var result = _context.Out10.Where(x => x.CoNo == CoNo && x.OutType == "1").Select(x => new
+            {
                 OutNo = x.OutNo,
                 Memo = x.Memo,
                 PeNo = x.PeNo ?? (CSTM10 != null ? CSTM10.PeNo : ""),
@@ -441,7 +440,7 @@ namespace ERP6.Controllers
                 CusType = x.CusType,
                 PriceType = x.PriceType,
                 DriveNo = x.DriveNo,
-                ParentId = x.ParentId ?? "" ,
+                ParentId = x.ParentId ?? "",
                 OldCoNo = x.CoNo
             }).FirstOrDefault();
 
@@ -463,7 +462,8 @@ namespace ERP6.Controllers
             var data = _context.Stock10.Where(x => x.PartNo == partNo).FirstOrDefault();
 
             //// 取得最後進貨資料
-            var INData = await _context.In10.Join(_context.In20, x => x.InNo, y => y.InNo, (x, y) => new{
+            var INData = await _context.In10.Join(_context.In20, x => x.InNo, y => y.InNo, (x, y) => new
+            {
                 InType = x.InType,
                 PartNo = y.PartNo,
                 InNo = x.InNo,
@@ -527,7 +527,7 @@ namespace ERP6.Controllers
 
             data.ImageName = data.ImageName ?? "";
             data.ImagePath = !String.IsNullOrEmpty(data.ImagePath) ? $"{this.Request.Scheme}://{this.Request.Host}{this.Request.PathBase}/image/stock10/{data.ImagePath}"
-                            : $"{this.Request.Scheme}://{this.Request.Host}{this.Request.PathBase}/image/imgfile.png";                
+                            : $"{this.Request.Scheme}://{this.Request.Host}{this.Request.PathBase}/image/imgfile.png";
 
             if (!string.IsNullOrEmpty(data.LastOut))
             {
@@ -569,7 +569,7 @@ namespace ERP6.Controllers
 
             var encryptPwd = EncryptPwd(pwd);
 
-            userData.NewPwd = encryptPwd;
+            userData.Newpwd = encryptPwd;
             checkData = true;
 
             _context.SaveChanges();
@@ -709,7 +709,7 @@ namespace ERP6.Controllers
             if (data == null)
                 return Json(null);
 
-             return Json(data);
+            return Json(data);
         }
 
         public ActionResult AjaxAccNoForEasyUI()
@@ -816,22 +816,20 @@ namespace ERP6.Controllers
         /// 產品設定資料
         /// </summary>
         /// <returns></returns>
-        public ActionResult AjaxStockForSelected(string CONO , string PARTNO)
+        public ActionResult AjaxStockForSelected(string CONO, string PARTNO)
         {
-            var aaa = new DateTime();
-
             System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
 
             sw.Start();
 
             var result = new Dictionary<string, dynamic>();
 
-            if(!String.IsNullOrEmpty(CONO) && !String.IsNullOrEmpty(PARTNO))
+            if (!String.IsNullOrEmpty(CONO) && !String.IsNullOrEmpty(PARTNO))
             {
                 // 找到客戶資訊
                 var CSTM = _context.Cstm10.Find(CONO);
                 // 今日日期
-                var TODAY =DateTime.Now;
+                var TODAY = DateTime.Now;
                 // 找到產品資訊
                 var STOCK = _context.Stock10.Find(PARTNO);
                 double? RESULT_PRICE = 0;
@@ -840,7 +838,7 @@ namespace ERP6.Controllers
                 #region 牌價 和 建議售價
 
                 var CSTM_PRICETYPE = CSTM?.PriceType;
-                var STOCKCOL = _context.PriceType.Where(x => x.PT_VALUE == CSTM_PRICETYPE).FirstOrDefault()?.PT_STOCKCOL;
+                var STOCKCOL = _context.PRICE_TYPE.Where(x => x.PT_VALUE == CSTM_PRICETYPE).FirstOrDefault()?.PT_STOCKCOL;
 
                 switch (STOCKCOL)
                 {
@@ -898,7 +896,7 @@ namespace ERP6.Controllers
                     EDATE = !String.IsNullOrEmpty(x.Edate) ? DateTime.ParseExact(x.Edate, "yyyyMMdd", null) : new DateTime(),
                     PARTNO = y.PartNo,
                     PRICE = y.Newprice,
-                }).Where(z => z.CONO == CONO && z.PARTNO == PARTNO 
+                }).Where(z => z.CONO == CONO && z.PARTNO == PARTNO
                 && TODAY.Date >= z.BDATE.Date
                 && TODAY.Date <= z.EDATE.Date
                 //&& TODAY.CompareTo(!string.IsNullOrEmpty(z.BDATE) ? DateTime.ParseExact(z.BDATE, "yyyyMMdd", null) : new DateTime()) >= 0
@@ -908,7 +906,7 @@ namespace ERP6.Controllers
                 //.Where(z => z.CONO == CONO && TODAY >= z.BDATE && TODAY <= z.EDATE && z.PARTNO == PARTNO)
                 #endregion 促銷價
 
-                if (STOCK20 != null) { result.Add("Price", STOCK20?.PRICE ?? 0);return Json(result); }
+                if (STOCK20 != null) { result.Add("Price", STOCK20?.PRICE ?? 0); return Json(result); }
 
                 sw.Start();
 
@@ -921,14 +919,14 @@ namespace ERP6.Controllers
                 var SalesHistory_OUTNO = OUT10.Join(_context.Stock20.ToList(), x => x.CoNo, y => y.CoNo, (x, y) => new
                 {
                     OUTNO = x.OutNo,
-                    OUTDATE = !string.IsNullOrEmpty(x.OutDate) ? DateTime.ParseExact(x.OutDate,"yyyyMMdd",null) : new DateTime(),
+                    OUTDATE = !string.IsNullOrEmpty(x.OutDate) ? DateTime.ParseExact(x.OutDate, "yyyyMMdd", null) : new DateTime(),
                     BDATE = !string.IsNullOrEmpty(y.Bdate) ? DateTime.ParseExact(y.Bdate, "yyyyMMdd", null) : new DateTime(),
                     EDATE = !string.IsNullOrEmpty(y.Edate) ? DateTime.ParseExact(y.Edate, "yyyyMMdd", null) : new DateTime(),
-                }).Where(z=> z.BDATE.Date <= z.OUTDATE.Date && z.EDATE.Date >= z.OUTDATE.Date).Select(z => z.OUTNO).ToList();
+                }).Where(z => z.BDATE.Date <= z.OUTDATE.Date && z.EDATE.Date >= z.OUTDATE.Date).Select(z => z.OUTNO).ToList();
 
                 //找出不在促銷期間的並且有此產品的最新單號和價格
                 var OUT20 = _context.Out20.Where(x => !SalesHistory_OUTNO.Contains(x.OutNo) && x.PartNo == PARTNO).ToList();
-                
+
                 var HISTORY_PART = OUT20.Join(OUT10, x => x.OutNo, y => y.OutNo, (x, y) => new { PRICE = x.Price, CONO = y.CoNo, OUTNO = x.OutNo }).OrderByDescending(x => x.OUTNO).FirstOrDefault();
 
                 #endregion 不在促銷期間的歷史價格(約定價格)
@@ -970,21 +968,21 @@ namespace ERP6.Controllers
         {
             var result = new List<Dictionary<string, dynamic>>();
 
-            var stockTypes = _context.StockTypes.Where(x => x.TYPE_ISOPEN).OrderBy(x => x.TYPE_ORDER).Select(x=>x.TYPE_NAME).ToList();
+            var stockTypes = _context.STOCK_TYPE.Where(x => x.TYPE_ISOPEN).OrderBy(x => x.TYPE_ORDER).Select(x => x.TYPE_NAME).ToList();
 
             var LASTOUT = _context.Out10.Where(x => x.CoNo == CoNo && x.OutType == "1").Select(x => x.OutNo).ToList();
 
             var OUT20 = _context.Out20.Where(z => LASTOUT.Contains(z.OutNo)).ToList();
 
             var lastout_detail = _context.Out20.Join(_context.Out10.Where(x => x.CoNo == CoNo && x.OutType == "1")
-                    , x => x.OutNo, y => y.OutNo, (x, y) => new { PartNo = x.PartNo , Qty = x.Qty }).Where(x=>x.Qty > 0).Select(x => x.PartNo).Distinct().ToList();
+                    , x => x.OutNo, y => y.OutNo, (x, y) => new { PartNo = x.PartNo, Qty = x.Qty }).Where(x => x.Qty > 0).Select(x => x.PartNo).Distinct().ToList();
 
-            var STOCKS = _context.Stock10.Where(x => stockTypes.Contains(x.Type) && x.IsOpen == true && x.IsShow == true).Select(x=>new 
+            var STOCKS = _context.Stock10.Where(x => stockTypes.Contains(x.Type) && x.IsOpen == true && x.IsShow == true).Select(x => new
             {
-                id = x.PartNo ,
-                text = x.PartNo + x.Spec + x.Barcode ,
-                spec = x.Spec ,
-                unit = x.Unit ,
+                id = x.PartNo,
+                text = x.PartNo + x.Spec + x.Barcode,
+                spec = x.Spec,
+                unit = x.Unit,
                 taxType = x.TaxType,
                 discount = x.LastDiscount,
                 memo = "",
@@ -1001,9 +999,8 @@ namespace ERP6.Controllers
 
                 if (STOCK.id == "200591")
                 {
-                    var aaa = 0;
                 };
-                                
+
                 re.Add("id", STOCK.id);
                 re.Add("text", STOCK.text);
                 re.Add("spec", STOCK.spec);

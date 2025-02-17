@@ -33,7 +33,7 @@ namespace ERP6.Controllers
             vm = new HomeIndexViewModel
             {
                 UserAC = userData.Userid,
-                NewPwd = userData.NewPwd,
+                NewPwd = userData.Newpwd,
             };
 
             return View(vm);

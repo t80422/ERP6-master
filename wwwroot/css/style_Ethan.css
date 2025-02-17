@@ -2,10 +2,6 @@ label {
     cursor: default;
 }
 
-/*.container-col-1 {
-    flex: none;
-}*/
-
 .top-info {
     padding: 10px;
     background-color: #f2f2f2;
@@ -105,4 +101,8 @@ label {
 
 .text-danger{
     color:red;
+}
+
+input[readonly],select[disabled]{
+    background-color:#f5f5f5;
 }

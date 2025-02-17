@@ -1,6 +1,8 @@
 using ERP6.Models;
 using ERP6.Repositories;
-using ERP6.Repositories.Stock10Repository;
+using ERP6.Repositories.In20;
+using ERP6.Repositories.Phase20;
+using ERP6.Repositories.Stock10;
 using ERP6.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -26,7 +28,6 @@ namespace ERP6
 
         public IConfiguration Configuration { get; }
 
-        // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddTransient<Controllers.AjaxsController>();
@@ -65,6 +66,8 @@ namespace ERP6
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
             // µù¥U¨ãÅéªº Repository
+            services.AddScoped<IIn20Rep, In20Rep>();
+            services.AddScoped<IPhase20Rep,Phase20Rep>();
             services.AddScoped<IStock10Rep, Stock10Rep>();
             services.AddScoped<ICustomerRep, CustomerRep>();
             services.AddScoped<IIn10Rep, In10Rep>();

@@ -19,7 +19,7 @@ namespace ERP6.Models
         public string Modifier { get; set; }
         public string Description { get; set; }
         public string Sysflag { get; set; }
-        public string NewPwd { get; set; }
-        public string PERMISSIONS { get; set; }
+        public string Newpwd { get; set; }
+        public string Permissions { get; set; }
     }
 }

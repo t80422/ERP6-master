@@ -292,7 +292,7 @@
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">稅額</label>
-                                            @Html.TextBoxFor(x => x.Total1, new { @readonly = "readonly" })
+                                            @Html.TextBoxFor(x => x.Tax, new { @readonly = "readonly" })
                                         </div>
                                     </div>
                                     <div class="form-flex f-1">
@@ -452,14 +452,6 @@
             textField: 'text'
         });
 
-        //業務人員
-        @*$('#PeNo').combobox({
-            url: "@Url.Action("AjaxSalesForEasyUI", "Ajaxs")",
-            required: false,
-            valueField: 'id',
-            textField: 'text'
-        });*@
-
         //司機人員
         $('#DriveNo').combobox({
             url: "@Url.Action("AjaxDriveNoForEasyUI", "Ajaxs")",
@@ -467,7 +459,7 @@
             valueField: 'id',
             textField: 'text'
         });
-    })
+    });
 
     function ChangeTable(outType) {
         var NewSticky = "";
@@ -616,6 +608,7 @@
         if (OUTNO) {
             FindData(OUTNO);
         }
+
         // 點擊單筆資料
         $('.data-item').click(function () {
             openReadonly();
@@ -697,7 +690,6 @@
             $("#Userid").attr('readonly',true);
             $("#StockPass").attr('readonly',true);
             $("#YnClose").attr('readonly',true);
-            //$("#PeNo").combobox('disabled', true);
             $('#PeNo').attr('disabled',true)
             $("#KeyinDate").attr('readonly',true);
             $("#YesGet").attr('readonly',true);
@@ -899,20 +891,20 @@
 
             //確定
             $('.btn-submit.small.check').on('click', function () {
-                window.location.href = '@Url.Action("Delete","Out")' + "?OutNo=" + outNo;
+                window.location.href = '@Url.Action("Delete", "Out")' + "?OutNo=" + outNo;
             });
         });
 
         $('.toCstm').click(function () {
             var cono = $('input[name="CoNo"]').val()
             if (cono) {
-                window.open("@Url.Action("Index","Customer")" + "?CoNo=" + cono + "&Back=true&IsSearch=true")
+                window.open("@Url.Action("Index", "Customer")" + "?CoNo=" + cono + "&Back=true&IsSearch=true")
             }
         })
 
         // 相關資料
         $('.tool-btn-material').on('click', function () {
-            window.location.href='@Url.Action("Index","OutDetail")';
+            window.location.href='@Url.Action("Index", "OutDetail")';
         })
 
         // 列印
@@ -921,7 +913,7 @@
             if (!outNo) {
                 alert("找不到編輯資料!");
             } else {
-                window.location.href='@Url.Action("Print","Out")'+"?OutNo="+outNo;
+                window.location.href='@Url.Action("Print", "Out")'+"?OutNo="+outNo;
                 $('.loading-wrap').hide();
             }
         })

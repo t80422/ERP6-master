@@ -1,9 +1,5 @@
-﻿using ERP6.Models;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using System;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace ERP6.ViewModels
 {
@@ -45,6 +41,11 @@ namespace ERP6.ViewModels
         public List<SelectListItem> NtusList { get; set; }
 
         public SelectList Accno10List { get; set; }
+
+        /// <summary>
+        /// 進貨類別選單
+        /// </summary>
+        public List<SelectListItem> PurchaseCategoryList { get; set; }
 
         public CommonSelectLists()
         {
@@ -141,6 +142,14 @@ namespace ERP6.ViewModels
             NtusList = new List<SelectListItem>()
             {
                 new SelectListItem{Text="NTD",Value="NTD"},
+            };
+
+            PurchaseCategoryList = new List<SelectListItem>()
+            {
+                new SelectListItem {Text="進貨", Value="1" },
+                new SelectListItem {Text="進貨退出", Value="2" },
+                new SelectListItem {Text="樣品", Value="3" },
+                new SelectListItem {Text="寄庫進貨", Value="4" },
             };
         }
     }

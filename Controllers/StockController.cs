@@ -81,14 +81,6 @@ namespace ERP6.Controllers
 
                 #endregion
 
-                //foreach(var it in In20List)
-                //{
-                //    if (!In20Datas.ContainsKey(it.PartNo))
-                //    {
-                //        In20Datas.Add(it.PartNo, new In20Data() { LastCost = it.Price ?? 0, LastIn = _context.In10.Find(it.InNo)?.InDate });
-                //    }
-                //}
-
                 //TODO 取得產品資料
                 var StockList = _context.Stock10.Select(x => new StockList
                 {
@@ -107,10 +99,6 @@ namespace ERP6.Controllers
                     Type = x.Type,
                     Atti = x.Atti,
                     LastIn = x.LastIn ?? "",
-                    //LastIn = In20List.Where(y => y.Key == x.PartNo).FirstOrDefault().Value != null ?
-                    //                _context.In10.Where(z=>z.InNo == (In20List.Where(y => y.Key == x.PartNo).FirstOrDefault().Value.InNo ?? "")).FirstOrDefault().InDate : "",
-                    //LastCost = In20Datas.ContainsKey(x.PartNo) ? (In20Datas[x.PartNo].LastCost ?? 0) : 0,
-                    //LastCost = In20List.ContainsKey(x.PartNo) ? (In20List[x.PartNo].Price ?? 0) : 0,
                     LastCost = x.LastCost ?? 0,
                     LastDiscount = x.LastDiscount ?? 0,
                     LastOut = x.LastOut,
@@ -209,7 +197,7 @@ namespace ERP6.Controllers
                 vm.GPM3 = ((vm.SPrice3 ?? 0 - vm.Price3 ?? 0) - (vm.Price3 ?? 0)) / vm.SPrice3 ?? 0 * 100;
 
                 // 價格名稱
-                var PriceTypeList = await _context.PriceType.OrderBy(x => x.PT_ID).Select(x => new PriceTypeList
+                var PriceTypeList = await _context.PRICE_TYPE.OrderBy(x => x.PT_ID).Select(x => new PriceTypeList
                 {
                     PT_ID = x.PT_ID,
                     PT_TEXT = x.PT_TEXT,
@@ -231,9 +219,8 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch
             {
-
                 throw;
             }
         }
@@ -289,7 +276,7 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch
             {
                 throw;
             }
@@ -442,7 +429,7 @@ namespace ERP6.Controllers
 
                 return RedirectToAction("Index", vm);
             }
-            catch (Exception e)
+            catch
             {
                 throw;
             }
@@ -1031,7 +1018,7 @@ namespace ERP6.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception e)
+            catch
             {
                 throw;
             }
@@ -1342,7 +1329,7 @@ namespace ERP6.Controllers
 
                         return "success";
                     }
-                    catch (Exception e)
+                    catch
                     {
                         return "發生錯誤";
                     }
@@ -1362,7 +1349,7 @@ namespace ERP6.Controllers
         /// <returns></returns>
         public async Task<IActionResult> StockType(string type)
         {
-            var StockType = await _context.StockTypes.ToListAsync();
+            var StockType = await _context.STOCK_TYPE.ToListAsync();
 
             if (!String.IsNullOrEmpty(type))
             {
@@ -1390,7 +1377,7 @@ namespace ERP6.Controllers
                     TYPE_TIME = DateTime.Now
                 };
 
-                _context.StockTypes.Add(insertData);
+                _context.STOCK_TYPE.Add(insertData);
                 await _context.SaveChangesAsync();
 
                 return Json(1);
@@ -1408,7 +1395,7 @@ namespace ERP6.Controllers
             {
                 if (TypeNo > 0 && !String.IsNullOrEmpty(TypeName))
                 {
-                    var type = await _context.StockTypes.FindAsync(TypeNo);
+                    var type = await _context.STOCK_TYPE.FindAsync(TypeNo);
                     type.TYPE_NAME = TypeName ?? "";
                     type.TYPE_ISOPEN = TypeStatus;
                     await _context.SaveChangesAsync();
@@ -1419,7 +1406,7 @@ namespace ERP6.Controllers
                     return Json(0);
                 }
             }
-            catch (Exception e)
+            catch
             {
                 return Json(0);
             }
@@ -1432,10 +1419,10 @@ namespace ERP6.Controllers
             {
                 if (TypeNo > 0)
                 {
-                    var Type = await _context.StockTypes.FindAsync(TypeNo);
+                    var Type = await _context.STOCK_TYPE.FindAsync(TypeNo);
                     if (Type != null)
                     {
-                        _context.StockTypes.Remove(Type);
+                        _context.STOCK_TYPE.Remove(Type);
                         await _context.SaveChangesAsync();
                     }
 
@@ -1461,7 +1448,7 @@ namespace ERP6.Controllers
                 {
                     for (var i = 0; i < TypeNos.Length; i++)
                     {
-                        var Type = await _context.StockTypes.FindAsync(TypeNos[i]);
+                        var Type = await _context.STOCK_TYPE.FindAsync(TypeNos[i]);
                         Type.TYPE_ORDER = i + 1;
                     }
                     await _context.SaveChangesAsync();
@@ -1483,7 +1470,7 @@ namespace ERP6.Controllers
                 {
                     if (PT_ID[i] > 0)
                     {
-                        var PriceType = _context.PriceType.Find(PT_ID[i]);
+                        var PriceType = _context.PRICE_TYPE.Find(PT_ID[i]);
                         if (PriceType != null)
                         {
                             PriceType.PT_TEXT = PT_TEXT[i] ?? "";

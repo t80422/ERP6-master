@@ -19,12 +19,6 @@ namespace ERP6.Models
         {
         }
 
-
-
-        public virtual DbSet<STOCK_TYPE> StockTypes { get; set; }
-        public virtual DbSet<STO_AREA> STO_AREA { get; set; }
-        public virtual DbSet<STO_ORDER> STO_ORDER { get; set; }
-        public virtual DbSet<STO_ORDER_DET> STO_ORDER_DET { get; set; }
         public virtual DbSet<Acccv10> Acccv10 { get; set; }
         public virtual DbSet<Accgr10> Accgr10 { get; set; }
         public virtual DbSet<Accmo10> Accmo10 { get; set; }
@@ -101,7 +95,8 @@ namespace ERP6.Models
         public virtual DbSet<Pepo40> Pepo40 { get; set; }
         public virtual DbSet<Phase10> Phase10 { get; set; }
         public virtual DbSet<Phase20> Phase20 { get; set; }
-        public virtual DbSet<PRICE_TYPE> PriceType { get;set; }
+        public virtual DbSet<PRICE_TYPE> PRICE_TYPE { get; set; }
+        public virtual DbSet<PromisePrice> PromisePrice { get; set; }
         public virtual DbSet<Pur10> Pur10 { get; set; }
         public virtual DbSet<Pur20> Pur20 { get; set; }
         public virtual DbSet<Rate10> Rate10 { get; set; }
@@ -116,6 +111,9 @@ namespace ERP6.Models
         public virtual DbSet<Setagent> Setagent { get; set; }
         public virtual DbSet<Setgridwidth> Setgridwidth { get; set; }
         public virtual DbSet<Simplereportlog> Simplereportlog { get; set; }
+        public virtual DbSet<STO_AREA> STO_AREA { get; set; }
+        public virtual DbSet<STO_ORDER> STO_ORDER { get; set; }
+        public virtual DbSet<STO_ORDER_DET> STO_ORDER_DET { get; set; }
         public virtual DbSet<Stock10> Stock10 { get; set; }
         public virtual DbSet<Stock10p> Stock10p { get; set; }
         public virtual DbSet<Stock11> Stock11 { get; set; }
@@ -123,6 +121,7 @@ namespace ERP6.Models
         public virtual DbSet<Stock21> Stock21 { get; set; }
         public virtual DbSet<Stock30> Stock30 { get; set; }
         public virtual DbSet<Stock31> Stock31 { get; set; }
+        public virtual DbSet<STOCK_TYPE> STOCK_TYPE { get; set; }
         public virtual DbSet<SyncLog> SyncLog { get; set; }
         public virtual DbSet<SyncLogHistory> SyncLogHistory { get; set; }
         public virtual DbSet<SyncTableCon> SyncTableCon { get; set; }
@@ -162,67 +161,6 @@ namespace ERP6.Models
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<STOCK_TYPE>(entity =>
-            {
-                entity.HasKey(e => e.TYPE_ID);
-
-                entity.ToTable("STOCK_TYPE");
-
-                entity.Property(e => e.TYPE_ID)
-                    .HasColumnName("TYPE_ID")
-                    .HasMaxLength(8)
-                    .IsUnicode(false);
-
-            });
-            modelBuilder.Entity<PRICE_TYPE>(entity =>
-            {
-                entity.HasKey(e => e.PT_ID);
-
-                entity.ToTable("PRICE_TYPE");
-
-                entity.Property(e => e.PT_ID)
-                    .HasColumnName("PT_ID")
-                    .HasMaxLength(8)
-                    .IsUnicode(false);
-
-            });
-            modelBuilder.Entity<STO_AREA>(entity =>
-            {
-                entity.HasKey(e => e.AREA_ID);
-
-                entity.ToTable("STO_AREA");
-
-                entity.Property(e => e.AREA_ID)
-                    .HasColumnName("AREA_ID")
-                    .HasMaxLength(8)
-                    .IsUnicode(false);
-
-            });
-            modelBuilder.Entity<STO_ORDER>(entity =>
-            {
-                entity.HasKey(e => e.ORD_ID);
-
-                entity.ToTable("STO_ORDER");
-
-                entity.Property(e => e.ORD_ID)
-                    .HasColumnName("ORD_ID")
-                    .HasMaxLength(8)
-                    .IsUnicode(false);
-
-            });
-            modelBuilder.Entity<STO_ORDER_DET>(entity =>
-            {
-                entity.HasKey(e => e.ORDD_ID);
-
-                entity.ToTable("STO_ORDER_DET");
-
-                entity.Property(e => e.ORDD_ID)
-                    .HasColumnName("ORDD_ID")
-                    .HasMaxLength(8)
-                    .IsUnicode(false);
-
-            });
-
             modelBuilder.Entity<Acccv10>(entity =>
             {
                 entity.HasKey(e => e.Subno);
@@ -268,13 +206,9 @@ namespace ERP6.Models
                     .HasMaxLength(2)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Ctotal)
-                    .HasColumnName("CTOTAL")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Ctotal).HasColumnName("CTOTAL");
 
-                entity.Property(e => e.Dtotal)
-                    .HasColumnName("DTOTAL")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Dtotal).HasColumnName("DTOTAL");
 
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
@@ -309,10 +243,6 @@ namespace ERP6.Models
                 entity.HasNoKey();
 
                 entity.ToTable("ACCMO10");
-
-                entity.HasIndex(e => new { e.Company, e.Accmonth, e.Accno, e.Subaccno, e.Ntus })
-                    .HasName("IX_ACCMO10")
-                    .IsClustered();
 
                 entity.Property(e => e.Accmonth)
                     .IsRequired()
@@ -614,11 +544,6 @@ namespace ERP6.Models
 
                 entity.ToTable("ACCPH20");
 
-                entity.HasIndex(e => new { e.Accno, e.Serno })
-                    .HasName("IX_ACCPH20")
-                    .IsUnique()
-                    .IsClustered();
-
                 entity.Property(e => e.Accno)
                     .IsRequired()
                     .HasColumnName("ACCNO")
@@ -655,13 +580,9 @@ namespace ERP6.Models
                     .HasMaxLength(12)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Ctotal)
-                    .HasColumnName("CTOTAL")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Ctotal).HasColumnName("CTOTAL");
 
-                entity.Property(e => e.Dtotal)
-                    .HasColumnName("DTOTAL")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Dtotal).HasColumnName("DTOTAL");
 
                 entity.Property(e => e.Ntus)
                     .IsRequired()
@@ -713,13 +634,9 @@ namespace ERP6.Models
                     .HasMaxLength(10)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Cmoney)
-                    .HasColumnName("CMONEY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Cmoney).HasColumnName("CMONEY");
 
-                entity.Property(e => e.Dmoney)
-                    .HasColumnName("DMONEY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Dmoney).HasColumnName("DMONEY");
 
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
@@ -801,10 +718,6 @@ namespace ERP6.Models
                 entity.HasNoKey();
 
                 entity.ToTable("ACCYE10");
-
-                entity.HasIndex(e => new { e.Company, e.Accmonth, e.Accno, e.Subaccno, e.Ntus })
-                    .HasName("IX_ACCYE10")
-                    .IsClustered();
 
                 entity.Property(e => e.Accmonth)
                     .HasColumnName("ACCMONTH")
@@ -941,9 +854,7 @@ namespace ERP6.Models
                     .HasMaxLength(26)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Initamount)
-                    .HasColumnName("INITAMOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Initamount).HasColumnName("INITAMOUNT");
 
                 entity.Property(e => e.Initdate)
                     .HasColumnName("INITDATE")
@@ -1135,9 +1046,7 @@ namespace ERP6.Models
 
                 entity.Property(e => e.Price).HasColumnName("PRICE");
 
-                entity.Property(e => e.Profit)
-                    .HasColumnName("PROFIT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Profit).HasColumnName("PROFIT");
 
                 entity.Property(e => e.Qty).HasColumnName("QTY");
 
@@ -1389,172 +1298,195 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Cstm10>(entity =>
             {
-                entity.HasKey(e => e.CoNo)
-                    .IsClustered(false);
+                entity.HasKey(e => e.CoNo);
 
                 entity.ToTable("CSTM10");
-
-                entity.HasIndex(e => e.CoNo)
-                    .HasName("IX_CSTM10")
-                    .IsUnique()
-                    .IsClustered();
 
                 entity.Property(e => e.CoNo)
                     .HasColumnName("CO_NO")
                     .HasMaxLength(8)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("客戶編號");
 
                 entity.Property(e => e.AreaNo)
                     .HasColumnName("AREA_NO")
-                    .HasMaxLength(6)
-                    .IsUnicode(false);
+                    .HasMaxLength(50)
+                    .HasComment("區域編號");
 
                 entity.Property(e => e.Boss)
                     .HasColumnName("BOSS")
                     .HasMaxLength(15)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("負責人");
 
                 entity.Property(e => e.ChehkDay)
                     .HasColumnName("CHEHK_DAY")
-                    .HasDefaultValueSql("(0)");
+                    .HasComment("票期天數");
 
                 entity.Property(e => e.Compaddr)
                     .HasColumnName("COMPADDR")
                     .HasMaxLength(70)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("通訊地址");
 
                 entity.Property(e => e.Company)
                     .HasColumnName("COMPANY")
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("公司名稱");
 
                 entity.Property(e => e.Coname)
                     .HasColumnName("CONAME")
                     .HasMaxLength(16)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("客戶簡稱");
 
                 entity.Property(e => e.CusType)
                     .HasColumnName("CUS_TYPE")
                     .HasMaxLength(1)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("客戶類別");
 
-                entity.Property(e => e.Discount).HasColumnName("DISCOUNT");
+                entity.Property(e => e.Discount)
+                    .HasColumnName("DISCOUNT")
+                    .HasComment("現金扣%");
 
                 entity.Property(e => e.Dlien)
                     .HasColumnName("DLIEN")
                     .HasMaxLength(4)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("結帳日期");
 
                 entity.Property(e => e.DriveNo)
                     .HasColumnName("DRIVE_NO")
                     .HasMaxLength(8)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("司機編號");
 
                 entity.Property(e => e.Email)
                     .HasColumnName("EMAIL")
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("電子郵件");
 
                 entity.Property(e => e.Fax)
                     .HasColumnName("FAX")
                     .HasMaxLength(15)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("傳真");
 
                 entity.Property(e => e.Invocomp)
                     .HasColumnName("INVOCOMP")
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("發票抬頭");
 
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("備註");
 
                 entity.Property(e => e.Mobile)
                     .HasColumnName("MOBILE")
                     .HasMaxLength(15)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("行動電話");
 
-                entity.Property(e => e.NotGet)
-                    .HasColumnName("NOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.NotGet).HasColumnName("NOT_GET");
 
                 entity.Property(e => e.Ntus)
                     .HasColumnName("NTUS")
                     .HasMaxLength(4)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("計價幣別");
+
+                entity.Property(e => e.ParentId)
+                    .HasMaxLength(8)
+                    .IsUnicode(false)
+                    .HasComment("母公司編號");
 
                 entity.Property(e => e.Payaccount)
                     .HasColumnName("PAYACCOUNT")
                     .HasMaxLength(14)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("付款帳號");
 
                 entity.Property(e => e.Paybank)
                     .HasColumnName("PAYBANK")
                     .HasMaxLength(20)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("付款銀行");
 
                 entity.Property(e => e.Payment)
                     .HasColumnName("PAYMENT")
                     .HasMaxLength(10)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("付款方式");
 
                 entity.Property(e => e.PeNo)
                     .HasColumnName("PE_NO")
                     .HasMaxLength(8)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("負責業務編號");
 
                 entity.Property(e => e.Prenotget).HasColumnName("PRENOTGET");
 
                 entity.Property(e => e.PriceType)
                     .HasColumnName("PRICE_TYPE")
                     .HasMaxLength(6)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("售價類別");
 
                 entity.Property(e => e.PrintPrice)
                     .HasColumnName("PRINT_PRICE")
                     .HasMaxLength(2)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("單價列印");
 
                 entity.Property(e => e.Product)
                     .HasColumnName("PRODUCT")
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("營業項目");
 
                 entity.Property(e => e.Sales)
                     .HasColumnName("SALES")
                     .HasMaxLength(15)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("聯絡人");
 
                 entity.Property(e => e.Sendaddr)
                     .HasColumnName("SENDADDR")
                     .HasMaxLength(70)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("倉庫地址");
 
-                entity.Property(e => e.SubTot)
-                    .HasColumnName("SUB_TOT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.SubTot).HasColumnName("SUB_TOT");
 
                 entity.Property(e => e.Tax).HasColumnName("TAX");
 
                 entity.Property(e => e.TaxType)
                     .HasColumnName("TAX_TYPE")
                     .HasMaxLength(1)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("稅別");
 
                 entity.Property(e => e.Taxrate)
                     .HasColumnName("TAXRATE")
-                    .HasDefaultValueSql("(0)");
+                    .HasComment("稅率");
 
                 entity.Property(e => e.Tel1)
                     .HasColumnName("TEL1")
                     .HasMaxLength(15)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("電話一");
 
                 entity.Property(e => e.Tel2)
                     .HasColumnName("TEL2")
                     .HasMaxLength(15)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("電話二");
 
                 entity.Property(e => e.Total1).HasColumnName("TOTAL1");
 
@@ -1563,16 +1495,16 @@ namespace ERP6.Models
                 entity.Property(e => e.Uniform)
                     .HasColumnName("UNIFORM")
                     .HasMaxLength(15)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("統一編號");
 
                 entity.Property(e => e.Www)
                     .HasColumnName("WWW")
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("網址");
 
-                entity.Property(e => e.YesGet)
-                    .HasColumnName("YES_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.YesGet).HasColumnName("YES_GET");
             });
 
             modelBuilder.Entity<Fix10>(entity =>
@@ -1824,9 +1756,7 @@ namespace ERP6.Models
                     .HasMaxLength(40)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Mmoney)
-                    .HasColumnName("MMONEY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Mmoney).HasColumnName("MMONEY");
 
                 entity.Property(e => e.Paccno)
                     .HasColumnName("PACCNO")
@@ -1838,9 +1768,7 @@ namespace ERP6.Models
                     .HasMaxLength(6)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Pmoney)
-                    .HasColumnName("PMONEY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Pmoney).HasColumnName("PMONEY");
             });
 
             modelBuilder.Entity<Groupdisitems>(entity =>
@@ -1935,62 +1863,36 @@ namespace ERP6.Models
                     .HasMaxLength(11)
                     .IsUnicode(false);
 
-                entity.Property(e => e.CashDiscount)
-                    .HasColumnName("CASH_DISCOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.CashDiscount).HasColumnName("CASH_DISCOUNT");
 
-                entity.Property(e => e.LnotGet)
-                    .HasColumnName("LNOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.LnotGet).HasColumnName("LNOT_GET");
 
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
                     .HasMaxLength(40)
                     .IsUnicode(false);
 
-                entity.Property(e => e.NotGet)
-                    .HasColumnName("NOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.NotGet).HasColumnName("NOT_GET");
 
-                entity.Property(e => e.RetPercent)
-                    .HasColumnName("RET_PERCENT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.RetPercent).HasColumnName("RET_PERCENT");
 
-                entity.Property(e => e.RetTotal)
-                    .HasColumnName("RET_TOTAL")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.RetTotal).HasColumnName("RET_TOTAL");
 
-                entity.Property(e => e.SubTot)
-                    .HasColumnName("SUB_TOT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.SubTot).HasColumnName("SUB_TOT");
 
-                entity.Property(e => e.Tax)
-                    .HasColumnName("TAX")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Tax).HasColumnName("TAX");
 
-                entity.Property(e => e.TnotGet)
-                    .HasColumnName("TNOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.TnotGet).HasColumnName("TNOT_GET");
 
-                entity.Property(e => e.Total)
-                    .HasColumnName("TOTAL")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total).HasColumnName("TOTAL");
 
-                entity.Property(e => e.Total0)
-                    .HasColumnName("TOTAL0")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total0).HasColumnName("TOTAL0");
 
-                entity.Property(e => e.Total1)
-                    .HasColumnName("TOTAL1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total1).HasColumnName("TOTAL1");
 
-                entity.Property(e => e.Total2)
-                    .HasColumnName("TOTAL2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total2).HasColumnName("TOTAL2");
 
-                entity.Property(e => e.YesGet)
-                    .HasColumnName("YES_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.YesGet).HasColumnName("YES_GET");
             });
 
             modelBuilder.Entity<In10>(entity =>
@@ -2028,9 +1930,7 @@ namespace ERP6.Models
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.NotGet)
-                    .HasColumnName("NOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.NotGet).HasColumnName("NOT_GET");
 
                 entity.Property(e => e.Ntus)
                     .HasColumnName("NTUS")
@@ -2095,6 +1995,10 @@ namespace ERP6.Models
 
                 entity.Property(e => e.Discount).HasColumnName("DISCOUNT");
 
+                entity.Property(e => e.ExpiryDate)
+                    .HasColumnType("date")
+                    .HasComment("有效日期");
+
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
                     .HasMaxLength(20)
@@ -2125,17 +2029,11 @@ namespace ERP6.Models
 
                 entity.Property(e => e.BalPrice).HasColumnName("BAL_PRICE");
 
-                entity.Property(e => e.BalkgQty)
-                    .HasColumnName("BALKG_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.BalkgQty).HasColumnName("BALKG_QTY");
 
-                entity.Property(e => e.BalpQty)
-                    .HasColumnName("BALP_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.BalpQty).HasColumnName("BALP_QTY");
 
-                entity.Property(e => e.BalstQty)
-                    .HasColumnName("BALST_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.BalstQty).HasColumnName("BALST_QTY");
 
                 entity.Property(e => e.CoNo)
                     .HasColumnName("CO_NO")
@@ -2148,17 +2046,11 @@ namespace ERP6.Models
 
                 entity.Property(e => e.Indexno).HasColumnName("INDEXNO");
 
-                entity.Property(e => e.InkgQty)
-                    .HasColumnName("INKG_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InkgQty).HasColumnName("INKG_QTY");
 
-                entity.Property(e => e.InpQty)
-                    .HasColumnName("INP_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InpQty).HasColumnName("INP_QTY");
 
-                entity.Property(e => e.InstQty)
-                    .HasColumnName("INST_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InstQty).HasColumnName("INST_QTY");
 
                 entity.Property(e => e.IoDate)
                     .IsRequired()
@@ -2166,9 +2058,7 @@ namespace ERP6.Models
                     .HasMaxLength(8)
                     .IsUnicode(false);
 
-                entity.Property(e => e.KgQty)
-                    .HasColumnName("KG_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.KgQty).HasColumnName("KG_QTY");
 
                 entity.Property(e => e.OutAmount).HasColumnName("OUT_AMOUNT");
 
@@ -2179,25 +2069,17 @@ namespace ERP6.Models
 
                 entity.Property(e => e.OutPrice).HasColumnName("OUT_PRICE");
 
-                entity.Property(e => e.OutkgQty)
-                    .HasColumnName("OUTKG_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.OutkgQty).HasColumnName("OUTKG_QTY");
 
-                entity.Property(e => e.OutpQty)
-                    .HasColumnName("OUTP_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.OutpQty).HasColumnName("OUTP_QTY");
 
-                entity.Property(e => e.OutstQty)
-                    .HasColumnName("OUTST_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.OutstQty).HasColumnName("OUTST_QTY");
 
                 entity.Property(e => e.PAmount).HasColumnName("P_AMOUNT");
 
                 entity.Property(e => e.PPrice).HasColumnName("P_PRICE");
 
-                entity.Property(e => e.PQty)
-                    .HasColumnName("P_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.PQty).HasColumnName("P_QTY");
 
                 entity.Property(e => e.PartNo)
                     .IsRequired()
@@ -2207,9 +2089,7 @@ namespace ERP6.Models
 
                 entity.Property(e => e.Serno).HasColumnName("SERNO");
 
-                entity.Property(e => e.StQty)
-                    .HasColumnName("ST_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.StQty).HasColumnName("ST_QTY");
 
                 entity.Property(e => e.Type)
                     .HasColumnName("TYPE")
@@ -2287,14 +2167,9 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Invo20>(entity =>
             {
-                entity.HasKey(e => new { e.InvoiceNo, e.Serno })
-                    .IsClustered(false);
+                entity.HasKey(e => new { e.InvoiceNo, e.Serno });
 
                 entity.ToTable("INVO20");
-
-                entity.HasIndex(e => new { e.InvoiceNo, e.Serno })
-                    .HasName("IX_INVO20")
-                    .IsClustered();
 
                 entity.Property(e => e.InvoiceNo)
                     .HasColumnName("INVOICE_NO")
@@ -2331,48 +2206,30 @@ namespace ERP6.Models
 
                 entity.ToTable("INVO_INOUT10");
 
-                entity.Property(e => e.BalAmount)
-                    .HasColumnName("BAL_AMOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.BalAmount).HasColumnName("BAL_AMOUNT");
 
-                entity.Property(e => e.BalPrice)
-                    .HasColumnName("BAL_PRICE")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.BalPrice).HasColumnName("BAL_PRICE");
 
-                entity.Property(e => e.BalQty)
-                    .HasColumnName("BAL_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.BalQty).HasColumnName("BAL_QTY");
 
                 entity.Property(e => e.CoNo)
                     .HasColumnName("CO_NO")
                     .HasMaxLength(8)
                     .IsUnicode(false);
 
-                entity.Property(e => e.InAmount)
-                    .HasColumnName("IN_AMOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InAmount).HasColumnName("IN_AMOUNT");
 
-                entity.Property(e => e.InPrice)
-                    .HasColumnName("IN_PRICE")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InPrice).HasColumnName("IN_PRICE");
 
-                entity.Property(e => e.InQty)
-                    .HasColumnName("IN_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InQty).HasColumnName("IN_QTY");
 
                 entity.Property(e => e.Indexno).HasColumnName("INDEXNO");
 
-                entity.Property(e => e.InitAmount)
-                    .HasColumnName("INIT_AMOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InitAmount).HasColumnName("INIT_AMOUNT");
 
-                entity.Property(e => e.InitPrice)
-                    .HasColumnName("INIT_PRICE")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InitPrice).HasColumnName("INIT_PRICE");
 
-                entity.Property(e => e.InitQty)
-                    .HasColumnName("INIT_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InitQty).HasColumnName("INIT_QTY");
 
                 entity.Property(e => e.IoDate)
                     .IsRequired()
@@ -2380,17 +2237,11 @@ namespace ERP6.Models
                     .HasMaxLength(8)
                     .IsUnicode(false);
 
-                entity.Property(e => e.OutAmount)
-                    .HasColumnName("OUT_AMOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.OutAmount).HasColumnName("OUT_AMOUNT");
 
-                entity.Property(e => e.OutPrice)
-                    .HasColumnName("OUT_PRICE")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.OutPrice).HasColumnName("OUT_PRICE");
 
-                entity.Property(e => e.OutQty)
-                    .HasColumnName("OUT_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.OutQty).HasColumnName("OUT_QTY");
 
                 entity.Property(e => e.PartNo)
                     .IsRequired()
@@ -2750,15 +2601,9 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Memdbf>(entity =>
             {
-                entity.HasKey(e => e.Progno)
-                    .IsClustered(false);
+                entity.HasKey(e => e.Progno);
 
                 entity.ToTable("MEMDBF");
-
-                entity.HasIndex(e => e.Progno)
-                    .HasName("IX_MEMDBF")
-                    .IsUnique()
-                    .IsClustered();
 
                 entity.Property(e => e.Progno)
                     .HasColumnName("PROGNO")
@@ -3007,75 +2852,43 @@ namespace ERP6.Models
                     .HasMaxLength(11)
                     .IsUnicode(false);
 
-                entity.Property(e => e.CashDiscount)
-                    .HasColumnName("CASH_DISCOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.CashDiscount).HasColumnName("CASH_DISCOUNT");
 
-                entity.Property(e => e.LnotGet)
-                    .HasColumnName("LNOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.LnotGet).HasColumnName("LNOT_GET");
 
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
                     .HasMaxLength(40)
                     .IsUnicode(false);
 
-                entity.Property(e => e.NotGet)
-                    .HasColumnName("NOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.NotGet).HasColumnName("NOT_GET");
 
-                entity.Property(e => e.RetPercent)
-                    .HasColumnName("RET_PERCENT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.RetPercent).HasColumnName("RET_PERCENT");
 
-                entity.Property(e => e.RetTotal)
-                    .HasColumnName("RET_TOTAL")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.RetTotal).HasColumnName("RET_TOTAL");
 
-                entity.Property(e => e.SubTot)
-                    .HasColumnName("SUB_TOT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.SubTot).HasColumnName("SUB_TOT");
 
-                entity.Property(e => e.Tax)
-                    .HasColumnName("TAX")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Tax).HasColumnName("TAX");
 
-                entity.Property(e => e.TnotGet)
-                    .HasColumnName("TNOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.TnotGet).HasColumnName("TNOT_GET");
 
-                entity.Property(e => e.Total)
-                    .HasColumnName("TOTAL")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total).HasColumnName("TOTAL");
 
-                entity.Property(e => e.Total0)
-                    .HasColumnName("TOTAL0")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total0).HasColumnName("TOTAL0");
 
-                entity.Property(e => e.Total1)
-                    .HasColumnName("TOTAL1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total1).HasColumnName("TOTAL1");
 
-                entity.Property(e => e.Total2)
-                    .HasColumnName("TOTAL2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total2).HasColumnName("TOTAL2");
 
-                entity.Property(e => e.YesGet)
-                    .HasColumnName("YES_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.YesGet).HasColumnName("YES_GET");
             });
 
             modelBuilder.Entity<Order10>(entity =>
             {
-                entity.HasKey(e => e.OrderNo)
-                    .HasName("PK_訂單資料");
+                entity.HasNoKey();
 
                 entity.ToTable("ORDER10");
-
-                entity.Property(e => e.OrderNo)
-                    .HasColumnName("ORDER_NO")
-                    .HasMaxLength(20)
-                    .IsUnicode(false);
 
                 entity.Property(e => e.CoNo)
                     .HasColumnName("CO_NO")
@@ -3090,6 +2903,12 @@ namespace ERP6.Models
                 entity.Property(e => e.OrderDate)
                     .HasColumnName("ORDER_DATE")
                     .HasMaxLength(8)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.OrderNo)
+                    .IsRequired()
+                    .HasColumnName("ORDER_NO")
+                    .HasMaxLength(20)
                     .IsUnicode(false);
 
                 entity.Property(e => e.OrderType)
@@ -3186,9 +3005,7 @@ namespace ERP6.Models
 
                 entity.Property(e => e.Serno).HasColumnName("SERNO");
 
-                entity.Property(e => e.Amount)
-                    .HasColumnName("AMOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Amount).HasColumnName("AMOUNT");
 
                 entity.Property(e => e.Barcode)
                     .HasColumnName("BARCODE")
@@ -3200,78 +3017,54 @@ namespace ERP6.Models
                     .HasMaxLength(20)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Ctn)
-                    .HasColumnName("CTN")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Ctn).HasColumnName("CTN");
 
                 entity.Property(e => e.Ctnsize)
                     .HasColumnName("CTNSIZE")
                     .HasMaxLength(20)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Cuft1)
-                    .HasColumnName("CUFT1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Cuft1).HasColumnName("CUFT1");
 
-                entity.Property(e => e.Cuft2)
-                    .HasColumnName("CUFT2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Cuft2).HasColumnName("CUFT2");
 
                 entity.Property(e => e.GoodNo)
                     .HasColumnName("GOOD_NO")
                     .HasMaxLength(20)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Gw1)
-                    .HasColumnName("GW1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Gw1).HasColumnName("GW1");
 
-                entity.Property(e => e.Gw2)
-                    .HasColumnName("GW2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Gw2).HasColumnName("GW2");
 
                 entity.Property(e => e.Ntus)
                     .HasColumnName("NTUS")
                     .HasMaxLength(4)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Nw1)
-                    .HasColumnName("NW1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Nw1).HasColumnName("NW1");
 
-                entity.Property(e => e.Nw2)
-                    .HasColumnName("NW2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Nw2).HasColumnName("NW2");
 
                 entity.Property(e => e.OutNo)
                     .HasColumnName("OUT_NO")
                     .HasMaxLength(11)
                     .IsUnicode(false);
 
-                entity.Property(e => e.OutQty)
-                    .HasColumnName("OUT_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.OutQty).HasColumnName("OUT_QTY");
 
                 entity.Property(e => e.Packing)
                     .HasColumnName("PACKING")
                     .HasMaxLength(1)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Pcs)
-                    .HasColumnName("PCS")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Pcs).HasColumnName("PCS");
 
-                entity.Property(e => e.Pcsctn)
-                    .HasColumnName("PCSCTN")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Pcsctn).HasColumnName("PCSCTN");
 
-                entity.Property(e => e.Price)
-                    .HasColumnName("PRICE")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Price).HasColumnName("PRICE");
 
-                entity.Property(e => e.Qty)
-                    .HasColumnName("QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Qty).HasColumnName("QTY");
 
                 entity.Property(e => e.SendDate)
                     .HasColumnName("SEND_DATE")
@@ -3283,9 +3076,7 @@ namespace ERP6.Models
                     .HasMaxLength(1)
                     .IsUnicode(false);
 
-                entity.Property(e => e.WorkQty)
-                    .HasColumnName("WORK_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.WorkQty).HasColumnName("WORK_QTY");
 
                 entity.Property(e => e.YnClose)
                     .HasColumnName("YN_CLOSE")
@@ -3323,9 +3114,14 @@ namespace ERP6.Models
                     .HasMaxLength(8)
                     .IsUnicode(false);
 
+                entity.Property(e => e.EDITID)
+                    .HasColumnName("EDITID")
+                    .HasMaxLength(8)
+                    .IsUnicode(false);
+
                 entity.Property(e => e.KeyinDate)
                     .HasColumnName("KEYIN_DATE")
-                    .HasMaxLength(8)
+                    .HasMaxLength(12)
                     .IsUnicode(false);
 
                 entity.Property(e => e.Kg).HasColumnName("KG");
@@ -3335,9 +3131,7 @@ namespace ERP6.Models
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.NotGet)
-                    .HasColumnName("NOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.NotGet).HasColumnName("NOT_GET");
 
                 entity.Property(e => e.Ntus)
                     .HasColumnName("NTUS")
@@ -3354,6 +3148,12 @@ namespace ERP6.Models
                     .HasMaxLength(4)
                     .IsUnicode(false);
 
+                entity.Property(e => e.PASSED).HasColumnName("PASSED");
+
+                entity.Property(e => e.PASSEDID)
+                    .HasColumnName("PASSEDID")
+                    .HasMaxLength(8);
+
                 entity.Property(e => e.Paymonth)
                     .HasColumnName("PAYMONTH")
                     .HasMaxLength(6)
@@ -3364,6 +3164,11 @@ namespace ERP6.Models
                     .HasMaxLength(8)
                     .IsUnicode(false);
 
+                entity.Property(e => e.Promotion_No)
+                    .HasColumnName("Promotion_No")
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
+
                 entity.Property(e => e.StockPass)
                     .HasColumnName("STOCK_PASS")
                     .HasMaxLength(1)
@@ -3371,19 +3176,22 @@ namespace ERP6.Models
 
                 entity.Property(e => e.SubTot).HasColumnName("SUB_TOT");
 
+                entity.Property(e => e.TallyState)
+                    .HasMaxLength(4)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.TALLYID)
+                    .HasColumnName("TALLYID")
+                    .HasMaxLength(8)
+                    .IsUnicode(false);
+
                 entity.Property(e => e.Tax).HasColumnName("TAX");
 
-                entity.Property(e => e.Total)
-                    .HasColumnName("TOTAL")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total).HasColumnName("TOTAL");
 
-                entity.Property(e => e.Total0)
-                    .HasColumnName("TOTAL0")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total0).HasColumnName("TOTAL0");
 
-                entity.Property(e => e.Total1)
-                    .HasColumnName("TOTAL1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total1).HasColumnName("TOTAL1");
 
                 entity.Property(e => e.Userid)
                     .HasColumnName("USERID")
@@ -3418,14 +3226,26 @@ namespace ERP6.Models
 
                 entity.Property(e => e.Amount).HasColumnName("AMOUNT");
 
+                entity.Property(e => e.BROKEN).HasColumnName("BROKEN");
+
                 entity.Property(e => e.Discount).HasColumnName("DISCOUNT");
+
+                entity.Property(e => e.EXPIRED).HasColumnName("EXPIRED");
+
+                entity.Property(e => e.IsPromise)
+                    .HasMaxLength(8)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
                     .HasMaxLength(20)
                     .IsUnicode(false);
 
+                entity.Property(e => e.OTHER).HasColumnName("OTHER");
+
                 entity.Property(e => e.PPrice).HasColumnName("P_PRICE");
+
+                entity.Property(e => e.PERFECT).HasColumnName("PERFECT");
 
                 entity.Property(e => e.Price).HasColumnName("PRICE");
 
@@ -3441,21 +3261,19 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Out30>(entity =>
             {
-                entity.HasKey(e => new { e.CoNo, e.Paymonth });
+                entity.HasNoKey();
 
                 entity.ToTable("OUT30");
 
+                entity.HasComment("寄賣客戶庫存");
+
+                entity.Property(e => e.CashDis).HasColumnName("CASH_DIS");
+
                 entity.Property(e => e.CoNo)
+                    .IsRequired()
                     .HasColumnName("CO_NO")
                     .HasMaxLength(8)
                     .IsUnicode(false);
-
-                entity.Property(e => e.Paymonth)
-                    .HasColumnName("PAYMONTH")
-                    .HasMaxLength(6)
-                    .IsUnicode(false);
-
-                entity.Property(e => e.CashDis).HasColumnName("CASH_DIS");
 
                 entity.Property(e => e.Discount).HasColumnName("DISCOUNT");
 
@@ -3464,9 +3282,13 @@ namespace ERP6.Models
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.NotGet)
-                    .HasColumnName("NOT_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.NotGet).HasColumnName("NOT_GET");
+
+                entity.Property(e => e.Paymonth)
+                    .IsRequired()
+                    .HasColumnName("PAYMONTH")
+                    .HasMaxLength(6)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.StockPass)
                     .HasColumnName("STOCK_PASS")
@@ -3475,26 +3297,18 @@ namespace ERP6.Models
 
                 entity.Property(e => e.SubTot).HasColumnName("SUB_TOT");
 
-                entity.Property(e => e.Tax)
-                    .HasColumnName("TAX")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Tax).HasColumnName("TAX");
 
                 entity.Property(e => e.TaxType)
                     .HasColumnName("TAX_TYPE")
                     .HasMaxLength(1)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Total0)
-                    .HasColumnName("TOTAL0")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total0).HasColumnName("TOTAL0");
 
-                entity.Property(e => e.Total1)
-                    .HasColumnName("TOTAL1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total1).HasColumnName("TOTAL1");
 
-                entity.Property(e => e.Total2)
-                    .HasColumnName("TOTAL2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Total2).HasColumnName("TOTAL2");
 
                 entity.Property(e => e.Userid)
                     .HasColumnName("USERID")
@@ -3508,48 +3322,69 @@ namespace ERP6.Models
 
                 entity.ToTable("OUT40");
 
+                entity.HasComment("寄賣客戶庫存明細");
+
                 entity.Property(e => e.CoNo)
                     .HasColumnName("CO_NO")
                     .HasMaxLength(8)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("客戶編號");
 
                 entity.Property(e => e.Paymonth)
                     .HasColumnName("PAYMONTH")
                     .HasMaxLength(6)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("統計月份");
 
                 entity.Property(e => e.Barcode)
                     .HasColumnName("BARCODE")
                     .HasMaxLength(13)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("條碼");
 
                 entity.Property(e => e.PartNo)
                     .HasColumnName("PART_NO")
                     .HasMaxLength(20)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("產品編號");
 
-                entity.Property(e => e.Price).HasColumnName("PRICE");
+                entity.Property(e => e.Price)
+                    .HasColumnName("PRICE")
+                    .HasComment("單價");
 
                 entity.Property(e => e.Unit)
                     .HasColumnName("UNIT")
                     .HasMaxLength(4)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("單位");
 
-                entity.Property(e => e.Amount).HasColumnName("AMOUNT");
+                entity.Property(e => e.Amount)
+                    .HasColumnName("AMOUNT")
+                    .HasComment("金額");
 
                 entity.Property(e => e.Discount)
                     .HasColumnName("DISCOUNT")
-                    .HasDefaultValueSql("(0)");
+                    .HasComment("折扣率");
 
-                entity.Property(e => e.InQty).HasColumnName("IN_QTY");
+                entity.Property(e => e.InQty)
+                    .HasColumnName("IN_QTY")
+                    .HasComment("本月進貨");
 
-                entity.Property(e => e.InretQty).HasColumnName("INRET_QTY");
+                entity.Property(e => e.InretQty)
+                    .HasColumnName("INRET_QTY")
+                    .HasComment("本月退貨");
 
-                entity.Property(e => e.LQty).HasColumnName("L_QTY");
+                entity.Property(e => e.LQty)
+                    .HasColumnName("L_QTY")
+                    .HasComment("上月存貨");
 
-                entity.Property(e => e.OutQty).HasColumnName("OUT_QTY");
+                entity.Property(e => e.OutQty)
+                    .HasColumnName("OUT_QTY")
+                    .HasComment("銷貨數量");
 
-                entity.Property(e => e.StQty).HasColumnName("ST_QTY");
+                entity.Property(e => e.StQty)
+                    .HasColumnName("ST_QTY")
+                    .HasComment("本月存貨");
             });
 
             modelBuilder.Entity<Outvo10>(entity =>
@@ -3632,14 +3467,9 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Outvo20>(entity =>
             {
-                entity.HasKey(e => new { e.InvoiceNo, e.Serno })
-                    .IsClustered(false);
+                entity.HasKey(e => new { e.InvoiceNo, e.Serno });
 
                 entity.ToTable("OUTVO20");
-
-                entity.HasIndex(e => new { e.InvoiceNo, e.Serno })
-                    .HasName("IX_OUTVO20")
-                    .IsClustered();
 
                 entity.Property(e => e.InvoiceNo)
                     .HasColumnName("INVOICE_NO")
@@ -3723,15 +3553,9 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Partdesc10>(entity =>
             {
-                entity.HasKey(e => e.Descno)
-                    .IsClustered(false);
+                entity.HasKey(e => e.Descno);
 
                 entity.ToTable("PARTDESC10");
-
-                entity.HasIndex(e => e.Descno)
-                    .HasName("IX_PARTDESC10")
-                    .IsUnique()
-                    .IsClustered();
 
                 entity.Property(e => e.Descno)
                     .HasColumnName("DESCNO")
@@ -3746,16 +3570,9 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Partpress10>(entity =>
             {
-                entity.HasKey(e => e.Pressno)
-                    .HasName("PK_PARTPRESS110")
-                    .IsClustered(false);
+                entity.HasKey(e => e.Pressno);
 
                 entity.ToTable("PARTPRESS10");
-
-                entity.HasIndex(e => e.Pressno)
-                    .HasName("IX_PARTPRESS110")
-                    .IsUnique()
-                    .IsClustered();
 
                 entity.Property(e => e.Pressno)
                     .HasColumnName("PRESSNO")
@@ -3770,15 +3587,9 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Partprint10>(entity =>
             {
-                entity.HasKey(e => e.Printno)
-                    .IsClustered(false);
+                entity.HasKey(e => e.Printno);
 
                 entity.ToTable("PARTPRINT10");
-
-                entity.HasIndex(e => e.Printno)
-                    .HasName("IX_PARTPRINT10")
-                    .IsUnique()
-                    .IsClustered();
 
                 entity.Property(e => e.Printno)
                     .HasColumnName("PRINTNO")
@@ -3793,15 +3604,9 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Partstock10>(entity =>
             {
-                entity.HasKey(e => e.Stockno)
-                    .IsClustered(false);
+                entity.HasKey(e => e.Stockno);
 
                 entity.ToTable("PARTSTOCK10");
-
-                entity.HasIndex(e => e.Stockno)
-                    .HasName("IX_PARTSTOCK10")
-                    .IsUnique()
-                    .IsClustered();
 
                 entity.Property(e => e.Stockno)
                     .HasColumnName("STOCKNO")
@@ -3816,15 +3621,9 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Parttype10>(entity =>
             {
-                entity.HasKey(e => e.Typeno)
-                    .IsClustered(false);
+                entity.HasKey(e => e.Typeno);
 
                 entity.ToTable("PARTTYPE10");
-
-                entity.HasIndex(e => e.Typeno)
-                    .HasName("IX_PARTTYPE10")
-                    .IsUnique()
-                    .IsClustered();
 
                 entity.Property(e => e.Typeno)
                     .HasColumnName("TYPENO")
@@ -3983,9 +3782,7 @@ namespace ERP6.Models
                     .HasMaxLength(40)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Mmoney)
-                    .HasColumnName("MMONEY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Mmoney).HasColumnName("MMONEY");
 
                 entity.Property(e => e.Paccno)
                     .HasColumnName("PACCNO")
@@ -3997,9 +3794,7 @@ namespace ERP6.Models
                     .HasMaxLength(6)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Pmoney)
-                    .HasColumnName("PMONEY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Pmoney).HasColumnName("PMONEY");
 
                 entity.Property(e => e.VendorNo)
                     .HasColumnName("VENDOR_NO")
@@ -4028,9 +3823,7 @@ namespace ERP6.Models
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.AllPay)
-                    .HasColumnName("ALL_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.AllPay).HasColumnName("ALL_PAY");
 
                 entity.Property(e => e.Bankname)
                     .HasColumnName("BANKNAME")
@@ -4059,30 +3852,20 @@ namespace ERP6.Models
                     .HasMaxLength(10)
                     .IsUnicode(false);
 
-                entity.Property(e => e.EatPay)
-                    .HasColumnName("EAT_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.EatPay).HasColumnName("EAT_PAY");
 
                 entity.Property(e => e.Eduction)
                     .HasColumnName("EDUCTION")
                     .HasMaxLength(10)
                     .IsUnicode(false);
 
-                entity.Property(e => e.FuliGet)
-                    .HasColumnName("FULI_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.FuliGet).HasColumnName("FULI_GET");
 
-                entity.Property(e => e.HourPay)
-                    .HasColumnName("HOUR_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.HourPay).HasColumnName("HOUR_PAY");
 
-                entity.Property(e => e.IgetGet1)
-                    .HasColumnName("IGET_GET1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IgetGet1).HasColumnName("IGET_GET1");
 
-                entity.Property(e => e.IgetGet2)
-                    .HasColumnName("IGET_GET2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IgetGet2).HasColumnName("IGET_GET2");
 
                 entity.Property(e => e.IgetName1)
                     .HasColumnName("IGET_NAME1")
@@ -4114,21 +3897,15 @@ namespace ERP6.Models
                     .HasMaxLength(10)
                     .IsUnicode(false);
 
-                entity.Property(e => e.IpayPay1)
-                    .HasColumnName("IPAY_PAY1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IpayPay1).HasColumnName("IPAY_PAY1");
 
-                entity.Property(e => e.IpayPay2)
-                    .HasColumnName("IPAY_PAY2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IpayPay2).HasColumnName("IPAY_PAY2");
 
-                entity.Property(e => e.JenGet)
-                    .HasColumnName("JEN_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IsSales).HasComment("是否為業務");
 
-                entity.Property(e => e.LateGet)
-                    .HasColumnName("LATE_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.JenGet).HasColumnName("JEN_GET");
+
+                entity.Property(e => e.LateGet).HasColumnName("LATE_GET");
 
                 entity.Property(e => e.Linkperson)
                     .HasColumnName("LINKPERSON")
@@ -4137,22 +3914,16 @@ namespace ERP6.Models
 
                 entity.Property(e => e.LocationPay).HasColumnName("LOCATION_PAY");
 
-                entity.Property(e => e.LouGet)
-                    .HasColumnName("LOU_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.LouGet).HasColumnName("LOU_GET");
 
-                entity.Property(e => e.MasterPay)
-                    .HasColumnName("MASTER_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.MasterPay).HasColumnName("MASTER_PAY");
 
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.MonthPay)
-                    .HasColumnName("MONTH_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.MonthPay).HasColumnName("MONTH_PAY");
 
                 entity.Property(e => e.Name)
                     .IsRequired()
@@ -4160,15 +3931,12 @@ namespace ERP6.Models
                     .HasMaxLength(15)
                     .IsUnicode(false);
 
-                entity.Property(e => e.OilPay)
-                    .HasColumnName("OIL_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.OilPay).HasColumnName("OIL_PAY");
 
                 entity.Property(e => e.Outdate)
                     .HasColumnName("OUTDATE")
                     .HasMaxLength(8)
-                    .IsUnicode(false)
-                    .HasDefaultValueSql("('')");
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Outsudate)
                     .HasColumnName("OUTSUDATE")
@@ -4185,13 +3953,9 @@ namespace ERP6.Models
                     .HasMaxLength(10)
                     .IsUnicode(false);
 
-                entity.Property(e => e.PosiPay)
-                    .HasColumnName("POSI_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.PosiPay).HasColumnName("POSI_PAY");
 
-                entity.Property(e => e.ProPay)
-                    .HasColumnName("PRO_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.ProPay).HasColumnName("PRO_PAY");
 
                 entity.Property(e => e.PromiseGet).HasColumnName("PROMISE_GET");
 
@@ -4200,9 +3964,7 @@ namespace ERP6.Models
                     .HasMaxLength(20)
                     .IsUnicode(false);
 
-                entity.Property(e => e.ServiceGet)
-                    .HasColumnName("SERVICE_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.ServiceGet).HasColumnName("SERVICE_GET");
 
                 entity.Property(e => e.Sex)
                     .HasColumnName("SEX")
@@ -4214,9 +3976,7 @@ namespace ERP6.Models
                     .HasMaxLength(20)
                     .IsUnicode(false);
 
-                entity.Property(e => e.TaxGet)
-                    .HasColumnName("TAX_GET")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.TaxGet).HasColumnName("TAX_GET");
 
                 entity.Property(e => e.Tel1)
                     .HasColumnName("TEL1")
@@ -4228,9 +3988,7 @@ namespace ERP6.Models
                     .HasMaxLength(15)
                     .IsUnicode(false);
 
-                entity.Property(e => e.TraPay)
-                    .HasColumnName("TRA_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.TraPay).HasColumnName("TRA_PAY");
 
                 entity.Property(e => e.Uniform)
                     .HasColumnName("UNIFORM")
@@ -4277,13 +4035,9 @@ namespace ERP6.Models
 
                 entity.Property(e => e.FuliGet).HasColumnName("FULI_GET");
 
-                entity.Property(e => e.HoliDay1)
-                    .HasColumnName("HOLI_DAY1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.HoliDay1).HasColumnName("HOLI_DAY1");
 
-                entity.Property(e => e.HoliDay2)
-                    .HasColumnName("HOLI_DAY2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.HoliDay2).HasColumnName("HOLI_DAY2");
 
                 entity.Property(e => e.HoliName1)
                     .HasColumnName("HOLI_NAME1")
@@ -4295,13 +4049,9 @@ namespace ERP6.Models
                     .HasMaxLength(10)
                     .IsUnicode(false);
 
-                entity.Property(e => e.IgetGet1)
-                    .HasColumnName("IGET_GET1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IgetGet1).HasColumnName("IGET_GET1");
 
-                entity.Property(e => e.IgetGet2)
-                    .HasColumnName("IGET_GET2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IgetGet2).HasColumnName("IGET_GET2");
 
                 entity.Property(e => e.IgetName1)
                     .HasColumnName("IGET_NAME1")
@@ -4323,21 +4073,15 @@ namespace ERP6.Models
                     .HasMaxLength(10)
                     .IsUnicode(false);
 
-                entity.Property(e => e.IpayPay1)
-                    .HasColumnName("IPAY_PAY1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IpayPay1).HasColumnName("IPAY_PAY1");
 
-                entity.Property(e => e.IpayPay2)
-                    .HasColumnName("IPAY_PAY2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IpayPay2).HasColumnName("IPAY_PAY2");
 
                 entity.Property(e => e.JenGet).HasColumnName("JEN_GET");
 
                 entity.Property(e => e.LateGet).HasColumnName("LATE_GET");
 
-                entity.Property(e => e.LateMin)
-                    .HasColumnName("LATE_MIN")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.LateMin).HasColumnName("LATE_MIN");
 
                 entity.Property(e => e.LendGet).HasColumnName("LEND_GET");
 
@@ -4427,29 +4171,17 @@ namespace ERP6.Models
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Minus1)
-                    .HasColumnName("MINUS1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Minus1).HasColumnName("MINUS1");
 
-                entity.Property(e => e.Minus2)
-                    .HasColumnName("MINUS2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Minus2).HasColumnName("MINUS2");
 
-                entity.Property(e => e.Minus3)
-                    .HasColumnName("MINUS3")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Minus3).HasColumnName("MINUS3");
 
-                entity.Property(e => e.Plus1)
-                    .HasColumnName("PLUS1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Plus1).HasColumnName("PLUS1");
 
-                entity.Property(e => e.Plus2)
-                    .HasColumnName("PLUS2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Plus2).HasColumnName("PLUS2");
 
-                entity.Property(e => e.Plus3)
-                    .HasColumnName("PLUS3")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Plus3).HasColumnName("PLUS3");
             });
 
             modelBuilder.Entity<Pepo40>(entity =>
@@ -4463,13 +4195,9 @@ namespace ERP6.Models
                     .HasMaxLength(10)
                     .IsUnicode(false);
 
-                entity.Property(e => e.AAmount)
-                    .HasColumnName("A_AMOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.AAmount).HasColumnName("A_AMOUNT");
 
-                entity.Property(e => e.BAmount)
-                    .HasColumnName("B_AMOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.BAmount).HasColumnName("B_AMOUNT");
 
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
@@ -4491,9 +4219,7 @@ namespace ERP6.Models
                     .HasMaxLength(10)
                     .IsUnicode(false);
 
-                entity.Property(e => e.UpPercent)
-                    .HasColumnName("UP_PERCENT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.UpPercent).HasColumnName("UP_PERCENT");
             });
 
             modelBuilder.Entity<Phase10>(entity =>
@@ -4544,6 +4270,61 @@ namespace ERP6.Models
                     .HasColumnName("YNSELECT")
                     .HasMaxLength(1)
                     .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<PRICE_TYPE>(entity =>
+            {
+                entity.HasKey(e => e.PT_ID);
+
+                entity.ToTable("PRICE_TYPE");
+
+                entity.Property(e => e.PT_ID).HasColumnName("PT_ID");
+
+                entity.Property(e => e.PT_STATE)
+                    .HasColumnName("PT_STATE")
+                    .HasMaxLength(4)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.PT_STOCKCOL)
+                    .HasColumnName("PT_STOCKCOL")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.PT_TEXT)
+                    .HasColumnName("PT_TEXT")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.PT_TIME)
+                    .HasColumnName("PT_TIME")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.PT_VALUE)
+                    .HasColumnName("PT_VALUE")
+                    .HasMaxLength(50);
+            });
+
+            modelBuilder.Entity<PromisePrice>(entity =>
+            {
+                entity.HasKey(e => e.PpNo);
+
+                entity.ToTable("PROMISE_PRICE");
+
+                entity.Property(e => e.PpNo).HasColumnName("PP_NO");
+
+                entity.Property(e => e.AddTime)
+                    .HasColumnName("ADD_TIME")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.CoNo)
+                    .HasColumnName("CO_NO")
+                    .HasMaxLength(8)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.PartNo)
+                    .HasColumnName("PART_NO")
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Price).HasColumnName("PRICE");
             });
 
             modelBuilder.Entity<Pur10>(entity =>
@@ -4947,10 +4728,6 @@ namespace ERP6.Models
 
                 entity.ToTable("SETGRIDWIDTH");
 
-                entity.HasIndex(e => new { e.Formname, e.Userid, e.Gridname })
-                    .HasName("IX_SETGRIDWIDTH")
-                    .IsClustered();
-
                 entity.Property(e => e.Fieldname)
                     .HasColumnName("FIELDNAME")
                     .HasMaxLength(20)
@@ -5026,6 +4803,157 @@ namespace ERP6.Models
                     .IsUnicode(false);
             });
 
+            modelBuilder.Entity<STO_AREA>(entity =>
+            {
+                entity.HasKey(e => e.AREA_ID);
+
+                entity.ToTable("STO_AREA");
+
+                entity.Property(e => e.AREA_ID).HasColumnName("AREA_ID");
+
+                entity.Property(e => e.AREA_CLIENT).HasColumnName("AREA_CLIENT");
+
+                entity.Property(e => e.AREA_CODE)
+                    .HasColumnName("AREA_CODE")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.AREA_GROUP)
+                    .HasColumnName("AREA_GROUP")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.AREA_NAME)
+                    .HasColumnName("AREA_NAME")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.AREA_ORDER).HasColumnName("AREA_ORDER");
+
+                entity.Property(e => e.AREA_ORDER).HasColumnName("AREA_OWNER");
+
+                entity.Property(e => e.AREA_STATE).HasColumnName("AREA_STATE");
+
+                entity.Property(e => e.AREA_TIME)
+                    .HasColumnName("AREA_TIME")
+                    .HasColumnType("datetime");
+            });
+
+            modelBuilder.Entity<STO_ORDER>(entity =>
+            {
+                entity.HasKey(e => e.ORD_ID);
+
+                entity.ToTable("STO_ORDER");
+
+                entity.Property(e => e.ORD_ID)
+                    .HasColumnName("ORD_ID")
+                    .ValueGeneratedNever();
+
+                entity.Property(e => e.ORD_AREA)
+                    .HasColumnName("ORD_AREA")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORD_CLIENT)
+                    .HasColumnName("ORD_CLIENT")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORD_CODE)
+                    .HasColumnName("ORD_CODE")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORD_TIME)
+                    .HasColumnName("ORD_FTIME")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORD_LINKID)
+                    .HasColumnName("ORD_LINKID")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORD_ORDER).HasColumnName("ORD_ORDER");
+
+                entity.Property(e => e.ORD_PAYNONEY)
+                    .HasColumnName("ORD_PAYNONEY")
+                    .HasColumnType("money");
+
+                entity.Property(e => e.ORD_PS)
+                    .HasColumnName("ORD_PS")
+                    .HasMaxLength(1000);
+
+                entity.Property(e => e.ORD_PTIME)
+                    .HasColumnName("ORD_PTIME")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORD_RECMONEY)
+                    .HasColumnName("ORD_RECMONEY")
+                    .HasColumnType("money");
+
+                entity.Property(e => e.ORD_RECTIME)
+                    .HasColumnName("ORD_RECTIME")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORD_STATE).HasColumnName("ORD_STATE");
+
+                entity.Property(e => e.ORD_TIME)
+                    .HasColumnName("ORD_TIME")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.ORD_USERID)
+                    .HasColumnName("ORD_USERID")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORD_USERNAME)
+                    .HasColumnName("ORD_USERNAME")
+                    .HasMaxLength(50);
+            });
+
+            modelBuilder.Entity<STO_ORDER_DET>(entity =>
+            {
+                entity.HasKey(e => e.ORDD_ID);
+
+                entity.ToTable("STO_ORDER_DET");
+
+                entity.Property(e => e.ORDD_ID)
+                    .HasColumnName("ORDD_ID")
+                    .ValueGeneratedNever();
+
+                entity.Property(e => e.ORDD_BOUGHT).HasColumnName("ORDD_BOUGHT");
+
+                entity.Property(e => e.ORDD_FTIME)
+                    .HasColumnName("ORDD_FTIME")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORDD_LINK)
+                    .HasColumnName("ORDD_LINK")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORDD_PORDCODE)
+                    .HasColumnName("ORDD_PORDCODE")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORDD_PORDNAME)
+                    .HasColumnName("ORDD_PORDNAME")
+                    .HasMaxLength(100);
+
+                entity.Property(e => e.ORDD_PORDNUM).HasColumnName("ORDD_PORDNUM");
+
+                entity.Property(e => e.ORDD_PRODCLASS)
+                    .HasColumnName("ORDD_PRODCLASS")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ORDD_PRODCOST)
+                    .HasColumnName("ORDD_PRODCOST")
+                    .HasColumnType("money");
+
+                entity.Property(e => e.ORDD_PS)
+                    .HasColumnName("ORDD_PS")
+                    .HasMaxLength(300);
+
+                entity.Property(e => e.ORDD_SALE).HasColumnName("ORDD_SALE");
+
+                entity.Property(e => e.ORDD_STATE).HasColumnName("ORDD_STATE");
+
+                entity.Property(e => e.ORDD_TIME)
+                    .HasColumnName("ORDD_TIME")
+                    .HasColumnType("datetime");
+            });
+
             modelBuilder.Entity<Stock10>(entity =>
             {
                 entity.HasKey(e => e.PartNo);
@@ -5035,7 +4963,8 @@ namespace ERP6.Models
                 entity.Property(e => e.PartNo)
                     .HasColumnName("PART_NO")
                     .HasMaxLength(20)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("產品編號");
 
                 entity.Property(e => e.Atti)
                     .HasColumnName("ATTI")
@@ -5049,19 +4978,17 @@ namespace ERP6.Models
 
                 entity.Property(e => e.CompCost).HasColumnName("COMP_COST");
 
-                entity.Property(e => e.Cost1)
-                    .HasColumnName("COST1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Cost1).HasColumnName("COST1");
 
-                entity.Property(e => e.Cost2)
-                    .HasColumnName("COST2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Cost2).HasColumnName("COST2");
 
-                entity.Property(e => e.Cost3)
-                    .HasColumnName("COST3")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Cost3).HasColumnName("COST3");
 
                 entity.Property(e => e.Cuft).HasColumnName("CUFT");
+
+                entity.Property(e => e.ImageName).HasMaxLength(500);
+
+                entity.Property(e => e.ImagePath).HasMaxLength(500);
 
                 entity.Property(e => e.InitCost1).HasColumnName("INIT_COST1");
 
@@ -5079,9 +5006,7 @@ namespace ERP6.Models
 
                 entity.Property(e => e.LastCost).HasColumnName("LAST_COST");
 
-                entity.Property(e => e.LastDiscount)
-                    .HasColumnName("LAST_DISCOUNT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.LastDiscount).HasColumnName("LAST_DISCOUNT");
 
                 entity.Property(e => e.LastIn)
                     .HasColumnName("LAST_IN")
@@ -5110,40 +5035,31 @@ namespace ERP6.Models
 
                 entity.Property(e => e.PackQty).HasColumnName("PACK_QTY");
 
-                entity.Property(e => e.Price1)
-                    .HasColumnName("PRICE1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Price1).HasColumnName("PRICE1");
 
-                entity.Property(e => e.Price2)
-                    .HasColumnName("PRICE2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Price2).HasColumnName("PRICE2");
 
-                entity.Property(e => e.Price3)
-                    .HasColumnName("PRICE3")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Price3).HasColumnName("PRICE3");
 
-                entity.Property(e => e.SPrice1)
-                    .HasColumnName("S_PRICE1")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.SPrice1).HasColumnName("S_PRICE1");
 
-                entity.Property(e => e.SPrice2)
-                    .HasColumnName("S_PRICE2")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.SPrice2).HasColumnName("S_PRICE2");
 
-                entity.Property(e => e.SPrice3)
-                    .HasColumnName("S_PRICE3")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.SPrice3).HasColumnName("S_PRICE3");
 
                 entity.Property(e => e.SafeQty).HasColumnName("SAFE_QTY");
 
-                entity.Property(e => e.SalesCost)
-                    .HasColumnName("SALES_COST")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.SalesCost).HasColumnName("SALES_COST");
 
                 entity.Property(e => e.Spec)
                     .HasColumnName("SPEC")
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .HasComment("產品名稱");
+
+                entity.Property(e => e.ST_PS)
+                    .HasColumnName("ST_PS")
+                    .HasMaxLength(500);
 
                 entity.Property(e => e.StQty).HasColumnName("ST_QTY");
 
@@ -5180,6 +5096,18 @@ namespace ERP6.Models
 
                 entity.Property(e => e.Unit)
                     .HasColumnName("UNIT")
+                    .HasMaxLength(4)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.UnitPara1)
+                    .HasMaxLength(4)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.UnitPara2)
+                    .HasMaxLength(4)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.UnitPara3)
                     .HasMaxLength(4)
                     .IsUnicode(false);
 
@@ -5222,41 +5150,23 @@ namespace ERP6.Models
                     .HasMaxLength(8)
                     .IsUnicode(false);
 
-                entity.Property(e => e.BalQty)
-                    .HasColumnName("BAL_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.BalQty).HasColumnName("BAL_QTY");
 
-                entity.Property(e => e.CheckQty)
-                    .HasColumnName("CHECK_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.CheckQty).HasColumnName("CHECK_QTY");
 
-                entity.Property(e => e.InQty)
-                    .HasColumnName("IN_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.InQty).HasColumnName("IN_QTY");
 
-                entity.Property(e => e.IoQty)
-                    .HasColumnName("IO_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IoQty).HasColumnName("IO_QTY");
 
-                entity.Property(e => e.IsQty)
-                    .HasColumnName("IS_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.IsQty).HasColumnName("IS_QTY");
 
-                entity.Property(e => e.LastQty)
-                    .HasColumnName("LAST_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.LastQty).HasColumnName("LAST_QTY");
 
-                entity.Property(e => e.OutQty)
-                    .HasColumnName("OUT_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.OutQty).HasColumnName("OUT_QTY");
 
-                entity.Property(e => e.StQty)
-                    .HasColumnName("ST_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.StQty).HasColumnName("ST_QTY");
 
-                entity.Property(e => e.SubQty)
-                    .HasColumnName("SUB_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.SubQty).HasColumnName("SUB_QTY");
             });
 
             modelBuilder.Entity<Stock20>(entity =>
@@ -5346,18 +5256,14 @@ namespace ERP6.Models
                     .HasMaxLength(30)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Cost)
-                    .HasColumnName("COST")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Cost).HasColumnName("COST");
 
                 entity.Property(e => e.Spec)
                     .HasColumnName("SPEC")
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.StQty)
-                    .HasColumnName("ST_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.StQty).HasColumnName("ST_QTY");
 
                 entity.Property(e => e.TaxType)
                     .HasColumnName("TAX_TYPE")
@@ -5391,13 +5297,36 @@ namespace ERP6.Models
                     .HasMaxLength(6)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Cost)
-                    .HasColumnName("COST")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Cost).HasColumnName("COST");
 
-                entity.Property(e => e.StQty)
-                    .HasColumnName("ST_QTY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.StQty).HasColumnName("ST_QTY");
+            });
+
+            modelBuilder.Entity<STOCK_TYPE>(entity =>
+            {
+                entity.HasKey(e => e.TYPE_ID);
+
+                entity.ToTable("STOCK_TYPE");
+
+                entity.Property(e => e.TYPE_ID).HasColumnName("TYPE_ID");
+
+                entity.Property(e => e.TYPE_ISOPEN).HasColumnName("TYPE_ISOPEN");
+
+                entity.Property(e => e.TYPE_NAME)
+                    .HasColumnName("TYPE_NAME")
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.TYPE_ORDER).HasColumnName("TYPE_ORDER");
+
+                entity.Property(e => e.TYPE_STATE)
+                    .HasColumnName("TYPE_STATE")
+                    .HasMaxLength(4)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.TYPE_TIME)
+                    .HasColumnName("TYPE_TIME")
+                    .HasColumnType("datetime");
             });
 
             modelBuilder.Entity<SyncLog>(entity =>
@@ -6103,6 +6032,17 @@ namespace ERP6.Models
                     .HasMaxLength(8)
                     .IsUnicode(false);
 
+                entity.Property(e => e.Newpwd)
+                    .HasColumnName("NEWPWD")
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Permissions)
+                    .HasColumnName("PERMISSIONS")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasComment("0:最低權限");
+
                 entity.Property(e => e.Pwd)
                     .HasColumnName("PWD")
                     .HasMaxLength(10)
@@ -6162,15 +6102,9 @@ namespace ERP6.Models
 
             modelBuilder.Entity<Vendor10>(entity =>
             {
-                entity.HasKey(e => e.VendorNo)
-                    .IsClustered(false);
+                entity.HasKey(e => e.VendorNo);
 
                 entity.ToTable("VENDOR10");
-
-                entity.HasIndex(e => e.VendorNo)
-                    .HasName("IX_VENDOR10")
-                    .IsUnique()
-                    .IsClustered();
 
                 entity.Property(e => e.VendorNo)
                     .HasColumnName("VENDOR_NO")
@@ -6187,9 +6121,7 @@ namespace ERP6.Models
                     .HasMaxLength(15)
                     .IsUnicode(false);
 
-                entity.Property(e => e.ChehkDay)
-                    .HasColumnName("CHEHK_DAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.ChehkDay).HasColumnName("CHEHK_DAY");
 
                 entity.Property(e => e.Company)
                     .HasColumnName("COMPANY")
@@ -6228,6 +6160,10 @@ namespace ERP6.Models
                     .HasMaxLength(40)
                     .IsUnicode(false);
 
+                entity.Property(e => e.LineId)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+
                 entity.Property(e => e.Memo)
                     .HasColumnName("MEMO")
                     .HasMaxLength(50)
@@ -6238,9 +6174,7 @@ namespace ERP6.Models
                     .HasMaxLength(15)
                     .IsUnicode(false);
 
-                entity.Property(e => e.NotPay)
-                    .HasColumnName("NOT_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.NotPay).HasColumnName("NOT_PAY");
 
                 entity.Property(e => e.Ntus)
                     .HasColumnName("NTUS")
@@ -6279,9 +6213,7 @@ namespace ERP6.Models
                     .HasMaxLength(15)
                     .IsUnicode(false);
 
-                entity.Property(e => e.SubTot)
-                    .HasColumnName("SUB_TOT")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.SubTot).HasColumnName("SUB_TOT");
 
                 entity.Property(e => e.Tax).HasColumnName("TAX");
 
@@ -6290,9 +6222,7 @@ namespace ERP6.Models
                     .HasMaxLength(1)
                     .IsUnicode(false);
 
-                entity.Property(e => e.Taxrate)
-                    .HasColumnName("TAXRATE")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.Taxrate).HasColumnName("TAXRATE");
 
                 entity.Property(e => e.Tel1)
                     .HasColumnName("TEL1")
@@ -6323,16 +6253,19 @@ namespace ERP6.Models
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.YesPay)
-                    .HasColumnName("YES_PAY")
-                    .HasDefaultValueSql("(0)");
+                entity.Property(e => e.YesPay).HasColumnName("YES_PAY");
             });
 
             modelBuilder.Entity<Work10>(entity =>
             {
-                entity.HasNoKey();
+                entity.HasKey(e => e.WorkNo);
 
                 entity.ToTable("WORK10");
+
+                entity.Property(e => e.WorkNo)
+                    .HasColumnName("WORK_NO")
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Ctn).HasColumnName("CTN");
 
@@ -6565,11 +6498,6 @@ namespace ERP6.Models
                 entity.Property(e => e.WorkDate)
                     .HasColumnName("WORK_DATE")
                     .HasMaxLength(8)
-                    .IsUnicode(false);
-
-                entity.Property(e => e.WorkNo)
-                    .HasColumnName("WORK_NO")
-                    .HasMaxLength(10)
                     .IsUnicode(false);
             });
 

@@ -563,7 +563,7 @@ namespace ERP6.Controllers
 
                 intAreaNo = int.Parse(AreaNo);
 
-                var delData = await _context.STO_AREA.Where(x => x.AREA_ID == intAreaNo).FirstOrDefaultAsync();
+                var delData = await _context.STO_AREA.Where(x => x.AREA_ID== intAreaNo).FirstOrDefaultAsync();
 
                 _context.STO_AREA.Remove(delData);
                 await _context.SaveChangesAsync();
@@ -585,7 +585,7 @@ namespace ERP6.Controllers
                 {
                     var areano = Convert.ToInt32(AreaNos[i]);
                     var data = _context.STO_AREA.Where(x => x.AREA_ID == areano).FirstOrDefault();
-                    data.AREA_ORDER = i + 1;
+                    data.AREA_ORDER= i + 1;
                 }
 
                 await _context.SaveChangesAsync();

@@ -1,6 +1,6 @@
 ﻿using ERP6.Models;
 using ERP6.Repositories;
-using ERP6.Repositories.Stock10Repository;
+using ERP6.Repositories.Stock10;
 using ERP6.ViewModels;
 using ERP6.ViewModels.Out30VMs;
 using Microsoft.EntityFrameworkCore;

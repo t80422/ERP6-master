@@ -1055,7 +1055,7 @@ namespace ERP6.Controllers
                 //}).ToListAsync();
 
                 // 品項資料
-                vm.phaseList = await _context.StockTypes.Where(x => x.TYPE_ISOPEN == true).OrderBy(x => x.TYPE_ORDER).Select(x => new Phase20List
+                vm.phaseList = await _context.STOCK_TYPE.Where(x => x.TYPE_ISOPEN == true).OrderBy(x => x.TYPE_ORDER).Select(x => new Phase20List
                 {
                     WhereUser = "",
                     Phase = x.TYPE_NAME,
@@ -1066,7 +1066,7 @@ namespace ERP6.Controllers
                 vm.OutNo = OutNo;
                 vm.CoNo = _context.Out10.Find(OutNo)?.CoNo;
                 var cst_pricetype = _context.Cstm10.Find(_context.Out10.Find(OutNo).CoNo).PriceType;
-                vm.PriceType = _context.PriceType.Where(x => x.PT_VALUE == cst_pricetype).First().PT_STOCKCOL;
+                vm.PriceType = _context.PRICE_TYPE.Where(x => x.PT_VALUE == cst_pricetype).First().PT_STOCKCOL;
                 
 
                 return View(vm);
@@ -1304,7 +1304,7 @@ namespace ERP6.Controllers
                 vm.SPrice = Out20Data.SPrice;
                 vm.TaxType = Out20Data.TaxType;
                 var cstm_pricetype = _context.Cstm10.Find(_context.Out10.Find(vm.OutNo).CoNo).PriceType;
-                vm.PriceType = _context.PriceType.Where(x => x.PT_VALUE == cstm_pricetype).FirstOrDefault().PT_STOCKCOL;
+                vm.PriceType = _context.PRICE_TYPE.Where(x => x.PT_VALUE == cstm_pricetype).FirstOrDefault().PT_STOCKCOL;
                 vm.stQty = Out20Data.stQty;
                 //清單資料
                 var Out20List = await _context.Out20.Select(x => new Out20List
