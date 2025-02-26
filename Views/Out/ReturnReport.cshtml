@@ -1,0 +1,72 @@
+﻿@model ERP6.ViewModels.Out.BatchReportVM
+@{
+    Layout = null;
+}
+
+<html lang="zh-tw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出貨退回單</title>
+    <link rel="stylesheet" href="~/css/shipping-return-report.css" />
+</head>
+<body>
+    @foreach (var report in Model.ReportItems)
+    {
+        @for (int page = 1; page <= report.TotalPages; page++)
+        {
+            report.CurrentPage = page;
+
+            <div class="page" style="page-break-after:always;">
+                <div class="form-area">
+                    @await Html.PartialAsync("_TopInfo", report)
+
+                    <div class="form-table">
+                        <div class="table">
+                            <table>
+                                <tr>
+                                    <th>貨品代號</th>
+                                    <th>產品名稱 ( 規格 )</th>
+                                    <th>破包</th>
+                                    <th>過期</th>
+                                    <th>良品</th>
+                                    <th>經銷</th>
+                                    <th>單位</th>
+                                    <th>單價</th>
+                                    <th>折扣</th>
+                                    <th>金額</th>
+                                    <th>稅</th>
+                                    <th>備註</th>
+                                </tr>
+
+                                @foreach (var item in report.GetCurrentPageItems())
+                                {
+                                    <tr>
+                                        <td>@item.ProductCode</td>
+                                        <td>@item.ProductName</td>
+                                        <td>@item.BrokenQty</td>
+                                        <td>@item.ExpiredQty</td>
+                                        <td>@item.GoodQty</td>
+                                        <td>@item.DealerQty</td>
+                                        <td>@item.Unit</td>
+                                        <td>@item.UnitPrice.ToString("N2")</td>
+                                        <td>@item.Discount</td>
+                                        <td>@item.Amount.ToString("N2")</td>
+                                        <td>@item.Tax</td>
+                                        <td>@item.Remarks</td>
+                                    </tr>
+                                }
+                            </table>
+                        </div>
+                        <div class="text">
+                            <p>本交易依動產法第三章之規定為附條件買賣</p>
+                        </div>
+                    </div>
+
+                    @await Html.PartialAsync("_BottomInfo", report)
+                </div>
+            </div>
+        }
+    }
+</body>
+</html>

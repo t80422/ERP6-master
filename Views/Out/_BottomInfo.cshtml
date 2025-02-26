@@ -1,0 +1,33 @@
+﻿@model ERP6.ViewModels.Out.ShippingReportVM
+
+<div class="bottom-wrap">
+    <div class="flex">
+        <div class="item">
+            <div>備註：@Model.Remarks</div>
+            <div></div>
+        </div>
+
+        <div class="item">
+            <div>理貨：@Model.TallyClerk</div>
+        </div>
+    </div>
+
+    <div class="flex">
+        <div class="item">
+            <div>會計：</div>
+            <div></div>
+        </div>
+        <div class="item">
+            <div>出貨：</div>
+            <div>@Model.ShippedBy</div>
+        </div>
+        <div class="item">
+            <div>客戶簽收：</div>
+            <div></div>
+        </div>
+        <div class="item">
+            <div>合計金額：</div>
+            <div>@Model.TotalAmount.ToString("N0")</div>
+        </div>
+    </div>
+</div>
