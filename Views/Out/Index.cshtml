@@ -76,9 +76,16 @@
                     @Html.HiddenFor(x => x.IsSearch)
                     <div class="inside-wrap">
                         <div class="top-info">
-                            <div class="today-orders-range">
-                                <span class="info-title">今日訂單範圍:</span>
-                                <span class="info-value">@Model.TodayOrderId_Start ~ @Model.TodayOrderId_End</span>
+                            <div class="top-info">
+                                <div class="today-orders-range">
+                                    <span class="info-title">今日出貨單範圍:</span>
+                                    <span class="info-value">@Model.TodayOrderId_Start ~ @Model.TodayOrderId_End</span>
+                                </div>
+
+                                <div class="today-orders-range">
+                                    <span class="info-title">今日退回單範圍:</span>
+                                    <span class="info-value">@Model.TodayReturnNum_Start ~ @Model.TodayReturnNum_End</span>
+                                </div>
                             </div>
                         </div>
                         <div class="inside-overflow">
@@ -910,12 +917,14 @@
         // 列印
         $('.tool-btn-print').on('click', function () {
             var outNo = $('#OutNo').val()
+
             if (!outNo) {
                 alert("找不到編輯資料!");
-            } else {
-                window.location.href='@Url.Action("Print", "Out")'+"?OutNo="+outNo;
-                $('.loading-wrap').hide();
+                return;
             }
+            var url='@Url.Action("Print", "Out")'+"?orderNo="+outNo;
+
+            window.open(url,'_blank');
         })
     })
 </script>

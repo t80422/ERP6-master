@@ -1,10 +1,12 @@
 ﻿using ERP6.Models;
-using ERP6.Services;
+using ERP6.Services.Out;
 using ERP6.ViewModels.Out;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using NPOI.OpenXmlFormats.Dml;
+using NPOI.SS.Util;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +24,7 @@ namespace ERP6.Controllers
         private readonly AjaxsController _ajax;
         private readonly IOutService _servive;
 
-        public OutController(EEPEF01Context context, AjaxsController ajax,IOutService outService)
+        public OutController(EEPEF01Context context, AjaxsController ajax, IOutService outService)
         {
             _context = context;
             _ajax = ajax;
@@ -222,13 +224,22 @@ namespace ERP6.Controllers
 
             vm.out10List = await vm.out10List.Select(x => new Out10List { OutNo = x.OutNo, CoName = x.CoName }).ToListAsync();
 
-            //今日訂單
             var today = DateTime.Now.ToString("yyyyMMdd");
+
+            // 今日進貨單
             var todayOrder = _context.Out10.Where(x => x.KeyinDate.Contains(today) && x.OutType == "1").ToList();
             if (todayOrder.Count != 0)
             {
                 vm.TodayOrderId_Start = todayOrder.First().OutNo;
                 vm.TodayOrderId_End = todayOrder.Last().OutNo;
+            }
+
+            // 今日退回單
+            var todayReturn = _context.Out10.Where(x => x.KeyinDate.Contains(today) && x.OutType == "2").ToList();
+            if (todayReturn.Count != 0)
+            {
+                vm.TodayReturnNum_Start = todayReturn.First().OutNo;
+                vm.TodayReturnNum_End = todayReturn.Last().OutNo;
             }
 
             return View(vm);
@@ -877,10 +888,6 @@ namespace ERP6.Controllers
             return Json(await _context.Stock10.Where(x => Phase20Data.Contains(x.Type) && x.IsShow == true && x.IsOpen == true).Select(x => x.PartNo).OrderBy(x => x).ToListAsync());
         }
 
-        ///<summary>
-        /// 列印
-        ///</summary>  
-
         public class PrintStockList
         {
             public string PartNo { get; set; }
@@ -895,467 +902,56 @@ namespace ERP6.Controllers
             public string Memo { get; set; }
         }
 
-        public async Task<IActionResult> Print(string OutNo)
+        public async Task<IActionResult> Print(string orderNo)
         {
-            if (!String.IsNullOrEmpty(OutNo))
+            try
             {
-                var Out10Data = await _context.Out10.FindAsync(OutNo);
-                if (Out10Data == null) return NotFound();
-
-                var CSTM = await _context.Cstm10.FindAsync(Out10Data.CoNo ?? "");
-                if (CSTM == null) return NotFound();
-
-                var Area = await _context.STO_AREA.Where(x => x.AREA_NAME == CSTM.AreaNo).FirstOrDefaultAsync();
-
-                var PENO = await _context.Pepo10.FindAsync(CSTM.PeNo ?? "");
-
-                var Out20Data = await _context.Out20.Where(x => x.OutNo == OutNo).Join(_context.Stock10, x => x.PartNo, y => y.PartNo, (x, y) => new
+                if (string.IsNullOrEmpty(orderNo))
                 {
-                    PartNo = x.PartNo ?? "",
-                    Barcode = y.Barcode ?? "",
-                    Spec = y.Spec ?? "",
-                    Qty = x.Qty ?? 0,
-                    Unit = y.Unit ?? "",
-                    Price = x.Price ?? 0,
-                    Discount = x.Discount ?? 0,
-                    Serno = x.Serno,
-                    Amount = x.Amount ?? 0,
-                    PPrice = x.PPrice ?? 0,
-                    TaxType = y.TaxType ?? "",
-                    Memo = x.Memo ?? "",
-                    Broken = x.BROKEN ?? 0,
-                    Perfect = x.PERFECT ?? 0,
-                    Expired = x.EXPIRED ?? 0,
-                    Other = x.OTHER ?? 0,
-                }).OrderBy(x => x.Serno).ToListAsync();
+                    return BadRequest("訂單編號不可為空");
+                }
 
-                var OutType = Out10Data.OutType;
-                int pageSum = 18; // 單頁總筆數
-                int totalSerno = OutType == "1" ? 193 : 229;
-                var filepath = OutType == "1" ? @"wwwroot/report/C209_01.html" : @"wwwroot/report/C209_02.html";
-
-                #region 加入固定資料
-
-                Dictionary<string, string> OutData = new Dictionary<string, string>()
+                var reportData = await _servive.GetShippingReportDataAsync(orderNo);
+                var batchReportVM = new BatchReportVM()
                 {
-                    ["$$C01$$"] = "弘隆食品有限公司",
-                    ["$$C02$$"] = "苗栗縣竹南鎮中美里10鄰52-18號",
-                    ["$$C03$$"] = "(037)461-779",
-                    ["$$C04$$"] = OutNo ?? "",
-                    ["$$C05$$"] = (CSTM.Coname ?? "") + "　" + (Out10Data.CoNo ?? ""),
-                    ["$$C06$$"] = CSTM.Compaddr ?? "",
-                    ["$$C07$$"] = CSTM.Tel1 ?? "",
-                    ["$$C08$$"] = CSTM.Uniform ?? "",
-                    ["$$C09$$"] = CSTM.Fax ?? "",
-                    ["$$C10$$"] = PENO != null ? (PENO.Name ?? "") : "",
-                    ["$$C11$$"] = !String.IsNullOrEmpty(Out10Data.OutDate) ? DateTime.ParseExact(Out10Data.OutDate, "yyyyMMdd", null).ToString("yyyy/MM/dd") : "",
-                    ["$$C13$$"] = Out20Data.Count() == 0 ? "1" : Math.Ceiling(Convert.ToDouble(Out20Data.Count()) / pageSum).ToString(),
+                    FormType = reportData.ReportType,
+                    ReportItems = new List<ShippingReportVM>() { reportData }
                 };
-
-                if (OutType == "1")
+                return reportData.ReportType switch
                 {
-                    OutData["$$C194$$"] = Out10Data.Memo ?? "";
-                    OutData["$$C195$$"] = (Out10Data.Kg ?? 0).ToString() + "Kg";
-                    OutData["$$C196$$"] = String.Format("{0:N}", Out10Data.Total ?? 0);
-                    OutData["$$C197$$"] = Area != null ? (Area.AREA_ORDER.ToString() ?? "0") : "0";
-                    OutData["$$C198$$"] = CSTM.AreaNo ?? "";
-                }
-                else
-                {
-                    OutData["$$C230$$"] = Out10Data.Memo ?? "";
-                    OutData["$$C231$$"] = (Out10Data.Kg ?? 0).ToString() + "Kg";
-                    OutData["$$C232$$"] = String.Format("{0:N}", Out10Data.Total ?? 0);
-                    OutData["$$C233$$"] = Area != null ? (Area.AREA_ORDER.ToString() ?? "0") : "0";
-                    OutData["$$C234$$"] = CSTM.AreaNo ?? "";
-                }
-
-                #endregion 加入固定資料
-
-                List<Dictionary<string, string>> OutDetails = new List<Dictionary<string, string>>();
-
-                int page = 1;
-                int serno = 13;
-
-                var OutDetail = new Dictionary<string, string>();
-
-                foreach (var out20 in Out20Data)
-                {
-                    #region 加入產品
-                    if (OutType == "1")
-                    {
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Barcode ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Spec.Length > 20 ? out20.Spec[..20] : out20.Spec;
-                        serno++;
-                        //OutDetail[$"$$SPEC_{serno}$$"] = "123";
-                        OutDetail[$"$$C{serno}$$"] = (out20.Qty).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Unit ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Price).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Discount).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Amount).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.PPrice).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.TaxType.Replace("稅", "") ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Memo ?? "";
-                    }
-                    else
-                    {
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Barcode ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Spec.Length > 20 ? out20.Spec[..20] : out20.Spec;
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Broken).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Expired).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Perfect).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Other).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Unit ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Price).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Discount).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Amount).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.TaxType.Replace("稅", "") ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Memo ?? "";
-                    }
-                    #endregion 加入產品
-
-                    #region 單頁筆數滿後換頁
-
-                    if (serno >= totalSerno)
-                    {
-                        OutDetail["$$C13$$"] = page.ToString();
-                        OutDetails.Add(OutDetail);
-                        serno = 13;
-                        page++;
-                        OutDetail = new Dictionary<string, string>();
-                    }
-
-                    #endregion 單頁筆數滿後換頁
-                }
-
-                #region 補齊同頁剩餘資料
-
-                if ((Out20Data.Count() > 0 && Out20Data != null && serno > 0) || (Out20Data == null || Out20Data.Count() == 0))
-                {
-                    for (serno = serno + 1; serno <= totalSerno; serno++)
-                    {
-                        OutDetail[$"$$C{serno}$$"] = "";
-                    }
-                    OutDetail["$$C13$$"] = page.ToString();
-                    OutDetails.Add(OutDetail);
-
-                }
-
-
-                #endregion 補齊同頁剩餘資料
-
-                return File(await _ajax.Export(OutData, OutDetails, filepath), "applicatuin/pdf", $"{OutNo}.pdf");
-                //return null;
-
+                    "1" => View("ShippingReport", batchReportVM),
+                    "2" => View("ReturnReport", batchReportVM),
+                    _ => BadRequest("無法辨識的訂單種類"),
+                };
             }
-
-            return NotFound();
+            catch (Exception)
+            {
+                throw;
+            }
         }
 
         public async Task<IActionResult> BatchPrint(BatchPrintVM vm)
         {
-            var orders = GetOrders(vm, vm.FormType);
-            var OutDetails = ExportFile(orders, out double sum);
-
-            return File(await _ajax.BatchExport(OutDetails, sum), "applicatuin/pdf", $"TestBatch.pdf");
-        }
-
-        private List<Dictionary<string, string>> ExportFile(List<string> orders, out double sum)
-        {
-            sum = 0;
-            var OutDetails = new List<Dictionary<string, string>>();
-
-            string filepath = null;
-
-            foreach (var outNo in orders)
+            try
             {
-                var Out10Data = _context.Out10.Find(outNo);
-                int page = 1;
-                int serno = 13;
-
-                var OutDetail = GetNewOutData(outNo, out string outType, out double total);
-                sum += total;
-                //var OutDetail = GetNewOutData(Out10Data, out string outType);
-
-                //int totalSerno = outType == "1" ? 193 : 229;
-                int totalSerno = outType == "1" ? 213 : 229;
-
-                filepath = outType == "1" ? @"wwwroot/report/C209_01.html" : @"wwwroot/report/C209_02.html";
-
-                var Out20Data = _context.Out20.Where(x => x.OutNo == outNo).Join(_context.Stock10, x => x.PartNo, y => y.PartNo, (x, y) => new
+                var orders = await _servive.GetBatchShippingReportDataAsync(vm);
+                var batchReportVM = new BatchReportVM()
                 {
-                    PartNo = x.PartNo ?? "",
-                    Barcode = y.Barcode ?? "",
-                    Spec = y.Spec ?? "",
-                    Qty = x.Qty ?? 0,
-                    Unit = y.Unit ?? "",
-                    Price = x.Price ?? 0,
-                    Discount = x.Discount ?? 0,
-                    Serno = x.Serno,
-                    Amount = x.Amount ?? 0,
-                    PPrice = x.PPrice ?? 0,
-                    TaxType = y.TaxType ?? "",
-                    Memo = x.Memo ?? "",
-                    Broken = x.BROKEN ?? 0,
-                    Perfect = x.PERFECT ?? 0,
-                    Expired = x.EXPIRED ?? 0,
-                    Other = x.OTHER ?? 0,
-                }).OrderBy(x => x.Serno).ToList();
+                    FormType = vm.FormType,
+                    ReportItems = orders
+                };
 
-                //int pageSum = 18; // 單頁總筆數
-                int pageSum = 20; // 單頁總筆數
-                //double pagePriceSum = 0;
-
-                foreach (var out20 in Out20Data)
+                return vm.FormType switch
                 {
-                    #region 加入產品
-                    if (outType == "1")
-                    {
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Barcode ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Spec.Length > 20 ? out20.Spec[..20] : out20.Spec;
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Qty).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Unit ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Price).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Discount).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Amount).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.PPrice).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.TaxType.Replace("稅", "") ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Memo ?? "";
-                    }
-                    else
-                    {
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Barcode ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Spec.Length > 20 ? out20.Spec[..20] : out20.Spec;
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Broken).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Expired).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Perfect).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Other).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Unit ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Price).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Discount).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = (out20.Amount).ToString();
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.TaxType.Replace("稅", "") ?? "";
-                        serno++;
-                        OutDetail[$"$$C{serno}$$"] = out20.Memo ?? "";
-                    }
-                    #endregion 加入產品
-
-                    #region 單頁筆數滿後換頁
-
-                    if (serno >= totalSerno)
-                    {
-                        OutDetail["$$C12$$"] = page.ToString();
-                        OutDetail["filePath"] = filepath;
-                        OutDetail["$$C13$$"] = Out20Data.Count() == 0 ? "1" : Math.Ceiling(Convert.ToDouble(Out20Data.Count()) / pageSum).ToString();
-
-                        //OutDetail["$$C216$$"] = String.Format("{0:N}", OutDetail.Total ?? 0);
-                        //if (outType == "1")
-                        //{
-                        //    OutDetail["$$C216$$"] = String.Format("{0:N}", pagePriceSum);
-                        //}
-                        //else
-                        //{
-                        //    OutDetail["$$C232$$"] = String.Format("{0:N}", pagePriceSum);
-                        //}
-
-                        OutDetails.Add(OutDetail);
-                        serno = 13;
-                        page++;
-                        //pagePriceSum = 0;
-                        OutDetail = GetNewOutData(outNo, out outType, out total);
-                        //OutDetail = GetNewOutData(Out10Data, out outType);
-                    }
-
-                    #endregion 單頁筆數滿後換頁
-                }
-
-                #region 補齊同頁剩餘資料
-
-                if ((Out20Data.Count() > 0 && Out20Data != null && serno > 0) || (Out20Data == null || Out20Data.Count() == 0))
-                {
-                    for (serno++; serno <= totalSerno; serno++)
-                    {
-                        OutDetail[$"$$C{serno}$$"] = "";
-                    }
-                    OutDetail["$$C12$$"] = page.ToString();
-                    OutDetail["filePath"] = filepath;
-                    OutDetail["$$C13$$"] = Out20Data.Count() == 0 ? "1" : Math.Ceiling(Convert.ToDouble(Out20Data.Count()) / pageSum).ToString();
-                    //if (outType == "1")
-                    //{
-                    //    OutDetail["$$C216$$"] = String.Format("{0:N}", pagePriceSum);
-                    //    OutDetail["$$C217$$"] = String.Format("{0:N}", Out10Data.Total ?? 0);
-                    //}
-                    //else
-                    //{
-                    //    OutDetail["$$C232$$"] = String.Format("{0:N}", pagePriceSum);
-                    //    OutDetail["$$C233$$"] = String.Format("{0:N}", Out10Data.Total ?? 0);
-                    //}
-
-                    OutDetails.Add(OutDetail);
-                }
-
-                #endregion 補齊同頁剩餘資料
+                    "1" => View("ShippingReport", batchReportVM),
+                    "2" => View("ReturnReport", batchReportVM),
+                    _ => BadRequest("無法辨識的訂單種類"),
+                };
             }
-            return OutDetails;
-        }
-
-        private List<string> GetOrders(BatchPrintVM vm, string type)
-        {
-            var query = _context.Out10.AsNoTracking();
-
-            //過濾日期
-            if (!string.IsNullOrEmpty(vm.StartDate) && !string.IsNullOrEmpty(vm.EndDate))
+            catch
             {
-                var formatStart = vm.StartDate.Replace("-", "");
-                var formatEnd = vm.EndDate.Replace("-", "");
-
-                query = query.Where(x => string.Compare(x.OutDate, formatStart) >= 0 && string.Compare(x.OutDate, formatEnd) <= 0);
+                return RedirectToAction("BatchPrintSettings");
             }
-
-            if (string.IsNullOrEmpty(vm.CusId))
-            {
-                //過濾訂單編號
-                if (!string.IsNullOrEmpty(vm.StartOrderNo) && !string.IsNullOrEmpty(vm.EndOrderNo))
-                {
-                    query = query.Where(x => string.Compare(x.OutNo, vm.StartOrderNo) >= 0 && string.Compare(x.OutNo, vm.EndOrderNo) <= 0);
-                }
-
-                //過濾稅務
-                if (!vm.IsTaxIncluded)
-                {
-                    query = query.Join(_context.Cstm10, o => o.CoNo, c => c.CoNo, (o, c) => new { Out10 = o, Cstm10 = c })
-                    .Where(x => x.Cstm10.TaxType != "1" && x.Cstm10.TaxType != "2")
-                    .Select(x => x.Out10);
-                }
-
-                if (!vm.IsTaxExcluded)
-                {
-                    query = query.Join(_context.Cstm10, o => o.CoNo, c => c.CoNo, (o, c) => new { Out10 = o, Cstm10 = c })
-                     .Where(x => x.Cstm10.TaxType != "0")
-                     .Select(x => x.Out10);
-                }
-
-                //過濾區域
-                var selectedSalesId = vm.Salespersons.Where(x => x.IsChecked).Select(x => x.Id);
-
-                query = query.Join(_context.Pepo10, o => o.PeNo, p => p.PeNo, (o, p) => new { o, p })
-                    .Where(x => selectedSalesId.Contains(x.p.PeNo))
-                    .Select(x => x.o);
-
-                query = query.OrderBy(x => x.PeNo).ThenBy(x => x.OutNo);
-            }
-            else
-            {
-                query = query.Where(x => x.CoNo == vm.CusId);
-            }
-
-            //判斷表單種類
-            query = query.Where(x => x.OutType == type);
-
-            return query.Select(x => x.OutNo).ToList();
-        }
-
-        private Dictionary<string, string> GetNewOutData(string outNo, out string outType, out double sum)
-        //private Dictionary<string, string> GetNewOutData(Out10 Out10Data, out string outType)
-        {
-            var Out10Data = _context.Out10.Find(outNo);
-            var CSTM = _context.Cstm10.Find(Out10Data.CoNo ?? "");
-
-            sum = Out10Data.Total.Value;
-
-            if (CSTM == null)
-            {
-                outType = null;
-
-                return null;
-            }
-
-            var Area = _context.STO_AREA.Where(x => x.AREA_NAME == CSTM.AreaNo).FirstOrDefault();
-            var PENO = _context.Pepo10.Find(CSTM.PeNo ?? "");
-
-            outType = Out10Data.OutType;
-
-            Dictionary<string, string> OutData = new Dictionary<string, string>()
-            {
-                ["$$C01$$"] = "弘隆食品有限公司",
-                ["$$C02$$"] = "苗栗縣竹南鎮中美里10鄰52-18號",
-                ["$$C03$$"] = "(037)461-779",
-
-                //["$$C04$$"] = outNo ?? "",
-                ["$$C04$$"] = Out10Data.OutNo ?? "",
-
-                ["$$C05$$"] = (CSTM.Coname ?? "") + "　" + (Out10Data.CoNo ?? ""),
-                ["$$C06$$"] = CSTM.Compaddr ?? "",
-                ["$$C07$$"] = CSTM.Tel1 ?? "",
-                ["$$C08$$"] = CSTM.Uniform ?? "",
-                ["$$C09$$"] = CSTM.Fax ?? "",
-                ["$$C10$$"] = PENO != null ? (PENO.Name ?? "") : "",
-                ["$$C11$$"] = !String.IsNullOrEmpty(Out10Data.OutDate) ? DateTime.ParseExact(Out10Data.OutDate, "yyyyMMdd", null).ToString("yyyy/MM/dd") : "",
-            };
-
-            if (outType == "1")
-            {
-                //OutData["$$C194$$"] = Out10Data.Memo ?? "";
-                //OutData["$$C195$$"] = (Out10Data.Kg ?? 0).ToString() + "Kg";
-                //OutData["$$C196$$"] = String.Format("{0:N}", Out10Data.Total ?? 0);
-                //OutData["$$C197$$"] = Area != null ? (Area.AREA_ORDER.ToString() ?? "0") : "0";
-                //OutData["$$C198$$"] = CSTM.AreaNo ?? "";
-                OutData["$$C214$$"] = Out10Data.Memo ?? "";
-                OutData["$$C215$$"] = (Out10Data.Kg ?? 0).ToString() + "Kg";
-                OutData["$$C216$$"] = String.Format("{0:N}", Out10Data.Total ?? 0);
-                OutData["$$C217$$"] = Area != null ? (Area.AREA_ORDER.ToString() ?? "0") : "0";
-                OutData["$$C218$$"] = CSTM.AreaNo ?? "";
-            }
-            else
-            {
-                OutData["$$C230$$"] = Out10Data.Memo ?? "";
-                OutData["$$C231$$"] = (Out10Data.Kg ?? 0).ToString() + "Kg";
-                OutData["$$C232$$"] = String.Format("{0:N}", Out10Data.Total ?? 0);
-                OutData["$$C233$$"] = Area != null ? (Area.AREA_ORDER.ToString() ?? "0") : "0";
-                OutData["$$C234$$"] = CSTM.AreaNo ?? "";
-            }
-            return OutData;
         }
     }
 }

@@ -8,5 +8,6 @@ namespace ERP6.Repositories
 {
     public interface IAreaRep : IRepository<STO_AREA>
     {
+        Task<STO_AREA> GetByNameAsync(string areaName);
     }
 }

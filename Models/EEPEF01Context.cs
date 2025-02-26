@@ -4827,7 +4827,7 @@ namespace ERP6.Models
 
                 entity.Property(e => e.AREA_ORDER).HasColumnName("AREA_ORDER");
 
-                entity.Property(e => e.AREA_ORDER).HasColumnName("AREA_OWNER");
+                entity.Property(e => e.AREA_OWNER).HasColumnName("AREA_OWNER");
 
                 entity.Property(e => e.AREA_STATE).HasColumnName("AREA_STATE");
 

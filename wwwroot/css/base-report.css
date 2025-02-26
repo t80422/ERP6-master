@@ -1,0 +1,170 @@
+﻿* {
+    box-sizing: border-box;
+    font-family: 'Microsoft JhengHei', 'Times New Roman';
+}
+
+html,
+body {
+    margin: 0;
+    width: 22cm;
+    height: 14cm;
+}
+
+.form-area {
+    font-size: 0.32cm;
+    padding: 0.5cm 1cm 0 0.5cm;
+}
+
+.top-wrap {
+    display: flex;
+    height: 1.2cm;
+}
+
+    .top-wrap h2 {
+        flex: 0 1 46%;
+        text-align: center;
+        line-height: 1;
+        font-size: 0.6cm;
+        letter-spacing: .1cm;
+        margin: 0;
+    }
+
+    .top-wrap > div {
+        flex: 1;
+    }
+
+        .top-wrap > div p {
+            line-height: 1.2;
+            margin: 0;
+        }
+
+.info-wrap {
+    display: flex;
+}
+
+    .info-wrap ul {
+        margin: 0;
+        padding: 0;
+    }
+
+        .info-wrap ul:nth-child(1) {
+            flex: 0 1 30%;
+        }
+
+        .info-wrap ul:nth-child(2) {
+            flex: 0 1 20%;
+        }
+
+        .info-wrap ul:nth-child(3) {
+            flex: 0 1 20%;
+        }
+
+        .info-wrap ul:nth-child(4) {
+            flex: 0 1 20%;
+        }
+
+        .info-wrap ul:nth-child(5) {
+            flex: 0 1 20%;
+        }
+
+    .info-wrap li {
+        height: 0.4cm;
+        line-height: 0.4cm;
+        list-style-type: none;
+    }
+
+        .info-wrap li span {
+            padding-left: 0.6cm;
+        }
+
+.form-table {
+    display: flex;
+    height: 9cm;
+    padding-top: 0.5cm;
+}
+
+    .form-table .table {
+        flex: 1;
+        border: #000 solid 1px;
+    }
+
+        .form-table .table table {
+            border-collapse: collapse;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        .form-table .table td,
+        .form-table .table th {
+            text-align: center;
+            font-size: 0.32cm;
+        }
+
+        .form-table .table td {
+            line-height: 0.38cm;
+        }
+
+        .form-table .table th {
+            line-height: 0.55cm;
+            border-bottom: 1px solid #000;
+        }
+
+        .form-table .table td:nth-child(1) {
+            text-align: left;
+            padding-left: 0.2cm;
+            width: 6%
+        }
+
+        .form-table .table td:nth-child(2) {
+            text-align: left;
+            padding-left: 0.2cm;
+        }
+
+    .form-table .text p {
+        width: 0.3cm;
+        line-height: 1;
+        margin: 0;
+    }
+
+.bottom-wrap .flex {
+    display: flex;
+}
+
+.bottom-wrap .item:nth-child(1) {
+    flex: 0 1 25%;
+}
+
+.bottom-wrap .item:nth-child(2) {
+    flex: 0 1 25%;
+}
+
+.bottom-wrap .item:nth-child(3) {
+    flex: 0 1 25%;
+}
+
+.bottom-wrap .item:nth-child(4) {
+    flex: 1;
+}
+
+.bottom-wrap .item > div {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+    .bottom-wrap .item > div:nth-child(2) {
+        margin-left: 0.1cm;
+    }
+
+@page {
+    size: 22cm 14cm;
+    margin: 0;
+    padding: 0;
+}
+
+@media print {
+    @page {
+        size: 22cm 14cm;
+        margin: 0;
+        padding: 0;
+    }
+}

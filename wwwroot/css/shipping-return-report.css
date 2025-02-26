@@ -1,0 +1,42 @@
+﻿@import 'base-report.css';
+
+.form-table .table td:nth-child(3) {
+    width: 6%;
+}
+
+.form-table .table td:nth-child(4) {
+    width: 6%;
+}
+
+.form-table .table td:nth-child(5) {
+    width: 6%;
+}
+
+.form-table .table td:nth-child(6) {
+    width: 6%;
+}
+
+.form-table .table td:nth-child(7) {
+    width: 6%;
+}
+
+.form-table .table td:nth-child(8) {
+    width: 6%;
+}
+
+.form-table .table td:nth-child(9) {
+    width: 4%;
+}
+
+.form-table .table td:nth-child(10) {
+    width: 5%;
+    text-align: right;
+}
+
+.form-table .table td:nth-child(11) {
+    width: 5%;
+}
+
+.form-table .table td:nth-child(12) {
+    width: 7%;
+}

@@ -1,9 +1,12 @@
 using ERP6.Models;
 using ERP6.Repositories;
 using ERP6.Repositories.In20;
+using ERP6.Repositories.Out10;
+using ERP6.Repositories.Out20;
 using ERP6.Repositories.Phase20;
 using ERP6.Repositories.Stock10;
 using ERP6.Services;
+using ERP6.Services.Out;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -73,6 +76,8 @@ namespace ERP6
             services.AddScoped<IIn10Rep, In10Rep>();
             services.AddScoped<IInVo10Rep, InVo10Rep>();
             services.AddScoped<IIPay10Rep, IPay10Rep>();
+            services.AddScoped<IOut10Rep, Out10Rep>();
+            services.AddScoped<IOut20Rep, Out20Rep>();
             services.AddScoped<IOut30Rep, Out30Rep>();
             services.AddScoped<IOut40Rep, Out40Rep>();
             services.AddScoped<IPCheck10Rep, PCheck10Rep>();

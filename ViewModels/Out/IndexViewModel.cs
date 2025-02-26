@@ -37,6 +37,8 @@ namespace ERP6.ViewModels.Out
         public string Tallyid { get; set; }
         public string TodayOrderId_Start { get; set; }
         public string TodayOrderId_End { get; set; }
+        public string TodayReturnNum_Start { get; set; }
+        public string TodayReturnNum_End { get; set; }
 
         /// <summary>
         /// 結帳日期選單
