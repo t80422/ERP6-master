@@ -16,18 +16,18 @@
         <li>寶號地址：@Model.CustomerAddress</li>
     </ul>
     <ul>
-        <li></li>
+        <li>客戶編號: @Model.CustomerCode</li>
         <li>送貨次序：@Model.DeliverySequence</li>
         <li><span>電話：</span>@Model.CustomerPhone</li>
     </ul>
     <ul>
         @if (Model.ReportType == "1")
         {
-            <li style="font-size:0.35cm;">［出貨單］</li>
+            <li class="report-type">［出貨單］</li>
         }
         else
         {
-            <li style="font-size:0.35cm;">［出貨退回單］</li>
+            <li class="report-type">［出貨退回單］</li>
         }
 
         <li>統一編號：@Model.TaxId</li>
@@ -44,3 +44,10 @@
         <li>頁數：@Model.CurrentPage/@Model.TotalPages</li>
     </ul>
 </div>
+
+<style>
+    .report-type{
+        font-size:0.35cm;
+        font-weight:bold;
+    }
+</style>

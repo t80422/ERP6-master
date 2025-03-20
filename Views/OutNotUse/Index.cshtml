@@ -4,7 +4,6 @@
 @inject IHttpContextAccessor HttpContextAccessor
 @{
     ViewData["Title"] = "Index";
-    //Layout = "~/Views/Shared/Layout.cshtml";
     string UserAc = HttpContextAccessor.HttpContext.Session.GetString("UserAc");
 }
 <!DOCTYPE html>
@@ -187,9 +186,9 @@
                                     <div class="f-1 ta-left">出貨單號</div>
                                 </div>
                                 <div class="data-list">
-                                    @if (Model.out10List != null && Model.out10List.Count > 0)
+                                    @if (Model.Out10List != null && Model.Out10List.Count > 0)
                                     {
-                                        foreach (var item in Model.out10List)
+                                        foreach (var item in Model.Out10List)
                                         {
                                             <div class="data-item">
                                                 <div class="f-1 out10 ta-left">@item.OutNo</div>

@@ -1,45 +1,18 @@
-﻿@model ERP6.ViewModels.Out.OutVM
+﻿@model ERP6.ViewModels.Out.IndexVM
 @{
     Layout = "/Views/Shared/STOLayout.cshtml";
 }
 
 <div class="container-inner">
-    <!-- TOP -->
     <div class="top-wrap">
-        <!-- Title -->
         <div class="top-title">
             <h2>C209_出貨單資料建檔</h2>
         </div>
-        <!-- Tool -->
+
         <div class="top-toollist">
             <ul>
-                <li>
-                    <button class="tool-btn-first"><span>首筆</span></button>
-                </li>
-                <li>
-                    <button class="tool-btn-prev"><span>前筆</span></button>
-                </li>
-                <li>
-                    <button class="tool-btn-next"><span>次筆</span></button>
-                </li>
-                <li>
-                    <button class="tool-btn-last"><span>末筆</span></button>
-                </li>
-                <li>
-                    <button class="tool-btn-add"><span>新增</span></button>
-                </li>
-                <li>
-                    <button class="tool-btn-edit"><span>修改</span></button>
-                </li>
-                <li>
-                    <button class="tool-btn-search"><span>查詢</span></button>
-                </li>
-                <li style="display:none;">
-                    <button class="tool-btn-confirm"><span>確認</span></button>
-                </li>
-                <li style="display:none;">
-                    <button class="tool-btn-cancel"><span>取消</span></button>
-                </li>
+                @await Html.PartialAsync("_Toolbar");
+
                 <li>
                     <button class="tool-btn-export"><span>匯出檔案</span></button>
                 </li>
@@ -52,9 +25,9 @@
             </ul>
         </div>
     </div>
+
     <div class="container-content">
         <div class="container-column">
-            <!-- OUTLIST -->
             <div class="container-col-1">
                 <div class="data-wrap">
                     <div class="data-title">
@@ -62,32 +35,38 @@
                         <div class="f-1 ta-left pl-0">客戶簡稱</div>
                     </div>
                     <div class="data-list">
-                        @if (Model.Out10List != null && Model.Out10List.Count() > 0)
+                        @if (Model.List != null && Model.List.Count() > 0)
                         {
-                            foreach (var outNO in Model.Out10List)
+                            foreach (var orderNo in Model.List)
                             {
                                 <div class="data-item">
-                                    <div class="f-1 out10 ta-left">@outNO.OutNo</div>
-                                    <div class="f-1 ta-left pl-0">@*@outNO.CoName*@</div>
+                                    <div class="f-1 out10 ta-left">@orderNo.OrderNo</div>
+                                    <div class="f-1 ta-left pl-0">@orderNo.CusName</div>
                                 </div>
                             }
                         }
                     </div>
                 </div>
             </div>
-            <!-- OUTCONTAINER -->
+
             <div class="container-col-2 fl-5">
                 <form id="myForm" method="post">
-                    @*@Html.HiddenFor(x => x.IsSearch)*@
+                    @* @Html.HiddenFor(x => x.IsSearch) *@
                     <div class="inside-wrap">
-                        <!-- 今日訂單 -->
                         <div class="top-info">
-                            <div class="today-orders-range">
-                                <span class="info-title">今日訂單範圍:</span>
-                                <span class="info-value">@Model.TodayOrderId_Start ~ @Model.TodayOrderId_End</span>
+                            <div class="top-info">
+                                <div class="today-orders-range">
+                                    <span class="info-title">今日出貨單範圍:</span>
+                                    <span class="info-value">@Model.TodayOrderNo_Start ~ @Model.TodayOrderNo_End</span>
+                                </div>
+
+                                <div class="today-orders-range">
+                                    <span class="info-title">今日退回單範圍:</span>
+                                    <span class="info-value">@Model.TodayReturnNo_Start ~ @Model.TodayReturnNo_End</span>
+                                </div>
                             </div>
                         </div>
-                        <!-- 內容 -->
+
                         <div class="inside-overflow">
                             <div class="form-wrap">
                                 <div class="form-group">
@@ -96,69 +75,68 @@
                                             <div class="form-input">
                                                 <label>客戶編號</label>
                                                 <div class="option toCstm">
-                                                    @*@Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox font-16", @readonly = "readonly" })*@
+                                                    @Html.TextBoxFor(x => x.Out10.CoNo, new { @class = "easyui-combobox font-16", @readonly = "readonly" })
                                                 </div>
                                             </div>
                                         </div>
+
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label>建檔日期</label>
                                                 <div>
-                                                    @*@Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" })*@
+                                                    @Html.TextBoxFor(x => x.Out10.KeyinDate, new { @readonly = "readonly", type = "date" })
                                                 </div>
                                             </div>
                                         </div>
+
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label>出貨日期</label>
-                                                @*@Html.TextBoxFor(x => x.OutDate, new { @readonly = "readonly", type = "date" })*@
+                                                @Html.TextBoxFor(x => x.Out10.OutDate, new { @readonly = "readonly", type = "date" })
                                             </div>
                                         </div>
 
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label>結帳日期</label>
-                                                @*@Html.DropDownListFor(x => x.Dlien, ViewBag.DlienList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled = "disabled" })*@
+                                                @Html.DropDownListFor(x => x.Cstm10.Dlien, Model.DlienList, "請選擇", new { @class = "form-control", @disabled = "disabled" })
                                             </div>
                                         </div>
+
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label>出貨單號</label>
-                                                @*@Html.TextBoxFor(x => x.OutNo, new { @readonly = "readonly" })*@
+                                                @Html.TextBoxFor(x => x.Out10.OutNo, new { @readonly = "readonly" })
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="form-row">
                                         <div class="form-flex f-1">
                                             <div class="form-input">
                                                 <label>出貨類別</label>
-                                                @*@Html.DropDownListFor(x => x.OutType, ViewBag.OutTypeList as IEnumerable<SelectListItem>, new { @class = "form-control", @disabled = "disabled" })*@
+                                                @Html.DropDownListFor(x => x.Out10.OutType, Model.OrderType, new { @class = "form-control", @disabled = "disabled" })
                                             </div>
                                         </div>
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label>計價幣別</label>
-                                                <select name="Ntus" id="Ntus" disabled>
-                                                    <option value="NTD">NTD</option>
-                                                </select>
-                                            </div>
-                                        </div>
+
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label>帳款月份</label>
-                                                @*@Html.TextBoxFor(x => x.Paymonth, new { @readonly = "readonly", type = "month" })*@
+                                                @Html.TextBoxFor(x => x.Out10.Paymonth, new { @readonly = "readonly", type = "month" })
                                             </div>
                                         </div>
+
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label for="">備註</label>
                                                 <input id="Memo" name="Memo" class="easyui-combobox" readonly="readonly" />
                                             </div>
                                         </div>
+
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label for="">業務人員</label>
-                                                <input type="text" id="PeNo" class="easyui-combobox" readonly="readonly" name="PeNo" />
+                                                @* @Html.DropDownListFor(x => x.PeNo, Model.SalesList, "請選擇", new { @class = "form-control", @disabled = "disabled" }) *@
                                             </div>
                                         </div>
                                         <div class="form-flex f-2">
@@ -169,7 +147,6 @@
                                         </div>
                                     </div>
                                 </div>
-                                <!-- TABLE -->
                                 <div class="table2-wrap pad-t20 pad-b20 pad-r30 pad-l30">
                                     <div class="table2-title">
                                         <div class="tabs-item">明細資料</div>
@@ -226,63 +203,63 @@
                                                                 <span>備註</span>
                                                             </th>
                                                         </tr>
-                                                        @*@if (Model.out20List != null && Model.out20List.Count() > 0)
-                                                        {
-                                                            foreach (var out20Item in Model.out20List)
-                                                            {
-                                                                <tr>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.Serno</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <input type="checkbox" value="" readonly disabled />
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <input type="checkbox" id="star1_1" readonly disabled />
-                                                                        <label for="star1_1"></label>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.PartNo</span>
-                                                                    </td>
-                                                                    <td href="#" class="ta-center">
-                                                                        <span>@out20Item.Spec</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.Qty</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.Unit</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.TaxType</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.PPrice</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.Price</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.Discount</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.Amount</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.SPrice</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.SPrice</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.STQty</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@out20Item.Memo</span>
-                                                                    </td>
-                                                                </tr>
-                                                            }
-                                                        }*@
+                                                        @* @if (Model.out20List != null && Model.out20List.Count() > 0) *@
+                                                        @* { *@
+                                                        @*     foreach (var out20Item in Model.out20List) *@
+                                                        @*     { *@
+                                                        @*         <tr> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.Serno</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <input type="checkbox" value="" readonly disabled /> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <input type="checkbox" id="star1_1" readonly disabled /> *@
+                                                        @*                 <label for="star1_1"></label> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.PartNo</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td href="#" class="ta-center"> *@
+                                                        @*                 <span>@out20Item.Spec</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.Qty</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.Unit</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.TaxType</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.PPrice</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.Price</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.Discount</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.Amount</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.SPrice</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.SPrice</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.STQty</span> *@
+                                                        @*             </td> *@
+                                                        @*             <td class="ta-center"> *@
+                                                        @*                 <span>@out20Item.Memo</span> *@
+                                                        @*             </td> *@
+                                                        @*         </tr> *@
+                                                        @*     } *@
+                                                        @* } *@
                                                     </table>
                                                 </div>
                                             </div>
@@ -294,25 +271,25 @@
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">應稅合計</label>
-                                            @*@Html.TextBoxFor(x => x.Total1, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.Total1, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">稅額</label>
-                                            @*@Html.TextBoxFor(x => x.Total1, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.Tax, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">免稅合計</label>
-                                            @*@Html.TextBoxFor(x => x.Total0, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.Total0, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">金額總計</label>
-                                            @*@Html.TextBoxFor(x => x.Total, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.Total, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                 </div>
@@ -320,7 +297,7 @@
                                     <div class="form-flex f-s">
                                         <div class="form-input">
                                             <label for="">已收金額</label>
-                                            @*@Html.TextBoxFor(x => x.YesGet, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.YesGet, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-1">
@@ -328,10 +305,10 @@
                                             <label for="">現金扣%</label>
                                             <div class="flex">
                                                 <div class="fl-1">
-                                                    @*@Html.TextBoxFor(x => x.Discount, new { @class = "w-85pc inb", @readonly = "readonly" }) %*@
+                                                    @* @Html.TextBoxFor(x => x.Discount, new { @class = "w-85pc inb", @readonly = "readonly" }) % *@
                                                 </div>
                                                 <div class="fl-1">
-                                                    @*@Html.TextBoxFor(x => x.CashDis, new { @readonly = "readonly" })*@
+                                                    @* @Html.TextBoxFor(x => x.CashDis, new { @readonly = "readonly" }) *@
                                                 </div>
                                             </div>
                                         </div>
@@ -339,13 +316,13 @@
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">折讓金額</label>
-                                            @*@Html.TextBoxFor(x => x.SubTot, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.SubTot, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-s">
                                         <div class="form-input">
                                             <label for="">未收金額</label>
-                                            @*@Html.TextBoxFor(x => x.NotGet, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.NotGet, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                 </div>
@@ -353,37 +330,37 @@
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">建立人員</label>
-                                            @*@Html.TextBoxFor(x => x.Userid, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.Userid, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">修改人員</label>
-                                            @*@Html.TextBoxFor(x => x.Editid, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.Editid, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">理貨人員</label>
-                                            @*@Html.TextBoxFor(x => x.Tallyid, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.Tallyid, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-1">
                                         <div class="form-input">
                                             <label for="">重量合計</label>
-                                            @*@Html.TextBoxFor(x => x.Kg, new { @readonly = "readonly", @class = "w-85pc inb" }) kg*@
+                                            @* @Html.TextBoxFor(x => x.Kg, new { @readonly = "readonly", @class = "w-85pc inb" }) kg *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-s">
                                         <div class="form-input">
                                             <label for="">過庫存</label>
-                                            @*@Html.TextBoxFor(x => x.StockPass, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.StockPass, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                     <div class="form-flex f-a">
                                         <div class="form-input">
                                             <label for="">結帳</label>
-                                            @*@Html.TextBoxFor(x => x.YnClose, new { @readonly = "readonly" })*@
+                                            @* @Html.TextBoxFor(x => x.YnClose, new { @readonly = "readonly" }) *@
                                         </div>
                                     </div>
                                 </div>
@@ -401,11 +378,6 @@
 </div>
 
 <style>
-    .toCstm input {
-        cursor: pointer;
-        color: blue !important;
-    }
-
     .popup-content {
         display: flex;
         flex-direction: column;
@@ -465,14 +437,6 @@
             textField: 'text'
         });
 
-        //業務人員
-        $('#PeNo').combobox({
-            url: "@Url.Action("AjaxSalesForEasyUI", "Ajaxs")",
-            required: false,
-            valueField: 'id',
-            textField: 'text'
-        });
-
         //司機人員
         $('#DriveNo').combobox({
             url: "@Url.Action("AjaxDriveNoForEasyUI", "Ajaxs")",
@@ -480,7 +444,7 @@
             valueField: 'id',
             textField: 'text'
         });
-    })
+    });
 
     function ChangeTable(outType) {
         var NewSticky = "";
@@ -582,7 +546,6 @@
                 method: "POST",
                 data: { OutNo: outNo },
                 success: function (data) {
-                    //console.log(data)
                     $("#OutNo").val(data.outNo);
                     $("#OutType").val(data.outType);
                     $("#OutDate").val(data.outDate);
@@ -594,7 +557,7 @@
                     $("#Userid").val(data.userid);
                     $("#StockPass").val(data.stockPass);
                     $("#YnClose").val(data.ynClose);
-                    $("#PeNo").combobox('setValue', data.peNo);
+                    $('#PeNo').val(data.peNo)
                     $("#KeyinDate").val(data.keyinDate);
                     $("#YesGet").val(data.yesGet);
                     $("#CashDis").val(data.cashDis);
@@ -625,11 +588,12 @@
             $('.loading-wrap').hide();
         }
 
-        var OUTNO = "@Model.Out10?.OutNo";
+        var OUTNO = "";
 
         if (OUTNO) {
             FindData(OUTNO);
         }
+
         // 點擊單筆資料
         $('.data-item').click(function () {
             openReadonly();
@@ -692,10 +656,7 @@
 
         // 關閉輸入狀態
         function openReadonly() {
-
             $('#IsSearch').val(false)
-
-            //$('.tool-btn-confirm').attr('disabled', true);
 
             $('.top-toollist ul li').show();
             $('.tool-btn-confirm').parent('li').hide();
@@ -714,7 +675,7 @@
             $("#Userid").attr('readonly',true);
             $("#StockPass").attr('readonly',true);
             $("#YnClose").attr('readonly',true);
-            $("#PeNo").combobox('readonly', true);
+            $('#PeNo').attr('disabled',true)
             $("#KeyinDate").attr('readonly',true);
             $("#YesGet").attr('readonly',true);
             $("#CashDis").attr('readonly',true);
@@ -778,8 +739,6 @@
         $('.tool-btn-cancel').on('click', function () {
             $('#IsSearch').val(false)
 
-            //$('.tool-btn-confirm').attr('disabled', true);
-
             $('.top-toollist ul li').show();
             $('.tool-btn-confirm').parent('li').hide();
             $('.tool-btn-cancel').parent('li').hide();
@@ -828,7 +787,7 @@
             $("#Userid").val('');
             $("#StockPass").val('');
             $("#YnClose").val('');
-            $("#PeNo").combobox('setValue', '');
+            $("#PeNo").val('');
             $("#KeyinDate").val('');
             $("#YesGet").val('');
             $("#CashDis").val('');
@@ -848,13 +807,6 @@
 
         // 開啟輸入狀態
         function clearReadonly() {
-
-            //$('.top-toollist ul li').hide();
-            //$('.tool-btn-confirm').parent('li').show();
-            //$('.tool-btn-cancel').parent('li').show();
-
-            //$('.tool-btn-confirm').attr('disabled', false);
-
             $(".toCstm").addClass('nottoCstm');
             $(".toCstm").removeClass('toCstm')
             $("#OutType").removeAttr('disabled');
@@ -868,7 +820,7 @@
             $("#Userid").removeAttr('readonly');
             $("#StockPass").removeAttr('readonly');
             $("#YnClose").removeAttr('readonly');
-            $("#PeNo").combobox('readonly', false);
+            $("#PeNo").removeAttr('disabled');
             $("#KeyinDate").removeAttr('readonly');
             $("#YesGet").removeAttr('readonly');
             $("#CashDis").removeAttr('readonly');
@@ -893,6 +845,7 @@
         $('.tool-btn-add').click(function () {
             window.location.href='@Url.Action("Add", "Out")';
         })
+
         // 編輯
         $('.tool-btn-edit').click(function () {
             var outNo = $('#OutNo').val()
@@ -902,9 +855,9 @@
                 window.location.href = "@Url.Action("Edit", "Out")/?OutNo=" + outNo;
             }
         })
+
         // 刪除
         $('.tool-btn-del').on('click', function () {
-
             clearCheckClick();
 
             let outNo = $("#OutNo").val()
@@ -924,49 +877,33 @@
 
             //確定
             $('.btn-submit.small.check').on('click', function () {
-                window.location.href = '@Url.Action("Delete","Out")' + "?OutNo=" + outNo;
+                window.location.href = '@Url.Action("Delete", "Out")' + "?OutNo=" + outNo;
             });
         });
 
         $('.toCstm').click(function () {
             var cono = $('input[name="CoNo"]').val()
-            //var outno = $('input[name="OutNo"]').val()
             if (cono) {
-                //location.href = "@Url.Action("CSTMEdit","Out")" + "?CoNo=" + cono + "&OutNo=" + outno;
-                window.open("@Url.Action("Index","Customer")" + "?CoNo=" + cono + "&Back=true&IsSearch=true")
+                window.open("@Url.Action("Index", "Customer")" + "?CoNo=" + cono + "&Back=true&IsSearch=true")
             }
         })
 
         // 相關資料
         $('.tool-btn-material').on('click', function () {
-            window.location.href='@Url.Action("Index","OutDetail")';
+            window.location.href='@Url.Action("Index", "OutDetail")';
         })
 
         // 列印
         $('.tool-btn-print').on('click', function () {
             var outNo = $('#OutNo').val()
+
             if (!outNo) {
                 alert("找不到編輯資料!");
-            } else {
-                //$.ajax({
-                //    url:"@Url.Action("Print","Out")",
-                //    method:'POST',
-                //    data:{OutNo:outNo},
-                //    async:false,
-                //    success:function(){
-                //        console.log("success")
-                //        $('.loading-wrap').hide()
-                //    },
-                //    error:function(err){
-                //        alert("發生錯誤")
-                //        console.log(err)
-                //        $('.loading-wrap').hide()
-                //    }
-                //})
-                window.location.href='@Url.Action("Print","Out")'+"?OutNo="+outNo;
-                $('.loading-wrap').hide();
+                return;
             }
+            var url='@Url.Action("Print", "Out")'+"?orderNo="+outNo;
 
+            window.open(url,'_blank');
         })
     })
 </script>

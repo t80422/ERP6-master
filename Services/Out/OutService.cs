@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using X.PagedList;
 
 namespace ERP6.Services.Out
 {
@@ -43,6 +44,22 @@ namespace ERP6.Services.Out
             return result;
         }
 
+        public async Task<IndexVM> GetListAsync()
+        {
+            var orders = await _out10Rep.GetListItemsAsync();
+            var todayOrder=await _out10Rep.GetTodayOrderNoAsync("1");
+            var todayReturn = await _out10Rep.GetTodayOrderNoAsync("2");
+
+            return new IndexVM()
+            {
+                List = orders,
+                TodayOrderNo_Start = todayOrder.Item1,
+                TodayOrderNo_End = todayOrder.Item2,
+                TodayReturnNo_Start = todayReturn.Item1,
+                TodayReturnNo_End = todayReturn.Item2
+            };
+        }
+
         public async Task<SelectList> GetSalesListAsync()
         {
             var data = await _pepo10Rep.GetAllSalesAsync();
@@ -62,6 +79,7 @@ namespace ERP6.Services.Out
                 var result = new ShippingReportVM()
                 {
                     OrderNo = orderNo,
+                    CustomerCode = order.CoNo,
                     CustomerName = cus != null ? cus.Coname : "",
                     CustomerAddress = cus != null ? cus.Compaddr : "",
                     CustomerPhone = cus != null ? cus.Tel1 : "",

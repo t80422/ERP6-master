@@ -1,6 +1,7 @@
 ﻿using ERP6.Models;
 using ERP6.ViewModels.Out;
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -11,6 +12,18 @@ namespace ERP6.Repositories.Out10
     {
         public Out10Rep(EEPEF01Context context) : base(context)
         {
+        }
+
+        public async Task<List<OrderListItem>> GetListItemsAsync()
+        {
+            return await _dbSet.Join(_context.Cstm10, o => o.CoNo, c => c.CoNo, (o, c) => new { Out10 = o, Cstm10 = c })
+                .OrderByDescending(x => x.Out10.OutDate)
+                .Take(1000)
+                .Select(x => new OrderListItem()
+                {
+                    OrderNo = x.Out10.OutNo,
+                    CusName = x.Cstm10.Coname
+                }).ToListAsync();
         }
 
         public async Task<List<string>> GetOutNoByBatchPrintFilter(BatchPrintVM filter)
@@ -69,6 +82,24 @@ namespace ERP6.Repositories.Out10
                 query = query.Where(x => x.OutType == filter.FormType);
 
                 return await query.Select(x => x.OutNo).ToListAsync();
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
+        public async Task<(string, string)> GetTodayOrderNoAsync(string orderType)
+        {
+            try
+            {
+                var today = DateTime.Now.ToString("yyyyMMdd");
+                var orders = await _dbSet.Where(x => x.OutDate.Contains(today) && x.OutType == orderType)
+                    .OrderBy(x => x.OutNo)
+                    .Select(x => x.OutNo)
+                    .ToListAsync();
+
+                return (orders.FirstOrDefault(), orders.LastOrDefault());
             }
             catch
             {

@@ -121,7 +121,7 @@ namespace ERP6.Controllers
                                     .OrderBy(z => z.ORDER).OrderBy(z=>z.AREAID).ToListAsync();
                 var OUT10LIST = await _context.Out10.OrderByDescending(x => x.OutNo).ToListAsync();
 
-                vm.out10List= await OUT10LIST.Join(CSTMLIST, x => x.CoNo, y => y.CONO, (x, y) => new Out10List
+                vm.Out10List= await OUT10LIST.Join(CSTMLIST, x => x.CoNo, y => y.CONO, (x, y) => new Out10List
                                 {
                                     OutNo = x.OutNo ?? "",
                                     Area_Order = y.ORDER ?? 0,
@@ -166,7 +166,7 @@ namespace ERP6.Controllers
                     //客戶編號
                     if (!string.IsNullOrEmpty(vm.CoNo))
                     {
-                        vm.out10List = await vm.out10List.Where(x => x.CoNo.Contains(vm.CoNo)).ToListAsync();
+                        vm.Out10List = await vm.Out10List.Where(x => x.CoNo.Contains(vm.CoNo)).ToListAsync();
                     }
 
                     //建檔日期
@@ -174,19 +174,19 @@ namespace ERP6.Controllers
                     {
                         vm.KeyinDate = vm.KeyinDate.Replace("-", "");
 
-                        vm.out10List = await vm.out10List.Where(x => x.KeyinDate == vm.KeyinDate).ToListAsync();
+                        vm.Out10List = await vm.Out10List.Where(x => x.KeyinDate == vm.KeyinDate).ToListAsync();
                     }
 
                     //出貨單號
                     if (!string.IsNullOrEmpty(vm.OutNo))
                     {
-                        vm.out10List = await vm.out10List.Where(x => x.OutNo.Contains(vm.OutNo)).ToListAsync();
+                        vm.Out10List = await vm.Out10List.Where(x => x.OutNo.Contains(vm.OutNo)).ToListAsync();
                     }
 
                     //出貨類別
                     if (!string.IsNullOrEmpty(vm.OutType))
                     {
-                        vm.out10List = await vm.out10List.Where(x => x.OutType == vm.OutType).ToListAsync();
+                        vm.Out10List = await vm.Out10List.Where(x => x.OutType == vm.OutType).ToListAsync();
                     }
 
                     //出貨日期
@@ -194,7 +194,7 @@ namespace ERP6.Controllers
                     {
                         vm.OutDate = vm.OutDate.Replace("-", "");
 
-                        vm.out10List = await vm.out10List.Where(x => x.OutDate == vm.OutDate).ToListAsync();
+                        vm.Out10List = await vm.Out10List.Where(x => x.OutDate == vm.OutDate).ToListAsync();
                     }
 
                     //帳款月份
@@ -202,30 +202,30 @@ namespace ERP6.Controllers
                     {
                         vm.OutDate = vm.Paymonth.Replace("-", "");
 
-                        vm.out10List = await vm.out10List.Where(x => x.Paymonth == vm.Paymonth).ToListAsync();
+                        vm.Out10List = await vm.Out10List.Where(x => x.Paymonth == vm.Paymonth).ToListAsync();
                     }
 
                     //備註
                     if (!string.IsNullOrEmpty(vm.Memo))
                     {
-                        vm.out10List = await vm.out10List.Where(x => x.Memo.Contains(vm.Memo)).ToListAsync();
+                        vm.Out10List = await vm.Out10List.Where(x => x.Memo.Contains(vm.Memo)).ToListAsync();
                     }
 
                     //業務人員
                     if (!string.IsNullOrEmpty(vm.PeNo))
                     {
-                        vm.out10List = await vm.out10List.Where(x => x.PeNo == vm.PeNo).ToListAsync();
+                        vm.Out10List = await vm.Out10List.Where(x => x.PeNo == vm.PeNo).ToListAsync();
                     }
 
                     //司機人員
                     if (!string.IsNullOrEmpty(vm.DriveNo))
                     {
-                        vm.out10List = await vm.out10List.Where(x => x.DriveNo == vm.DriveNo).ToListAsync();
+                        vm.Out10List = await vm.Out10List.Where(x => x.DriveNo == vm.DriveNo).ToListAsync();
                     }
                 }
                 else
                 {
-                    vm.out10List = await vm.out10List.Take(100).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Take(100).ToListAsync();
                 }
 
                 return View(vm);

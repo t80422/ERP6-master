@@ -29,7 +29,7 @@ namespace ERP6.ViewModels.Out
         public double? Tax { get; set; }
         public double? Kg { get; set; }
         public string Promotion_No { get; set; }
-        public List<Out10List> out10List { get; set; }
+        public List<Out10List> Out10List { get; set; }
         public List<Out20List> out20List { get; set; }
         public bool IsSearch { get; set; }
         public string Dlien { get; set; }

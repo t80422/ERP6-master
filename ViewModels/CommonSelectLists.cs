@@ -47,6 +47,11 @@ namespace ERP6.ViewModels
         /// </summary>
         public List<SelectListItem> PurchaseCategoryList { get; set; }
 
+        /// <summary>
+        /// 出貨類型
+        /// </summary>
+        public List<SelectListItem> OrderType {  get; set; }
+
         public CommonSelectLists()
         {
             InPriceTypeList = new List<SelectListItem>()
@@ -150,6 +155,12 @@ namespace ERP6.ViewModels
                 new SelectListItem {Text="進貨退出", Value="2" },
                 new SelectListItem {Text="樣品", Value="3" },
                 new SelectListItem {Text="寄庫進貨", Value="4" },
+            };
+
+            OrderType = new List<SelectListItem>()
+            {
+                new SelectListItem{Text="出貨",Value="1"},
+                new SelectListItem{Text="出貨退回",Value="2"}
             };
         }
     }

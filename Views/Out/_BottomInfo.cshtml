@@ -10,6 +10,12 @@
         <div class="item">
             <div>理貨：@Model.TallyClerk</div>
         </div>
+
+        <div class="item"></div>
+
+        <div class="item">
+            <div>小計: @Model.GetCurrentPageSubtotal().ToString("N1")</div>
+        </div>
     </div>
 
     <div class="flex">
@@ -27,7 +33,7 @@
         </div>
         <div class="item">
             <div>合計金額：</div>
-            <div>@Model.TotalAmount.ToString("N0")</div>
+            <div>@Model.TotalAmount.ToString("N1")</div>
         </div>
     </div>
 </div>

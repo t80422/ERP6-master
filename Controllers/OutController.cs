@@ -31,9 +31,7 @@ namespace ERP6.Controllers
             _servive = outService;
         }
 
-        ///<summary>
-        /// 首頁
-        ///</summary>
+        // 列表
         public async Task<IActionResult> Index(IndexViewModel vm)
         {
             vm.SalesList = await _servive.GetSalesListAsync();
@@ -141,7 +139,7 @@ namespace ERP6.Controllers
             var OUT10LIST = await _context.Out10.OrderByDescending(x => x.OutNo).ToListAsync();
 
             // 所有按照區域、客戶排序的出貨單
-            vm.out10List = await OUT10LIST.Join(CSTMLIST, x => x.CoNo, y => y.CONO, (x, y) => new Out10List
+            vm.Out10List = await OUT10LIST.Join(CSTMLIST, x => x.CoNo, y => y.CONO, (x, y) => new Out10List
             {
                 OutNo = x.OutNo ?? "",
                 Area_Order = y.ORDER ?? 0,
@@ -174,55 +172,55 @@ namespace ERP6.Controllers
                 Kg = x.Kg ?? 0,
                 Promotion_No = x.Promotion_No ?? "",
                 Dlien = y.Dlien ?? ""
-            }).OrderByDescending(z => z.OutDate).ThenBy(z => z.Area_Order).ThenBy(z => z.Area).ThenByDescending(z => z.OutNo).ToListAsync();
+            }).OrderByDescending(z => z.OutDate).ThenBy(x => x.Area).ToListAsync();
 
             // 如果有搜尋條件
             if (vm.IsSearch)
             {
                 //客戶編號
                 if (!string.IsNullOrEmpty(vm.CoNo))
-                    vm.out10List = await vm.out10List.Where(x => x.CoNo == vm.CoNo).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.CoNo == vm.CoNo).ToListAsync();
 
                 //建檔日期
                 if (!string.IsNullOrEmpty(vm.KeyinDate))
-                    vm.out10List = await vm.out10List.Where(x => x.KeyinDate == vm.KeyinDate).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.KeyinDate == vm.KeyinDate).ToListAsync();
 
                 //出貨單號
                 if (!string.IsNullOrEmpty(vm.OutNo))
-                    vm.out10List = await vm.out10List.Where(x => x.OutNo.Contains(vm.OutNo)).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.OutNo.Contains(vm.OutNo)).ToListAsync();
 
                 //結帳日期
                 if (!string.IsNullOrEmpty(vm.Dlien))
-                    vm.out10List = await vm.out10List.Where(x => x.Dlien.Contains(vm.Dlien)).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.Dlien.Contains(vm.Dlien)).ToListAsync();
 
                 //出貨類別
                 if (!string.IsNullOrEmpty(vm.OutType))
-                    vm.out10List = await vm.out10List.Where(x => x.OutType == vm.OutType).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.OutType == vm.OutType).ToListAsync();
 
                 //出貨日期
                 if (!string.IsNullOrEmpty(vm.OutDate))
-                    vm.out10List = await vm.out10List.Where(x => x.OutDate == vm.OutDate).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.OutDate == vm.OutDate).ToListAsync();
 
                 //帳款月份
                 if (!string.IsNullOrEmpty(vm.Paymonth))
-                    vm.out10List = await vm.out10List.Where(x => x.Paymonth == vm.Paymonth).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.Paymonth == vm.Paymonth).ToListAsync();
 
                 //備註
                 if (!string.IsNullOrEmpty(vm.Memo))
-                    vm.out10List = await vm.out10List.Where(x => x.Memo.Contains(vm.Memo)).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.Memo.Contains(vm.Memo)).ToListAsync();
 
                 //業務人員
                 if (!string.IsNullOrEmpty(vm.PeNo))
-                    vm.out10List = await vm.out10List.Where(x => x.PeNo == vm.PeNo).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.PeNo == vm.PeNo).ToListAsync();
 
                 //司機人員
                 if (!string.IsNullOrEmpty(vm.DriveNo))
-                    vm.out10List = await vm.out10List.Where(x => x.DriveNo == vm.DriveNo).ToListAsync();
+                    vm.Out10List = await vm.Out10List.Where(x => x.DriveNo == vm.DriveNo).ToListAsync();
             }
 
-            if (!vm.IsSearch) vm.out10List = await vm.out10List.Take(100).ToListAsync();
+            if (!vm.IsSearch) vm.Out10List = await vm.Out10List.Take(100).ToListAsync();
 
-            vm.out10List = await vm.out10List.Select(x => new Out10List { OutNo = x.OutNo, CoName = x.CoName }).ToListAsync();
+            vm.Out10List = await vm.Out10List.Select(x => new Out10List { OutNo = x.OutNo, CoName = x.CoName }).ToListAsync();
 
             var today = DateTime.Now.ToString("yyyyMMdd");
 

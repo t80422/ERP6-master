@@ -7,11 +7,11 @@ html,
 body {
     margin: 0;
     width: 22cm;
-    height: 14cm;
+    height: 13.91cm;
 }
 
 .form-area {
-    font-size: 0.32cm;
+    font-size: 0.35cm;
     padding: 0.5cm 1cm 0 0.5cm;
 }
 
@@ -85,7 +85,7 @@ body {
 
     .form-table .table {
         flex: 1;
-        border: #000 solid 1px;
+/*        border: #000 solid 1px;*/
     }
 
         .form-table .table table {
@@ -97,7 +97,7 @@ body {
         .form-table .table td,
         .form-table .table th {
             text-align: center;
-            font-size: 0.32cm;
+            font-size: 0.35cm;
         }
 
         .form-table .table td {
@@ -118,6 +118,7 @@ body {
         .form-table .table td:nth-child(2) {
             text-align: left;
             padding-left: 0.2cm;
+            width:30%;
         }
 
     .form-table .text p {
@@ -156,14 +157,14 @@ body {
     }
 
 @page {
-    size: 22cm 14cm;
+    size: 22cm 13.91cm;
     margin: 0;
     padding: 0;
 }
 
 @media print {
     @page {
-        size: 22cm 14cm;
+        size: 22cm 13.91cm;
         margin: 0;
         padding: 0;
     }

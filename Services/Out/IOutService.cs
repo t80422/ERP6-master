@@ -12,5 +12,6 @@ namespace ERP6.Services.Out
         Task<SelectList> GetSalesListAsync();
         Task<ShippingReportVM> GetShippingReportDataAsync(string orderNo);
         Task<List<ShippingReportVM>> GetBatchShippingReportDataAsync(BatchPrintVM filter);
+        Task<IndexVM> GetListAsync();
     }
 }

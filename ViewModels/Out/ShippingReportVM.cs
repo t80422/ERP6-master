@@ -8,6 +8,7 @@ namespace ERP6.ViewModels.Out
     {
         // 出貨單資訊
         public string OrderNo { get; set; }
+        public string CustomerCode { get; set; }
         public string CustomerName { get; set; }
         public string CustomerAddress { get; set; }
         public string CustomerPhone { get; set; }
@@ -55,6 +56,15 @@ namespace ERP6.ViewModels.Out
                 return new List<ShippingReportItemViewModel>();
 
             return Items.Skip((CurrentPage - 1) * ItemsPerPage).Take(ItemsPerPage).ToList();
+        }
+
+        /// <summary>
+        /// 取得當前頁面小計
+        /// </summary>
+        /// <returns></returns>
+        public double GetCurrentPageSubtotal()
+        {
+            return GetCurrentPageItems().Sum(x=>x.Amount);
         }
 
         public string ReportType { get; set; }
