@@ -72,7 +72,6 @@ namespace ERP6.Services.Out
             {
                 var order = await _out10Rep.GetByIdAsync(orderNo);
                 var cus = await _customerRep.GetByIdAsync(order.CoNo);
-                var emp = cus != null ? await _pepo10Rep.GetByIdAsync(cus.PeNo) : null;
                 var area = cus != null ? await _areaRep.GetByNameAsync(cus.AreaNo) : null;
                 var orderDetails = await _out20Rep.GetByOrderIdAsync(orderNo);
 
@@ -85,7 +84,6 @@ namespace ERP6.Services.Out
                     CustomerPhone = cus != null ? cus.Tel1 : "",
                     TaxId = cus != null ? cus.Uniform : "",
                     CustomerFax = cus != null ? cus.Fax : "",
-                    SalesPerson = emp != null ? emp.Name : "",
                     OrderDate = DateTime.ParseExact(order.OutDate, "yyyyMMdd", null).ToString("yyyy/MM/dd"),
                     DeliverySequence = area != null ? area.AREA_ORDER.ToString() ?? "0" : "0",
                     Region = cus != null ? cus.AreaNo : "",

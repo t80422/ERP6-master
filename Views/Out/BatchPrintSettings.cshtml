@@ -3,153 +3,675 @@
     Layout = "/Views/Shared/STOLayout.cshtml";
 }
 
-<div class="form-wrap">
-    <h3>批次列印設定</h3>
+<div class="form-wrap card">
+    <h3 class="card-title">批次列印設定</h3>
     @using (Html.BeginForm("BatchPrint", "Out", FormMethod.Post, new { id = "batchPrintForm", enctype = "multipart/form-data", target = "_blank" }))
     {
-        <div class="form-group" id="type">
-            <div class="form-row">
-                <label style="padding-right: 10px;">表單種類</label>
-
-                <div style="padding-right:10px;">
-                    @Html.RadioButtonFor(x => x.FormType, "1", new { id = "Out" })
-                    <label for="Out">出貨單</label>
-                </div>
-
-                <div>
-                    @Html.RadioButtonFor(x => x.FormType, "2", new { id = "Back" })
-                    <label for="Back">退貨單</label>
-                </div>
-            </div>
-        </div>
-
-        <div class="form-group" id="Customer">
-            <div class="form-row">
-                <div class="form-input">
-                    <label for="cusId">客戶</label>
-                    @Html.TextBoxFor(x => x.CusId, new { @class = "easyui-combobox" })
-                </div>
-            </div>
-        </div>
-
-        <div class="form-group" id="Date">
-            <div class="form-row">
-                <div class="form-flex">
-                    <div class="form-input">
-                        <label for="startDate">起始日期</label>
-                        @Html.TextBoxFor(x => x.StartDate, new { @type = "date", @required = "required" })
+        <div class="form-section">
+            <div class="section-title">基本資料</div>
+            <div class="form-group" id="type">
+                <div class="form-row">
+                    <label class="control-label">表單種類</label>
+                    <div class="radio-item">
+                        @Html.RadioButtonFor(x => x.FormType, "1", new { id = "Out" })
+                        <label for="Out">出貨單</label>
+                    </div>
+                    <div class="radio-item">
+                        @Html.RadioButtonFor(x => x.FormType, "2", new { id = "Back" })
+                        <label for="Back">退貨單</label>
                     </div>
                 </div>
+            </div>
 
-                <div class="form-flex">
-                    <div class="form-input">
-                        <label for="endDate">終止日期</label>
-                        @Html.TextBoxFor(x => x.EndDate, new { @type = "date", @required = "required" })
+            <div class="form-group" id="Customer">
+                <div class="form-row">
+                    <div class="form-flex">
+                        <div class="form-input">
+                            <label for="startCusId">起始客戶</label>
+                            @Html.TextBoxFor(x => x.StartCusId, new { @class = "easyui-combobox form-control" })
+                        </div>
+                    </div>
+                    <div class="form-flex">
+                        <div class="form-input">
+                            <label for="endCusId">終止客戶</label>
+                            @Html.TextBoxFor(x => x.EndCusId, new { @class = "easyui-combobox form-control" })
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <div class="form-row">
-                <div class="form-flex">
-                    <div class="form-input">
-                        <label for="startOutNo">起始單號</label>
-                        @Html.TextBoxFor(x => x.StartOrderNo)
+        <div class="compact-layout">
+            <div class="form-section date-section">
+                <div class="section-title">日期範圍</div>
+                <div class="form-group" id="Date">
+                    <div class="form-row">
+                        <div class="form-flex">
+                            <div class="form-input">
+                                <label for="startDate">起始日期</label>
+                                @Html.TextBoxFor(x => x.StartDate, new { @type = "date", @required = "required", @class = "form-control date-input" })
+                            </div>
+                        </div>
+                        <div class="form-flex">
+                            <div class="form-input">
+                                <label for="endDate">終止日期</label>
+                                @Html.TextBoxFor(x => x.EndDate, new { @type = "date", @required = "required", @class = "form-control date-input" })
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="form-flex">
-                    <div class="form-input">
-                        <label for="endOutNo">終止單號</label>
-                        @Html.TextBoxFor(x => x.EndOrderNo)
+            <div class="form-section order-section">
+                <div class="section-title">單號範圍</div>
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-flex">
+                            <div class="form-input">
+                                <label for="startOutNo">起始單號</label>
+                                @Html.TextBoxFor(x => x.StartOrderNo, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-flex">
+                            <div class="form-input">
+                                <label for="endOutNo">終止單號</label>
+                                @Html.TextBoxFor(x => x.EndOrderNo, new { @class = "form-control" })
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <div class="form-row">
-                <label style="padding-right: 10px;">稅務</label>
-
-                <div style="padding-right:10px;">
-                    @Html.CheckBoxFor(x => x.IsTaxIncluded)
-                    <label for="IsTaxIncluded">應稅</label>
-                </div>
-
-                <div>
-                    @Html.CheckBoxFor(x => x.IsTaxExcluded)
-                    <label for="IsTaxExcluded">未稅</label>
-                </div>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <div class="form-row">
-                <label style="padding-right: 10px;">區域</label>
-                @for (int i = 0; i < Model.Salespersons.Count; i++)
-                {
-                    <div style="margin:0 10px 10px 0;">
-                        @Html.HiddenFor(x => Model.Salespersons[i].Id)
-                        @Html.CheckBoxFor(x => Model.Salespersons[i].IsChecked, new { id = "sales_" + Model.Salespersons[i].Id })
-                        @Html.Label("sales_" + Model.Salespersons[i].Id, Model.Salespersons[i].Name)
+        <div class="form-section filter-section">
+            <div class="section-title">篩選條件</div>
+            <div class="filter-content">
+                <div class="form-group tax-group">
+                    <div class="form-row">
+                        <label class="control-label">稅務</label>
+                        <div class="checkbox-item">
+                            @Html.CheckBoxFor(x => x.IsTaxIncluded)
+                            <label for="IsTaxIncluded">應稅</label>
+                        </div>
+                        <div class="checkbox-item">
+                            @Html.CheckBoxFor(x => x.IsTaxExcluded)
+                            <label for="IsTaxExcluded">未稅</label>
+                        </div>
                     </div>
-                }
+                </div>
+
+                <div class="form-group area-group">
+                    <div class="form-row">
+                        <label class="control-label">區域</label>
+                        <div class="area-grid">
+                            @for (int i = 0; i < Model.Areas.Count; i++)
+                            {
+                                <div class="area-item">
+                                    @Html.HiddenFor(x => Model.Areas[i].Id)
+                                    @Html.CheckBoxFor(x => Model.Areas[i].IsChecked, new { id = "sales_" + Model.Areas[i].Id })
+                                    <label for="sales_@Model.Areas[i].Id">@Model.Areas[i].Name</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <button type="button" class="btn btn-cancel" onclick="location.href='@Url.Action("Index")'">取消</button>
-        <button type="submit" class="btn btn-confirm" id="confirmBatchPrint">確定</button>
+        <div class="form-actions">
+            <button type="button" class="btn btn-cancel" onclick="location.href='@Url.Action("Index")'">取消</button>
+            <button type="submit" class="btn btn-confirm" id="confirmBatchPrint">確定</button>
+        </div>
     }
 </div>
 
+<style>
+    .card {
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        padding: 15px;
+        margin: 10px;
+        border: 1px solid #e9ecef;
+    }
+
+    .card-title {
+        margin: 0 0 15px 0;
+        color: #2c3e50;
+        font-size: 1.2rem;
+        font-weight: 600;
+        padding: 0 0 10px 0;
+        border-bottom: 2px solid #4a89dc;
+        position: relative;
+    }
+
+    .form-section {
+        margin-bottom: 15px;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 15px 12px 12px;
+        position: relative;
+        background: #fff;
+        transition: all 0.2s ease;
+    }
+
+        .form-section:hover {
+            border-color: #4a89dc;
+            box-shadow: 0 2px 8px rgba(74, 137, 220, 0.1);
+        }
+
+    .section-title {
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: #4a89dc;
+        background: #fff;
+        padding: 0 8px;
+        position: absolute;
+        top: -8px;
+        left: 15px;
+    }
+
+    .form-control {
+        display: block;
+        width: 100%;
+        padding: 4px 10px;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        box-sizing: border-box;
+        height: 32px;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+    }
+
+        .form-control:focus {
+            border-color: #4a89dc;
+            box-shadow: 0 0 0 3px rgba(74, 137, 220, 0.1);
+            outline: none;
+        }
+
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 8px;
+        gap: 12px;
+    }
+
+    .control-label {
+        font-weight: 500;
+        min-width: 60px;
+        font-size: 0.9rem;
+        color: #495057;
+    }
+
+    .form-flex {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .form-input {
+        margin-bottom: 8px;
+    }
+
+        .form-input label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #495057;
+        }
+
+    .radio-item, .checkbox-item {
+        display: inline-flex;
+        align-items: center;
+        margin-right: 12px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+
+        .radio-item:hover, .checkbox-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .radio-item input[type="radio"],
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 6px;
+        }
+
+    .area-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 4px;
+    }
+
+    .area-item {
+        background-color: #f8f9fa;
+        padding: 6px 12px;
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.9rem;
+        border: 1px solid #e9ecef;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+        .area-item:hover {
+            border-color: #4a89dc;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(74, 137, 220, 0.1);
+        }
+
+        .area-item input[type="checkbox"] {
+            margin-right: 6px;
+        }
+
+            .area-item input[type="checkbox"]:checked + label {
+                color: #4a89dc;
+                font-weight: 500;
+            }
+
+        .area-item label {
+            margin-left: 4px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .btn {
+        padding: 6px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        border: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        min-width: 80px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-cancel {
+        background-color: #f1f3f5;
+        color: #495057;
+    }
+
+    .btn-confirm {
+        background-color: #4a89dc;
+        color: white;
+    }
+
+    .btn-cancel:hover {
+        background-color: #e9ecef;
+    }
+
+    .btn-confirm:hover {
+        background-color: #357abd;
+    }
+
+    .compact-layout {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .date-section, .order-section {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    .filter-section {
+        margin-bottom: 10px;
+    }
+
+    .filter-content {
+        display: flex;
+        gap: 20px;
+    }
+
+    .tax-group {
+        min-width: 200px;
+        background: #fff;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #e9ecef;
+    }
+
+        .tax-group .form-row {
+            margin-bottom: 0;
+        }
+
+        .tax-group .control-label {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+            min-width: auto;
+        }
+
+        .tax-group .checkbox-item {
+            background: #f8f9fa;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-right: 8px;
+            border: 1px solid #e9ecef;
+            transition: all 0.2s ease;
+        }
+
+            .tax-group .checkbox-item:hover {
+                border-color: #4a89dc;
+                background: #fff;
+            }
+
+    .area-group {
+        flex: 1;
+        background: #fff;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #e9ecef;
+    }
+
+        .area-group .form-row {
+            margin-bottom: 0;
+        }
+
+        .area-group .control-label {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+            min-width: auto;
+        }
+
+    /* EasyUI Combobox 調整 */
+    .combo {
+        height: 32px !important;
+        border-radius: 6px !important;
+        border-color: #e9ecef !important;
+    }
+
+        .combo:hover {
+            border-color: #4a89dc !important;
+        }
+
+    .combo-arrow {
+        height: 30px !important;
+        background-color: transparent !important;
+    }
+
+        .combo-arrow:hover {
+            background-color: #f8f9fa !important;
+        }
+
+    .textbox-icon {
+        height: 30px !important;
+        margin: 0 !important;
+    }
+
+        .textbox-icon:hover {
+            background-color: #f8f9fa !important;
+            opacity: 1;
+        }
+
+    .combo-text {
+        padding-right: 20px !important;
+    }
+
+    .combo-panel {
+        border-radius: 0 0 6px 6px !important;
+        border-color: #e9ecef !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .combobox-item {
+        padding: 6px 8px !important;
+        transition: all 0.2s ease;
+    }
+
+        .combobox-item:hover {
+            background-color: #f8f9fa !important;
+        }
+
+    .combobox-item-selected {
+        background-color: #4a89dc !important;
+        color: #fff !important;
+    }
+
+    /* 日期輸入框調整 */
+    .date-input {
+        height: 32px;
+        cursor: pointer;
+    }
+
+        .date-input::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.2s ease;
+        }
+
+            .date-input::-webkit-calendar-picker-indicator:hover {
+                opacity: 1;
+            }
+
+    /* 整體背景色調整 */
+    body {
+        background-color: #f8f9fa;
+    }
+
+    /* 自定義 checkbox 和 radio 樣式 */
+    input[type="checkbox"], input[type="radio"] {
+        accent-color: #4a89dc;
+    }
+
+    /* 客戶範圍選擇樣式 */
+    #Customer .form-row {
+        gap: 15px;
+    }
+    
+    #Customer .form-flex {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    #Customer .form-input {
+        margin-bottom: 0;
+    }
+    
+    #Customer .combo {
+        width: 100% !important;
+    }
+    
+    #Customer .combo-text {
+        font-size: 0.9rem;
+    }
+    
+    #Customer .combo-arrow {
+        opacity: 0.6;
+        transition: all 0.2s ease;
+    }
+    
+    #Customer .combo:hover .combo-arrow {
+        opacity: 1;
+    }
+    
+    #Customer .textbox-icon {
+        opacity: 0.6;
+        transition: all 0.2s ease;
+    }
+    
+    #Customer .textbox-icon:hover {
+        opacity: 1;
+    }
+    
+    #Customer .combobox-item {
+        font-size: 0.9rem;
+    }
+</style>
+
 <script>
     $(function () {
-        //客戶列表
-        var formGroups = $('.form-group').not('#Customer').not('#Date').not('#type');
-
-        $('#CusId').combobox({
+        var formGroups = $('.form-section').not(':has(#Customer)').not(':has(#Date)').not(':has(#type)');
+        
+        // 確保 EasyUI 的圖標庫正確載入
+        if ($.fn.combobox) {
+            // 強制設置圖標樣式
+            $("<style>")
+                .prop("type", "text/css")
+                .html("\
+                    .icon-clear { \
+                        background: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path fill=\"%23888\" d=\"M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.5 10.5c.3.3.3.8 0 1.1-.3.3-.8.3-1.1 0L8 9.1l-2.4 2.4c-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1L6.9 8 4.5 5.6c-.3-.3-.3-.8 0-1.1.3-.3.8-.3 1.1 0L8 6.9l2.4-2.4c.3-.3.8-.3 1.1 0 .3.3.3.8 0 1.1L9.1 8l2.4 2.5z\"/></svg>') no-repeat center center; \
+                    } \
+                    .combo-arrow { \
+                        background: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path fill=\"%23888\" d=\"M8 12L2 6h12z\"/></svg>') no-repeat center center !important; \
+                        display: block !important; \
+                        width: 18px !important; \
+                        height: 100% !important; \
+                    } \
+                ")
+                .appendTo("head");
+        }
+        
+        // 共用的 combobox 配置
+        var comboboxConfig = {
             url: "@Url.Action("AjaxCustomerForEasyUI", "Ajaxs")",
             required: false,
             valueField: 'id',
             textField: 'text',
-            onselect: function (record) {
-                if (record && record.id) {
-                    formGroups.hide();
+            panelHeight: 'auto',
+            editable: true,
+            width: '100%',
+            iconWidth: 22,
+            icons: [{
+                iconCls: 'icon-clear',
+                handler: function(e) {
+                    $(e.data.target).combobox('clear');
+                    checkCustomerRange();
                 }
-            },
-            onunselect: function () {
-                formGroups.show();
-            },
-            onChange: function (newValue) {
+            }]
+        };
+
+        // 初始化起始客戶選擇
+        $('#StartCusId').combobox($.extend({}, comboboxConfig, {
+            prompt: '請選擇起始客戶...',
+            onChange: function (newValue, oldValue) {
                 if (newValue) {
-                    formGroups.hide();
-                } else {
-                    formGroups.show();
+                    // 如果選擇了起始客戶，更新終止客戶的最小值
+                    $('#EndCusId').combobox('enable');
+                    updateEndCustomerFilter(newValue);
                 }
+                checkCustomerRange();
+            }
+        }));
+
+        // 初始化終止客戶選擇
+        $('#EndCusId').combobox($.extend({}, comboboxConfig, {
+            prompt: '請選擇終止客戶...',
+            onChange: function (newValue, oldValue) {
+                checkCustomerRange();
+            }
+        }));
+
+        // 手動為 combobox 設置圖標樣式，確保取消按鈕可見
+        setTimeout(function() {
+            $('.combo').each(function() {
+                var $this = $(this);
+                
+                // 確保取消圖標顯示在正確位置
+                $this.find('.textbox-icon').css({
+                    'position': 'absolute',
+                    'right': '25px', // 距離右側 25px，留出空間給下拉箭頭
+                    'top': '50%',
+                    'margin-top': '-8px',
+                    'opacity': '0.8',
+                    'cursor': 'pointer',
+                    'z-index': '2'
+                });
+                
+                // 確保下拉箭頭顯示在正確位置
+                $this.find('.combo-arrow').css({
+                    'position': 'absolute',
+                    'right': '5px',
+                    'top': '0',
+                    'height': '100%',
+                    'display': 'block',
+                    'opacity': '0.8',
+                    'background-color': 'transparent',
+                    'z-index': '1'
+                });
+                
+                // 調整文字框寬度，避免與圖標重疊
+                $this.find('.combo-text').css('padding-right', '50px');
+            });
+        }, 100);
+
+        // 更新終止客戶的過濾條件
+        function updateEndCustomerFilter(startValue) {
+            var endCombo = $('#EndCusId');
+            var startCustomer = $('#StartCusId').combobox('getText');
+            
+            endCombo.combobox('clear');
+            endCombo.combobox('reload', "@Url.Action("AjaxCustomerForEasyUI", "Ajaxs")?startId=" + startValue);
+        }
+
+        // 檢查客戶範圍並控制表單顯示
+        function checkCustomerRange() {
+            var startValue = $('#StartCusId').combobox('getValue');
+            var endValue = $('#EndCusId').combobox('getValue');
+            
+            if (startValue || endValue) {
+                // 如果有任一客戶被選擇，重置並隱藏篩選條件
+                resetFilterConditions();
+                formGroups.slideUp(300);
+            } else {
+                formGroups.slideDown(300);
+            }
+        }
+
+        // 重置篩選條件
+        function resetFilterConditions() {
+            // 重置稅務選項
+            $('#IsTaxIncluded').prop('checked', true);
+            $('#IsTaxExcluded').prop('checked', true);
+            
+            // 重置區域選項
+            $('.area-item input[type="checkbox"]').prop('checked', true);
+        }
+
+        // 添加鍵盤事件處理
+        $('.combo-text').on('keydown', function(e) {
+            if (e.keyCode == 27) { // ESC 鍵
+                $(this).closest('.combo').prev().combobox('clear');
+                checkCustomerRange();
+                e.preventDefault();
             }
         });
 
-        // 處理確定按鈕點擊
         $('#confirmBatchPrint').on('click', function() {
-            // 檢查表單是否有效
             if (!$('#batchPrintForm')[0].checkValidity()) {
-                // 觸發瀏覽器的表單驗證
                 $('#batchPrintForm')[0].reportValidity();
                 return;
             }
 
-            // 在新分頁中打開
             var form = $('#batchPrintForm');
             form.attr('target', '_blank');
-
-            // 提交表單
             form.submit();
 
-            // 立即隱藏 loading 畫面
             setTimeout(function() {
                 $('.loading-wrap').hide();
-            }, 300); // 短暫延時以確保表單已提交
+            }, 300);
         });
-    })
+    });
 </script>

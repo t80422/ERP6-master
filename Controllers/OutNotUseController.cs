@@ -104,7 +104,7 @@ namespace ERP6.Controllers
                                                       PartNo = Out20.PartNo,
                                                       Qty = Out20.Qty,
                                                       Price = Out20.Price,
-                                                      Amount = (double)Math.Round((decimal)Out20.Amount,2),
+                                                      Amount = (double)Math.Round((decimal)Out20.Amount, 2),
                                                       Discount = Out20.Discount,
                                                       Unit = Out20.Unit,
                                                       Memo = Out20.Memo,
@@ -118,16 +118,16 @@ namespace ERP6.Controllers
 
                 // 先獲取依照區域排的客戶名單
                 var CSTMLIST = await _context.Cstm10.Join(_context.STO_AREA, x => x.AreaNo, y => y.AREA_NAME, (x, y) => new { AREAID = x.AreaNo, CONO = x.CoNo, AREA = y.AREA_NAME, ORDER = y.AREA_ORDER })
-                                    .OrderBy(z => z.ORDER).OrderBy(z=>z.AREAID).ToListAsync();
+                                    .OrderBy(z => z.ORDER).OrderBy(z => z.AREAID).ToListAsync();
                 var OUT10LIST = await _context.Out10.OrderByDescending(x => x.OutNo).ToListAsync();
 
-                vm.Out10List= await OUT10LIST.Join(CSTMLIST, x => x.CoNo, y => y.CONO, (x, y) => new Out10List
-                                {
-                                    OutNo = x.OutNo ?? "",
-                                    Area_Order = y.ORDER ?? 0,
-                                    Area = y.AREA ?? "",    
-                                    OutDate = x.OutDate,
-                                }).OrderByDescending(z=>z.OutDate).ThenBy(z=>z.Area_Order).ThenBy(z=>z.Area).ThenByDescending(z=>z.OutNo).ToListAsync();
+                vm.Out10List = await OUT10LIST.Join(CSTMLIST, x => x.CoNo, y => y.CONO, (x, y) => new Out10List
+                {
+                    OutNo = x.OutNo ?? "",
+                    Area_Order = y.ORDER ?? 0,
+                    Area = y.AREA ?? "",
+                    OutDate = x.OutDate,
+                }).OrderByDescending(z => z.OutDate).ThenBy(z => z.Area_Order).ThenBy(z => z.Area).ThenByDescending(z => z.OutNo).ToListAsync();
 
                 //vm.out10List = await (from out10 in _context.Out10
                 //                      select new Out10List
@@ -230,7 +230,7 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch
             {
                 throw;
             }
@@ -266,7 +266,7 @@ namespace ERP6.Controllers
                                            CashDis = (double)Math.Round((decimal)out10.CashDis, 2),
                                            SubTot = (double)Math.Round((decimal)out10.SubTot, 2),
                                            NotGet = (double)Math.Round((decimal)out10.NotGet, 2),
-                                           Total0 = (double)Math.Round((decimal)out10.Total0,2),
+                                           Total0 = (double)Math.Round((decimal)out10.Total0, 2),
                                            Total = (double)Math.Round((decimal)out10.Total, 2),
                                            DriveNo = out10.DriveNo,
                                            Discount = out10.Discount,
@@ -293,7 +293,7 @@ namespace ERP6.Controllers
                                        PartNo = out20.PartNo,
                                        Qty = out20.Qty ?? 0,
                                        Price = out20.Price ?? 0,
-                                       Amount = (double)Math.Round((decimal)out20.Amount,2),
+                                       Amount = (double)Math.Round((decimal)out20.Amount, 2),
                                        Discount = out20.Discount ?? 0,
                                        Unit = out20.Unit,
                                        Memo = out20.Memo ?? string.Empty,
@@ -437,9 +437,8 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch
             {
-
                 throw;
             }
         }
@@ -500,12 +499,12 @@ namespace ERP6.Controllers
                 //載入預設資料
                 vm.Userid = HttpContext.Session.GetString("UserAc");
 
-                
+
 
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch
             {
                 throw;
             }
@@ -527,8 +526,8 @@ namespace ERP6.Controllers
                     var autoOutNo = string.Empty;
                     var strDate = DateTime.Now.ToString("yyyyMM") + "5";
                     var Out10DataCount = _context.Out10.Where(x => x.OutNo.Contains(strDate)).Count();
-                    if(Out10DataCount == 0)
-                    { 
+                    if (Out10DataCount == 0)
+                    {
                         autoOutNo = strDate + "001";
                     }
                     else
@@ -539,7 +538,7 @@ namespace ERP6.Controllers
 
                     vm.OutNo = autoOutNo;
 
-                    
+
 
                     // 計算總金額
                     //vm.Total = (vm.Total0 ?? 0) + (vm.Total1 ?? 0);
@@ -552,7 +551,7 @@ namespace ERP6.Controllers
                     //vm.CashDis = Convert.ToDouble(((vm.Total ?? 0) * vm.Discount) / 100);
                     vm.CashDis = (double)Math.Round(Convert.ToDecimal((vm.Total * vm.Discount) / 100), 2);
                     // 計算未收金額
-                    vm.NotGet = (double)Math.Round(Convert.ToDecimal(vm.Total - (vm.YesGet ?? 0) - vm.CashDis - (vm.SubTot ?? 0)),2);
+                    vm.NotGet = (double)Math.Round(Convert.ToDecimal(vm.Total - (vm.YesGet ?? 0) - vm.CashDis - (vm.SubTot ?? 0)), 2);
 
                     //設定預設資料
                     vm.OutNo = autoOutNo;
@@ -584,7 +583,7 @@ namespace ERP6.Controllers
                         Discount = vm.Discount ?? 0,
                         //Discount = vm.Discount,
                         Tax = vm.Tax ?? 0,
-                        Kg = vm.Kg ?? 0,                        
+                        Kg = vm.Kg ?? 0,
                         Promotion_No = vm.Promotion_No,
                         TallyState = "2",
                     };
@@ -597,7 +596,7 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch
             {
                 throw;
             }
@@ -713,7 +712,7 @@ namespace ERP6.Controllers
                     return NotFound();
                 }
             }
-            catch (Exception e)
+            catch
             {
                 throw;
             }
@@ -761,13 +760,13 @@ namespace ERP6.Controllers
                         Promotion_No = vm.Promotion_No,
 
                         // 加入未儲存欄位
-                        YesGet = vm.YesGet , 
-                        SubTot = vm.SubTot ,
-                        
-                        Total1 = vm.Total1 , 
-                        CashDis = vm.CashDis ,
+                        YesGet = vm.YesGet,
+                        SubTot = vm.SubTot,
+
+                        Total1 = vm.Total1,
+                        CashDis = vm.CashDis,
                         NotGet = vm.NotGet,
-                        Total0 = vm.Total0 , 
+                        Total0 = vm.Total0,
                         Total = vm.Total,
 
                     };
@@ -788,9 +787,8 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch
             {
-
                 throw;
             }
         }
@@ -933,13 +931,13 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch
             {
                 throw;
             }
         }
 
-        public async Task<IActionResult> SearchDetail(string PartNo, int SerNo , string outNo)
+        public async Task<IActionResult> SearchDetail(string PartNo, int SerNo, string outNo)
         {
             try
             {
@@ -988,9 +986,8 @@ namespace ERP6.Controllers
 
                 return Json(data);
             }
-            catch (Exception e)
+            catch
             {
-
                 throw;
             }
         }
@@ -1067,7 +1064,7 @@ namespace ERP6.Controllers
                 vm.CoNo = _context.Out10.Find(OutNo)?.CoNo;
                 var cst_pricetype = _context.Cstm10.Find(_context.Out10.Find(OutNo).CoNo).PriceType;
                 vm.PriceType = _context.PRICE_TYPE.Where(x => x.PT_VALUE == cst_pricetype).First().PT_STOCKCOL;
-                
+
 
                 return View(vm);
             }
@@ -1191,7 +1188,7 @@ namespace ERP6.Controllers
                     Out10Data.Kg = Kg;
 
                     // 總金額
-                    total = (double)Math.Round((decimal)(total0 + total1),2);
+                    total = (double)Math.Round((decimal)(total0 + total1), 2);
                     Out10Data.Total = total;
                     // 折扣金額
                     cashdis = (double)Math.Round(Convert.ToDecimal((total * (Out10Data.Discount ?? 0)) / 100), 2);
@@ -1200,7 +1197,7 @@ namespace ERP6.Controllers
                     var yesget = Out10Data.YesGet ?? 0;
                     var subtot = Out10Data.SubTot ?? 0;
                     //未收金額
-                    notget = (double)Math.Round(Convert.ToDecimal(total - yesget - subtot - cashdis),2);
+                    notget = (double)Math.Round(Convert.ToDecimal(total - yesget - subtot - cashdis), 2);
                     Out10Data.NotGet = notget;
 
                     await _context.SaveChangesAsync();
@@ -1208,9 +1205,8 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch
             {
-
                 throw;
             }
         }
@@ -1326,7 +1322,7 @@ namespace ERP6.Controllers
                     return NotFound();
                 }
             }
-            catch (Exception e)
+            catch
             {
                 throw;
             }
@@ -1579,7 +1575,7 @@ namespace ERP6.Controllers
         /// <param name="vm"></param>
         /// <returns></returns>
         [HttpGet]
-        public async Task<IActionResult> Preview(C208ExportViewModel vm)
+        public IActionResult Preview(C208ExportViewModel vm)
         {
             #region SelectList
 
@@ -1662,7 +1658,6 @@ namespace ERP6.Controllers
         [HttpPost]
         public async Task<IActionResult> C208Export(C208ExportViewModel vm)
         {
-            //var out10Data = await _context.Out10.ToListAsync();
             var out10Data = await (from out10 in _context.Out10
                                    join out20 in _context.Out20
                                    on out10.OutNo equals out20.OutNo
@@ -1756,76 +1751,18 @@ namespace ERP6.Controllers
                 out10Data = await out10Data.Where(x => x.stock10.TaxType.Contains(vm.OutType)).ToListAsync();
             }
 
-            //if (string.IsNullOrEmpty(vm.StartVendorNo) && string.IsNullOrEmpty(vm.EndVendorNo))
-            //{
-            //    vendorListData = await vendorListData
-            //        .Where(x => x.VendorNo.CompareTo(firstData) >= 0 && x.VendorNo.CompareTo(lastData) <= 0).ToListAsync();
-            //}
-            //else if (string.IsNullOrEmpty(vm.StartVendorNo))
-            //{
-            //    vendorListData = await vendorListData
-            //        .Where(x => x.VendorNo.CompareTo(firstData) >= 0 && x.VendorNo.CompareTo(vm.EndVendorNo) <= 0).ToListAsync();
-            //}
-            //else if (string.IsNullOrEmpty(vm.EndVendorNo))
-            //{
-            //    vendorListData = await vendorListData
-            //        .Where(x => x.VendorNo.CompareTo(vm.StartVendorNo) >= 0 && x.VendorNo.CompareTo(lastData) <= 0).ToListAsync();
-            //}
-            //else
-            //{
-            //    vendorListData = await vendorListData
-            //        .Where(x => x.VendorNo.CompareTo(vm.StartVendorNo) >= 0 && x.VendorNo.CompareTo(vm.EndVendorNo) <= 0).ToListAsync();
-            //}
-
-            //vm.vendorList = vendorListData;
-
             //建立Excel
             HSSFWorkbook hssfworkbook = new HSSFWorkbook(); //建立活頁簿
             ISheet sheet = hssfworkbook.CreateSheet("出貨資料統計表"); //建立sheet
 
-            //設定樣式
-            //ICellStyle headerStyle = hssfworkbook.CreateCellStyle();
-            //IFont headerfont = hssfworkbook.CreateFont();
-            //headerStyle.Alignment = HorizontalAlignment.Center; //水平置中
-            //headerStyle.VerticalAlignment = VerticalAlignment.Center; //垂直置中
-            //headerfont.FontName = "微軟正黑體";
-            //headerfont.FontHeightInPoints = 20;
-            //headerfont.Boldweight = (short)FontBoldWeight.Bold;
-            //headerStyle.SetFont(headerfont);
-
             //新增標題列
             sheet.CreateRow(0); //需先用CreateRow建立,才可通过GetRow取得該欄位
-            //sheet.AddMergedRegion(new CellRangeAddress(0, 1, 0, 2)); //合併1~2列及A~C欄儲存格
             sheet.GetRow(0).CreateCell(0).SetCellValue("出貨日期範圍");
             sheet.GetRow(0).CreateCell(2).SetCellValue("至");
             sheet.GetRow(0).CreateCell(5).SetCellValue("司機");
             sheet.GetRow(0).CreateCell(6).SetCellValue("幣別");
             sheet.GetRow(0).CreateCell(7).SetCellValue("客戶");
             sheet.GetRow(0).CreateCell(9).SetCellValue("至");
-            //sheet.GetRow(0).CreateCell(6).SetCellValue("電話二");
-            //sheet.GetRow(0).CreateCell(7).SetCellValue("通訊地址一");
-            //sheet.GetRow(0).CreateCell(8).SetCellValue("倉庫地址");
-            //sheet.CreateRow(2).CreateCell(0).SetCellValue("學生編號");
-            //sheet.GetRow(2).CreateCell(1).SetCellValue("學生姓名");
-            //sheet.GetRow(2).CreateCell(2).SetCellValue("就讀科系");
-            //sheet.GetRow(0).GetCell(0).CellStyle = headerStyle; //套用樣式
-
-            //填入資料
-            int rowIndex = 1;
-            //for (int row = 0; row < out10Data.Count(); row++)
-            //{
-            //    sheet.CreateRow(rowIndex).CreateCell(0).SetCellValue(vendorListData[row].VendorNo);
-            //    sheet.GetRow(rowIndex).CreateCell(1).SetCellValue(vendorListData[row].Vename);
-            //    sheet.GetRow(rowIndex).CreateCell(2).SetCellValue(vendorListData[row].Uniform);
-            //    sheet.GetRow(rowIndex).CreateCell(3).SetCellValue(vendorListData[row].Fax);
-            //    sheet.GetRow(rowIndex).CreateCell(4).SetCellValue(vendorListData[row].Boss);
-            //    sheet.GetRow(rowIndex).CreateCell(5).SetCellValue(vendorListData[row].Tel1);
-            //    sheet.GetRow(rowIndex).CreateCell(6).SetCellValue(vendorListData[row].Tel2);
-            //    sheet.GetRow(rowIndex).CreateCell(7).SetCellValue(vendorListData[row].Invoaddr);
-            //    sheet.GetRow(rowIndex).CreateCell(8).SetCellValue(vendorListData[row].Factaddr);
-
-            //    rowIndex++;
-            //}
 
             var excelDatas = new MemoryStream();
             hssfworkbook.Write(excelDatas);
@@ -1834,47 +1771,5 @@ namespace ERP6.Controllers
         }
 
         #endregion 其他
-
-
-        //// 調整正式站未收金額資料
-        //public void debugNotGet()
-        //{
-        //    int start = 387;
-
-        //    var outList = _context.Out10.Where(x => x.OutNo.StartsWith("2023045")).ToList();
-
-        //    foreach(var outlist in outList){
-        //        var outNumber = outlist.OutNo.Replace("2023045", "");
-        //        if(Convert.ToInt32(outNumber) >= start)
-        //        {
-        //            // 金額總計
-        //            var total = outlist.Total ?? 0;
-
-        //            // -現金折扣
-        //            var cstDis = _context.Cstm10.Find(outlist.CoNo).Discount;
-        //            var disSum = (total * cstDis) / 100;
-        //            total  = total - Convert.ToDouble(disSum);
-
-        //            // -折讓金額
-        //            var subTot = outlist.SubTot ?? 0;
-        //            total -= subTot;
-
-        //            // -已收
-        //            var yesGet = outlist.YesGet ?? 0;
-        //            total -= yesGet;
-
-        //            // =未收金額
-        //            var notGet = total ;
-
-        //            // 儲存
-        //            var outData = _context.Out10.Find(outlist.OutNo);
-        //            outData.NotGet = notGet;
-        //            //outData.Discount = cstDis;
-                    
-        //            _context.SaveChanges();
-        //        }                
-        //    }
-
-        //}
     }
 }

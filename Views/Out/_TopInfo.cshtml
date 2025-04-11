@@ -2,52 +2,79 @@
 
 <div class="top-wrap">
     <div></div>
-    <h2>弘隆食品有限公司</h2>
+    <div class="title-container">
+        <h2>弘隆食品有限公司</h2>
+        @if (Model.ReportType == "1")
+        {
+            <div class="report-type">［出貨單］</div>
+        }
+        else
+        {
+            <div class="report-type">［出貨退回單］</div>
+        }
+    </div>
     <div>
-        <p>地址：苗栗縣竹南鎮中美里10鄰52-18號</p>
+        <p style="white-space: nowrap;">地址：苗栗縣竹南鎮中美里10鄰52-18號</p>
         <p class="tel">電話：<span>(037)461-779</span></p>
     </div>
 </div>
 
 <div class="info-wrap">
-    <ul>
-        <li>No.@Model.OrderNo</li>
-        <li>寶號名稱：@Model.CustomerName</li>
-        <li>寶號地址：@Model.CustomerAddress</li>
-    </ul>
-    <ul>
-        <li>客戶編號: @Model.CustomerCode</li>
-        <li>送貨次序：@Model.DeliverySequence</li>
-        <li><span>電話：</span>@Model.CustomerPhone</li>
-    </ul>
-    <ul>
-        @if (Model.ReportType == "1")
-        {
-            <li class="report-type">［出貨單］</li>
-        }
-        else
-        {
-            <li class="report-type">［出貨退回單］</li>
-        }
+    <div class="info-column">
+        <div>No.@Model.OrderNo</div>
+        <div>寶號名稱：@Model.CustomerName</div>
+        <div>寶號地址：@Model.CustomerAddress</div>
+    </div>
 
-        <li>統一編號：@Model.TaxId</li>
-        <li><span>傳真：</span>@Model.CustomerFax</li>
-    </ul>
-    <ul>
-        <li></li>
-        <li>業務員：@Model.SalesPerson</li>
-        <li style="padding-left: 0.3cm;">地區：@Model.Region</li>
-    </ul>
-    <ul>
-        <li></li>
-        <li>日期：@Model.OrderDate</li>
-        <li>頁數：@Model.CurrentPage/@Model.TotalPages</li>
-    </ul>
+    <div class="info-column">
+        <div>客戶編號: @Model.CustomerCode</div>
+        <div>送貨次序：@Model.DeliverySequence</div>
+        <div><span>電話：</span>@Model.CustomerPhone</div>
+    </div>
+
+    <div class="info-column">
+        <div>地區：@Model.Region</div>
+        <div>統一編號：@Model.TaxId</div>
+        <div><span>傳真：</span>@Model.CustomerFax</div>
+    </div>
+
+    <div class="info-column">
+        <div>&nbsp;</div>
+        <div>日期：@Model.OrderDate</div>
+        <div>頁數：@Model.CurrentPage/@Model.TotalPages</div>
+    </div>
 </div>
 
 <style>
-    .report-type{
-        font-size:0.35cm;
-        font-weight:bold;
+    .report-type {
+        font-size: 0.35cm;
+        font-weight: bold;
+        text-align: center;
+        margin-top: -0.2cm;
+    }
+    .info-column {
+        display: grid;
+        grid-gap: 0.1cm;
+    }
+    .info-column > div {
+        height: 0.4cm;
+        line-height: 0.4cm;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .title-container {
+        flex: 0 1 46%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .title-container h2 {
+        text-align: center;
+        line-height: 1;
+        font-size: 0.6cm;
+        letter-spacing: .1cm;
+        margin: 0;
+        margin-bottom: 0.15cm;
     }
 </style>

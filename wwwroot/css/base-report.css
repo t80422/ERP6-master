@@ -20,126 +20,77 @@ body {
     height: 1.2cm;
 }
 
-    .top-wrap h2 {
-        flex: 0 1 46%;
-        text-align: center;
-        line-height: 1;
-        font-size: 0.6cm;
-        letter-spacing: .1cm;
-        margin: 0;
-    }
-
-    .top-wrap > div {
-        flex: 1;
-    }
-
-        .top-wrap > div p {
-            line-height: 1.2;
-            margin: 0;
-        }
-
-.info-wrap {
-    display: flex;
+.top-wrap > div {
+    flex: 1;
 }
 
-    .info-wrap ul {
-        margin: 0;
-        padding: 0;
-    }
+.top-wrap > div p {
+    line-height: 1.2;
+    margin: 0;
+}
 
-        .info-wrap ul:nth-child(1) {
-            flex: 0 1 30%;
-        }
-
-        .info-wrap ul:nth-child(2) {
-            flex: 0 1 20%;
-        }
-
-        .info-wrap ul:nth-child(3) {
-            flex: 0 1 20%;
-        }
-
-        .info-wrap ul:nth-child(4) {
-            flex: 0 1 20%;
-        }
-
-        .info-wrap ul:nth-child(5) {
-            flex: 0 1 20%;
-        }
-
-    .info-wrap li {
-        height: 0.4cm;
-        line-height: 0.4cm;
-        list-style-type: none;
-    }
-
-        .info-wrap li span {
-            padding-left: 0.6cm;
-        }
+.info-wrap {
+    display: grid;
+    grid-template-columns: 45% 20% 20% 15%;
+    grid-gap: 0.1cm;
+}
 
 .form-table {
     display: flex;
     height: 9cm;
-    padding-top: 0.5cm;
+    padding-top: 0.1cm;
 }
 
-    .form-table .table {
-        flex: 1;
-/*        border: #000 solid 1px;*/
-    }
+.form-table .table {
+    flex: 1;
+}
 
-        .form-table .table table {
-            border-collapse: collapse;
-            border-spacing: 0;
-            width: 100%;
-        }
+.form-table .table table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    width: 100%;
+}
 
-        .form-table .table td,
-        .form-table .table th {
-            text-align: center;
-            font-size: 0.35cm;
-        }
+.form-table .table td,
+.form-table .table th {
+    text-align: center;
+    font-size: 0.37cm;
+}
 
-        .form-table .table td {
-            line-height: 0.38cm;
-        }
+.form-table .table td {
+    line-height: 0.51cm;
+}
 
-        .form-table .table th {
-            line-height: 0.55cm;
-            border-bottom: 1px solid #000;
-        }
+.form-table .table th {
+    line-height: 0.55cm;
+    border-bottom: 1px solid #000;
+}
 
-        .form-table .table td:nth-child(1) {
-            text-align: left;
-            padding-left: 0.2cm;
-            width: 6%
-        }
+.form-table .table td:nth-child(1),
+.form-table .table td:nth-child(2) {
+    text-align: left;
+}
 
-        .form-table .table td:nth-child(2) {
-            text-align: left;
-            padding-left: 0.2cm;
-            width:30%;
-        }
+.form-table .text p {
+    width: 0.3cm;
+    line-height: 1;
+    margin: 0;
+}
 
-    .form-table .text p {
-        width: 0.3cm;
-        line-height: 1;
-        margin: 0;
-    }
+.bottom-wrap {
+    border-top: 1px solid #000;
+    margin-top: 0.2cm;
+    margin-left: -0.5cm;
+    margin-right: -1cm;
+    padding: 0.2cm 1cm 0 0.5cm;
+}
 
 .bottom-wrap .flex {
     display: flex;
 }
 
-.bottom-wrap .item:nth-child(1) {
-    flex: 0 1 25%;
-}
-
-.bottom-wrap .item:nth-child(2) {
-    flex: 0 1 25%;
-}
-
-.bottom-wrap .item:nth-child(3) {
+.bottom-wrap .item {
     flex: 0 1 25%;
 }
 
@@ -152,9 +103,9 @@ body {
     vertical-align: middle;
 }
 
-    .bottom-wrap .item > div:nth-child(2) {
-        margin-left: 0.1cm;
-    }
+.bottom-wrap .item > div:nth-child(2) {
+    margin-left: 0.1cm;
+}
 
 @page {
     size: 22cm 13.91cm;

@@ -32,8 +32,16 @@
             <div></div>
         </div>
         <div class="item">
-            <div>合計金額：</div>
-            <div>@Model.TotalAmount.ToString("N1")</div>
+            @if (Model.CurrentPage == Model.TotalPages)
+            {
+                <div>合計金額：</div>
+                <div>@Model.TotalAmount.ToString("N1")</div>
+            }
+            else
+            {
+                <div>&nbsp;</div>
+                <div>&nbsp;</div>
+            }
         </div>
     </div>
 </div>

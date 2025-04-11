@@ -14,7 +14,6 @@ namespace ERP6.ViewModels.Out
         public string CustomerPhone { get; set; }
         public string TaxId { get; set; }
         public string CustomerFax { get; set; }
-        public string SalesPerson { get; set; }
         public string OrderDate { get; set; }
         public int CurrentPage { get; set; } = 1;
         public int TotalPages
@@ -48,7 +47,7 @@ namespace ERP6.ViewModels.Out
         public double TotalAmount { get; set; }
 
         // 分頁
-        public const int ItemsPerPage = 18;
+        public const int ItemsPerPage = 15;
 
         public List<ShippingReportItemViewModel> GetCurrentPageItems()
         {

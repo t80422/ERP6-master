@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace ERP6.ViewModels.Out
 {
     public class BatchPrintVM
     {
-        public string CusId { get; set; }
+        public string StartCusId { get; set; }
+        public string EndCusId { get; set; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public string StartOrderNo { get; set; }
@@ -15,9 +13,9 @@ namespace ERP6.ViewModels.Out
         public bool IsTaxIncluded { get; set; } = true;
         public bool IsTaxExcluded { get; set; } = true;
         public string FormType { get; set; } = "1";
-        public List<SalespersonCheckboxVM> Salespersons { get; set; }
+        public List<AreaCheckboxVM> Areas { get; set; }
 
-        public class SalespersonCheckboxVM
+        public class AreaCheckboxVM
         {
             public string Id { get; set; }
             public string Name { get; set; }

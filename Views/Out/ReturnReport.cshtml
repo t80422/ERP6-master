@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>出貨退回單</title>
-    <link rel="stylesheet" href="~/css/shipping-return-report.css" />
+    <link rel="stylesheet" href="~/css/base-report.css" />
 </head>
 <body>
     @foreach (var report in Model.ReportItems)
@@ -24,6 +24,20 @@
                     <div class="form-table">
                         <div class="table">
                             <table>
+                                <colgroup>
+                                    <col style="width: 15%"> <!-- 貨品代號 -->
+                                    <col style="width: 30%"> <!-- 產品名稱 -->
+                                    <col style="width: 4%"> <!-- 破包 -->
+                                    <col style="width: 4%"> <!-- 過期 -->
+                                    <col style="width: 4%"> <!-- 良品 -->
+                                    <col style="width: 4%"> <!-- 經銷 -->
+                                    <col style="width: 4%"> <!-- 單位 -->
+                                    <col style="width: 7%"> <!-- 單價 -->
+                                    <col style="width: 5%"> <!-- 折扣 -->
+                                    <col style="width: 8%"> <!-- 金額 -->
+                                    <col style="width: 5%"> <!-- 稅 -->
+                                    <col style="width: 10%"> <!-- 備註 -->
+                                </colgroup>
                                 <tr>
                                     <th>貨品代號</th>
                                     <th>產品名稱 ( 規格 )</th>
@@ -49,9 +63,9 @@
                                         <td>@item.GoodQty</td>
                                         <td>@item.DealerQty</td>
                                         <td>@item.Unit</td>
-                                        <td>@item.UnitPrice.ToString("N2")</td>
+                                        <td style="text-align: right;">@item.UnitPrice.ToString("N2")</td>
                                         <td>@item.Discount</td>
-                                        <td>@item.Amount.ToString("N2")</td>
+                                        <td style="text-align: right;">@item.Amount.ToString("N2")</td>
                                         <td>@item.Tax</td>
                                         <td>@item.Remarks</td>
                                     </tr>

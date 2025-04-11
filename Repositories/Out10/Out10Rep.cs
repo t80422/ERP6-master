@@ -41,7 +41,15 @@ namespace ERP6.Repositories.Out10
                 if (!string.IsNullOrEmpty(filter.EndDate))
                     query = query.Where(x => string.Compare(x.OutDate, endDate) <= 0);
 
-                if (string.IsNullOrEmpty(filter.CusId))
+                //客戶範圍查詢
+                if (!string.IsNullOrEmpty(filter.StartCusId))
+                    query = query.Where(x => string.Compare(x.CoNo, filter.StartCusId) >= 0);
+
+                if (!string.IsNullOrEmpty(filter.EndCusId))
+                    query = query.Where(x => string.Compare(x.CoNo, filter.EndCusId) <= 0);
+
+                //如果沒有指定客戶範圍，則套用其他過濾條件
+                if (string.IsNullOrEmpty(filter.StartCusId) && string.IsNullOrEmpty(filter.EndCusId))
                 {
                     //過濾訂單編號
                     if (!string.IsNullOrEmpty(filter.StartOrderNo))
@@ -62,24 +70,21 @@ namespace ERP6.Repositories.Out10
                                      .Select(x => x.Out10);
 
                     //過濾區域
-                    if (filter.Salespersons != null)
+                    if (filter.Areas != null)
                     {
-                        var selectedSalesId = filter.Salespersons.Where(x => x.IsChecked).Select(x => x.Id);
+                        var selectedAreaIds = filter.Areas.Where(x => x.IsChecked).Select(x => x.Id);
 
-                        query = query.Join(_context.Pepo10, o => o.PeNo, p => p.PeNo, (o, p) => new { o, p })
-                                     .Where(x => selectedSalesId.Contains(x.p.PeNo))
+                        query = query.Join(_context.Cstm10, o => o.CoNo, c => c.CoNo, (o, c) => new { o, c })
+                                     .Where(x => selectedAreaIds.Contains(x.c.AreaNo))
                                      .Select(x => x.o);
-
-                        query = query.OrderBy(x => x.PeNo).ThenBy(x => x.OutNo);
                     }
-                }
-                else
-                {
-                    query = query.Where(x => x.CoNo == filter.CusId);
                 }
 
                 //判斷表單種類
                 query = query.Where(x => x.OutType == filter.FormType);
+
+                //排序
+                query = query.OrderBy(x => x.OutDate).ThenBy(x => x.PeNo);
 
                 return await query.Select(x => x.OutNo).ToListAsync();
             }

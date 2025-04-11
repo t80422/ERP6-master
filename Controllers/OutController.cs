@@ -243,15 +243,16 @@ namespace ERP6.Controllers
             return View(vm);
         }
 
+        // 批次列印
         public IActionResult BatchPrintSettings()
         {
             var vm = new BatchPrintVM()
             {
-                Salespersons = _context.Pepo10.Where(x => x.IsSales == true)
-                    .Select(x => new BatchPrintVM.SalespersonCheckboxVM()
+                Areas = _context.STO_AREA
+                    .Select(x => new BatchPrintVM.AreaCheckboxVM()
                     {
-                        Id = x.PeNo,
-                        Name = x.Name,
+                        Id = x.AREA_NAME,
+                        Name = x.AREA_NAME,
                         IsChecked = true
                     }).ToList()
             };
@@ -768,14 +769,9 @@ namespace ERP6.Controllers
 
             if (OUT20DATA != null && OUT20DATA.Count() > 0)
             {
-                // 重複資料下方出現錯誤( error : database operation expected to affect 1 row(s) but actually affected 0 row(s) )
-                // 暫定用上方方法
                 var sqlstr = "DELETE FROM OUT20 WHERE OUT_NO ='" + OutNo + "'";
-                await _context.Database.ExecuteSqlCommandAsync(sqlstr);
+                await _context.Database.ExecuteSqlRawAsync(sqlstr);
                 await _context.SaveChangesAsync();
-
-                //_context.Out20.RemoveRange(OUT20DATA);
-                //await _context.SaveChangesAsync();
             }
 
             _context.Out10.Remove(OUTData);

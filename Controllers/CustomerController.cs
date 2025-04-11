@@ -33,20 +33,36 @@ namespace ERP6.Controllers
         /// 首頁
         /// </summary>
         /// <returns></returns>
-        public async Task<IActionResult> Index(CustomerVM vm,bool isEdit=false)
+        public async Task<IActionResult> Index(CustomerVM vm, bool isEdit = false, string CoNo = null, bool Back = false, bool IsSearch = false)
         {
-            if (!isEdit)
+            // 初始化視圖模型
+            vm.Cstm10 ??= new Cstm10();
+            
+            // 從其他頁面跳轉的處理
+            if (!string.IsNullOrEmpty(CoNo) && Back && IsSearch)
             {
-                TempData["SearchCriteria"] = JsonConvert.SerializeObject(vm.Cstm10);
+                vm.Cstm10.CoNo = CoNo;
+                // 直接執行搜尋，不需要從 TempData 恢復
+                vm.CusList = await _service.SearchAsync(vm.Cstm10);
             }
             else
             {
-                var savedCriteria = TempData["SearchCriteria"] as string;
-
-                if (!string.IsNullOrEmpty(savedCriteria))
-                    vm.Cstm10 = JsonConvert.DeserializeObject<Cstm10>(savedCriteria);
+                // 一般搜尋流程
+                if (isEdit)
+                {
+                    // 從 TempData 恢復搜尋條件
+                    if (TempData["SearchCriteria"] is string savedCriteria && !string.IsNullOrEmpty(savedCriteria))
+                        vm.Cstm10 = JsonConvert.DeserializeObject<Cstm10>(savedCriteria);
+                }
+                else
+                {
+                    // 保存搜尋條件
+                    TempData["SearchCriteria"] = JsonConvert.SerializeObject(vm.Cstm10);
+                }
+                
+                // 執行搜尋
+                vm.CusList = await _service.SearchAsync(vm.Cstm10);
             }
-            vm.CusList = await _service.SearchAsync(vm.Cstm10);
 
             await PrepareVM(vm);
             vm.IsAddOrEditMode = false;
@@ -323,132 +339,10 @@ namespace ERP6.Controllers
         /// <param name="vendorNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public async Task<IActionResult> Export(CustomerExportVM vm)
+        public IActionResult Export(CustomerExportVM vm)
         {
-            //var vendorListData = await _context.Vendor10.Select(x => new VendorList
-            //{
-            //    VendorNo = x.VendorNo,
-            //    Vename = x.Vename,
-            //    Uniform = x.Uniform,
-            //    Fax = x.Fax,
-            //    Boss = x.Boss,
-            //    Sales = x.Sales,
-            //    Tel1 = x.Tel1,
-            //    Tel2 = x.Tel2,
-            //    Invoaddr = x.Invoaddr,
-            //    Factaddr = x.Factaddr,
-            //}).ToListAsync();
-
-            ////第一筆
-            //var firstData = _context.Vendor10.OrderBy(x => x.VendorNo).First().VendorNo;
-
-            ////最後一筆
-            //var lastData = _context.Vendor10.OrderByDescending(x => x.VendorNo).First().VendorNo;
-
-            //if (vendorListData == null)
-            //{
-            //    return View(new VendorExportViewModel());
-            //}
-
-            //if (string.IsNullOrEmpty(vm.StartVendorNo) && string.IsNullOrEmpty(vm.EndVendorNo))
-            //{
-            //    vendorListData = await vendorListData
-            //        .Where(x => x.VendorNo.CompareTo(firstData) >= 0 && x.VendorNo.CompareTo(lastData) <= 0).ToListAsync();
-            //}
-            //else if (string.IsNullOrEmpty(vm.StartVendorNo))
-            //{
-            //    vendorListData = await vendorListData
-            //        .Where(x => x.VendorNo.CompareTo(firstData) >= 0 && x.VendorNo.CompareTo(vm.EndVendorNo) <= 0).ToListAsync();
-            //}
-            //else if (string.IsNullOrEmpty(vm.EndVendorNo))
-            //{
-            //    vendorListData = await vendorListData
-            //        .Where(x => x.VendorNo.CompareTo(vm.StartVendorNo) >= 0 && x.VendorNo.CompareTo(lastData) <= 0).ToListAsync();
-            //}
-            //else
-            //{
-            //    vendorListData = await vendorListData
-            //        .Where(x => x.VendorNo.CompareTo(vm.StartVendorNo) >= 0 && x.VendorNo.CompareTo(vm.EndVendorNo) <= 0).ToListAsync();
-            //}
-
-            //vm.vendorList = vendorListData;
-
-            ////建立Excel
-            //HSSFWorkbook hssfworkbook = new HSSFWorkbook(); //建立活頁簿
-            //ISheet sheet = hssfworkbook.CreateSheet("sheet"); //建立sheet
-
-            ////新增標題列
-            //sheet.CreateRow(0); //需先用CreateRow建立,才可通过GetRow取得該欄位
-            //sheet.GetRow(0).CreateCell(0).SetCellValue("廠商編號");
-            //sheet.GetRow(0).CreateCell(1).SetCellValue("廠商簡稱");
-            //sheet.GetRow(0).CreateCell(2).SetCellValue("統一編號");
-            //sheet.GetRow(0).CreateCell(3).SetCellValue("傳真");
-            //sheet.GetRow(0).CreateCell(4).SetCellValue("負責人");
-            //sheet.GetRow(0).CreateCell(5).SetCellValue("電話一");
-            //sheet.GetRow(0).CreateCell(6).SetCellValue("電話二");
-            //sheet.GetRow(0).CreateCell(7).SetCellValue("通訊地址一");
-            //sheet.GetRow(0).CreateCell(8).SetCellValue("倉庫地址");
-
-            ////填入資料
-            //int rowIndex = 1;
-            //for (int row = 0; row < vendorListData.Count(); row++)
-            //{
-            //    sheet.CreateRow(rowIndex).CreateCell(0).SetCellValue(vendorListData[row].VendorNo);
-            //    sheet.GetRow(rowIndex).CreateCell(1).SetCellValue(vendorListData[row].Vename);
-            //    sheet.GetRow(rowIndex).CreateCell(2).SetCellValue(vendorListData[row].Uniform);
-            //    sheet.GetRow(rowIndex).CreateCell(3).SetCellValue(vendorListData[row].Fax);
-            //    sheet.GetRow(rowIndex).CreateCell(4).SetCellValue(vendorListData[row].Boss);
-            //    sheet.GetRow(rowIndex).CreateCell(5).SetCellValue(vendorListData[row].Tel1);
-            //    sheet.GetRow(rowIndex).CreateCell(6).SetCellValue(vendorListData[row].Tel2);
-            //    sheet.GetRow(rowIndex).CreateCell(7).SetCellValue(vendorListData[row].Invoaddr);
-            //    sheet.GetRow(rowIndex).CreateCell(8).SetCellValue(vendorListData[row].Factaddr);
-
-            //    rowIndex++;
-            //}
-
-            //var excelDatas = new MemoryStream();
-            //hssfworkbook.Write(excelDatas);
-
-            //return File(excelDatas.ToArray(), "application/vnd.ms-excel", string.Format($"廠商通訊錄.xls"));
             return View();
         }
-
-        //[HttpPost]
-        //public async Task<string> ChangeCoNo(string CoNo, string NewCoNo)
-        //{
-        //    if (!String.IsNullOrEmpty(CoNo) && !String.IsNullOrEmpty(NewCoNo))
-        //    {
-        //        var NewCustomer = await _context.Cstm10.Where(x => x.CoNo == NewCoNo).AnyAsync();
-
-        //        if (NewCustomer) { return "客戶編號已存在、請重新輸入"; }
-
-        //        var Customer = await _context.Cstm10.FindAsync(CoNo);
-
-        //        if (Customer == null) { return "找無資料"; }
-
-        //        try
-        //        {
-        //            Customer.CoNo = NewCoNo;
-
-        //            _context.Cstm10.Add(Customer);
-        //            await _context.SaveChangesAsync();
-
-        //            Customer = await _context.Cstm10.FindAsync(CoNo);
-
-        //            _context.Cstm10.Remove(Customer);
-        //            await _context.SaveChangesAsync();
-
-
-        //            return "success";
-        //        }
-        //        catch (Exception)
-        //        {
-        //            return "發生錯誤";
-        //        }
-        //    }
-
-        //    return "資料不足";
-        //}
 
         public async Task<IActionResult> Area(string AreaNo)
         {
