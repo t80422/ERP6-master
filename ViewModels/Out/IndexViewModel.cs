@@ -43,22 +43,9 @@ namespace ERP6.ViewModels.Out
         /// <summary>
         /// 結帳日期選單
         /// </summary>
-        public List<SelectListItem> DlienList { get; set; }
+        public SelectList DlienList { get; set; }
 
         public SelectList SalesList { get; set; }
-
-        public IndexViewModel()
-        {
-            DlienList = new List<SelectListItem>()
-            {
-                new SelectListItem{Text="15",Value="15"},
-                new SelectListItem { Text = "20", Value = "20" },
-                new SelectListItem { Text = "25", Value = "25" },
-                new SelectListItem { Text = "月底", Value = "月底" },
-                new SelectListItem { Text = "21", Value = "21" },
-                new SelectListItem { Text = "31", Value = "31" }
-            };
-        }
     }
 
     public class Out10List

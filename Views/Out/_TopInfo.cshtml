@@ -1,7 +1,11 @@
 ﻿@model ERP6.ViewModels.Out.ShippingReportVM
 
 <div class="top-wrap">
-    <div></div>
+    <div>
+        <div>No.@Model.OrderNo</div>
+        <div>送貨次序：@Model.DeliverySequence</div>
+    </div>
+
     <div class="title-container">
         <h2>弘隆食品有限公司</h2>
         @if (Model.ReportType == "1")
@@ -13,6 +17,7 @@
             <div class="report-type">［出貨退回單］</div>
         }
     </div>
+
     <div>
         <p style="white-space: nowrap;">地址：苗栗縣竹南鎮中美里10鄰52-18號</p>
         <p class="tel">電話：<span>(037)461-779</span></p>
@@ -21,25 +26,26 @@
 
 <div class="info-wrap">
     <div class="info-column">
-        <div>No.@Model.OrderNo</div>
         <div>寶號名稱：@Model.CustomerName</div>
-        <div>寶號地址：@Model.CustomerAddress</div>
+        <div class="address-span">寶號地址：@Model.CustomerAddress</div>
     </div>
 
     <div class="info-column">
         <div>客戶編號: @Model.CustomerCode</div>
-        <div>送貨次序：@Model.DeliverySequence</div>
-        <div><span>電話：</span>@Model.CustomerPhone</div>
+        <div style="visibility: hidden;"></div>
     </div>
 
     <div class="info-column">
         <div>地區：@Model.Region</div>
+        <div><span>電話：</span>@Model.CustomerPhone</div>
+    </div>
+
+    <div class="info-column">
         <div>統一編號：@Model.TaxId</div>
         <div><span>傳真：</span>@Model.CustomerFax</div>
     </div>
 
     <div class="info-column">
-        <div>&nbsp;</div>
         <div>日期：@Model.OrderDate</div>
         <div>頁數：@Model.CurrentPage/@Model.TotalPages</div>
     </div>
@@ -52,29 +58,39 @@
         text-align: center;
         margin-top: -0.2cm;
     }
+
     .info-column {
         display: grid;
         grid-gap: 0.1cm;
     }
-    .info-column > div {
-        height: 0.4cm;
-        line-height: 0.4cm;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+
+        .info-column > div {
+            height: 0.4cm;
+            line-height: 0.4cm;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
     .title-container {
         flex: 0 1 46%;
         display: flex;
         flex-direction: column;
         align-items: center;
     }
-    .title-container h2 {
-        text-align: center;
-        line-height: 1;
-        font-size: 0.6cm;
-        letter-spacing: .1cm;
-        margin: 0;
-        margin-bottom: 0.15cm;
+
+        .title-container h2 {
+            text-align: center;
+            line-height: 1;
+            font-size: 0.6cm;
+            letter-spacing: .1cm;
+            margin: 0;
+            margin-bottom: 0.15cm;
+        }
+
+    .address-span {
+        grid-column: 1;
+        width: calc(150%); /* 讓寬度是原來的兩倍 */
+        z-index: 1;
     }
 </style>

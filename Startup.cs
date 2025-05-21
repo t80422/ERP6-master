@@ -5,6 +5,7 @@ using ERP6.Repositories.Out10;
 using ERP6.Repositories.Out20;
 using ERP6.Repositories.Phase20;
 using ERP6.Repositories.Stock10;
+using ERP6.Repositories.USERS;
 using ERP6.Services;
 using ERP6.Services.Out;
 using Microsoft.AspNetCore.Builder;
@@ -88,6 +89,7 @@ namespace ERP6
             services.AddScoped<IPepo10Rep, PePo10Rep>();
             services.AddScoped<IAreaRep, AreaRep>();
             services.AddScoped<IPriceTypeRep, PriceTypeRep>();
+            services.AddScoped<IUserRep, UsersRep>();
 
             // µù¥U Service
             services.AddScoped<IOut3040Service, Out3040Service>();

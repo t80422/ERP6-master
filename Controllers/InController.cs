@@ -8,8 +8,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using NPOI.HSSF.Record.Chart;
-using NPOI.OpenXmlFormats.Dml;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -723,7 +721,7 @@ namespace ERP6.Controllers
         {
             try
             {
-                return Json(new { success = true, data =await _in20Rep.GetVendorLastProductInfo(productId, vendorId) });
+                return Json(new { success = true, data = await _in20Rep.GetVendorLastProductInfo(productId, vendorId) });
             }
             catch (Exception e)
             {

@@ -1,34 +1,39 @@
 ﻿using ERP6.Models;
+using ERP6.Repositories.Phase20;
 using ERP6.Services.Out;
 using ERP6.ViewModels.Out;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using NPOI.OpenXmlFormats.Dml;
-using NPOI.SS.Util;
+using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using X.PagedList;
 
 namespace ERP6.Controllers
 {
-    /// <summary>
-    /// C209_出貨單資料建檔
-    /// </summary>
+    // C209_出貨單資料建檔
     public class OutController : Controller
     {
         private readonly EEPEF01Context _context;
         private readonly AjaxsController _ajax;
         private readonly IOutService _servive;
+        private readonly IPhase20Rep _phase20Rep;
+        private readonly IWebHostEnvironment _webHostEnv;
 
-        public OutController(EEPEF01Context context, AjaxsController ajax, IOutService outService)
+        public OutController(EEPEF01Context context, AjaxsController ajax, IOutService outService, IWebHostEnvironment webHostEnv, IPhase20Rep phase20Rep)
         {
             _context = context;
             _ajax = ajax;
             _servive = outService;
+            _webHostEnv = webHostEnv;
+            _phase20Rep = phase20Rep;
         }
 
         // 列表
@@ -240,6 +245,9 @@ namespace ERP6.Controllers
                 vm.TodayReturnNum_End = todayReturn.Last().OutNo;
             }
 
+            // 填充結帳日期下拉選單
+            vm.DlienList = await _phase20Rep.GetCheckoutDateDropListAsync();
+
             return View(vm);
         }
 
@@ -380,18 +388,7 @@ namespace ERP6.Controllers
             };
             ViewBag.OutTypeList = new SelectList(outTypeList, "Value", "Text", string.Empty);
 
-            var dlienList = new List<SelectListItem>()
-                {
-                   new SelectListItem {Text="請選擇", Value="" },
-                   new SelectListItem {Text="15", Value="15" },
-                   new SelectListItem {Text="20", Value="20" },
-                   new SelectListItem {Text="25", Value="25" },
-                   new SelectListItem {Text="月底", Value="月底" },
-                   new SelectListItem {Text="21", Value="21" },
-                   new SelectListItem {Text="31", Value="31" },
-                };
-
-            ViewBag.DlienList = new SelectList(dlienList, "Value", "Text", string.Empty);
+            ViewBag.DlienList = await _phase20Rep.GetCheckoutDateDropListAsync();
 
             ViewBag.phaseList = await _context.STOCK_TYPE.Where(x => x.TYPE_ISOPEN == true).OrderBy(x => x.TYPE_ORDER).Select(x => new Phase20List
             {
@@ -550,18 +547,7 @@ namespace ERP6.Controllers
             };
             ViewBag.OutTypeList = new SelectList(outTypeList, "Value", "Text", "");
 
-            var dlienList = new List<SelectListItem>()
-                {
-                   new SelectListItem {Text="請選擇", Value="" },
-                   new SelectListItem {Text="15", Value="15" },
-                   new SelectListItem {Text="20", Value="20" },
-                   new SelectListItem {Text="25", Value="25" },
-                   new SelectListItem {Text="月底", Value="月底" },
-                   new SelectListItem {Text="21", Value="21" },
-                   new SelectListItem {Text="31", Value="31" },
-                };
-
-            ViewBag.DlienList = new SelectList(dlienList, "Value", "Text", string.Empty);
+            ViewBag.DlienList = await _phase20Rep.GetCheckoutDateDropListAsync();
 
             ViewBag.phaseList = await _context.STOCK_TYPE.Where(x => x.TYPE_ISOPEN == true).OrderBy(x => x.TYPE_ORDER).Select(x => new Phase20List
             {
@@ -945,6 +931,99 @@ namespace ERP6.Controllers
             catch
             {
                 return RedirectToAction("BatchPrintSettings");
+            }
+        }
+
+        public async Task<IActionResult> Export(string outNo)
+        {
+            try
+            {
+                var filter = new BatchPrintVM()
+                {
+                    StartOrderNo = outNo,
+                    EndOrderNo = outNo,
+                };
+
+                var orders = await _servive.GetBatchShippingReportDataAsync(filter);
+                var order = orders.FirstOrDefault();
+
+                var reportPath = Path.Combine(_webHostEnv.WebRootPath, "report", "C209匯出範本檔.xlsx");
+
+                using FileStream fs = new FileStream(reportPath, FileMode.Open);
+
+                IWorkbook workbook = new XSSFWorkbook(fs);
+                ISheet sheet = workbook.GetSheetAt(0);
+
+                // 表頭資訊
+                sheet.GetRow(2).GetCell(0).SetCellValue($"No.{order.OrderNo}");
+                sheet.GetRow(2).GetCell(5).SetCellValue($"客戶編號:{order.CustomerCode}");
+                sheet.GetRow(2).GetCell(8).SetCellValue($"電話:{order.CustomerPhone}");
+                sheet.GetRow(2).GetCell(11).SetCellValue($"地區:{order.Region}");
+                sheet.GetRow(3).GetCell(0).SetCellValue($"寶號名稱:{order.CustomerName}");
+                sheet.GetRow(3).GetCell(5).SetCellValue($"送貨次序:{order.DeliverySequence}");
+                sheet.GetRow(3).GetCell(8).SetCellValue($"統一編號:{order.TaxId}");
+                sheet.GetRow(3).GetCell(11).SetCellValue($"日期:{order.OrderDate}");
+                sheet.GetRow(4).GetCell(0).SetCellValue($"寶號地址:{order.CustomerAddress}");
+                sheet.GetRow(4).GetCell(8).SetCellValue($"傳真:{order.CustomerFax}");
+
+                // 明細
+                for (int i = 0; i < order.Items.Count; i++)
+                {
+                    var row = sheet.GetRow(6 + i) ?? sheet.CreateRow(6 + i);
+                    var item = order.Items[i];
+
+                    row.CreateCell(0).SetCellValue(item.ProductCode); // 貨品代號
+                    row.CreateCell(2).SetCellValue(item.ProductName); // 產品名稱
+                    row.CreateCell(5).SetCellValue(item.Quantity); // 數量
+                    row.CreateCell(6).SetCellValue(item.Unit); // 單位
+                    row.CreateCell(7).SetCellValue(item.UnitPrice); // 單價
+                    row.CreateCell(8).SetCellValue(item.Discount); // 折扣
+                    row.CreateCell(9).SetCellValue(item.Amount); // 金額
+                    row.CreateCell(10).SetCellValue(item.ReferencePrice.Value); // 參考售價
+                    row.CreateCell(11).SetCellValue(item.Tax); // 稅
+                    row.CreateCell(12).SetCellValue(item.Remarks); // 備註
+                }
+
+                // 設定儲存格樣式的框線
+                ICellStyle cellStyle = workbook.CreateCellStyle();
+                cellStyle.BorderTop = BorderStyle.Thin;
+
+                // 表尾資訊
+                var footerStartRowIndex = 6 + order.Items.Count;
+                var footerRow = sheet.CreateRow(footerStartRowIndex);
+
+                // 建立儲存格並套用樣式
+
+                // 為第一行表尾的所有使用到的儲存格套用樣式
+                for (int i = 0; i <= 12; i++) // 假設表格有13列 (0-12)
+                {
+                    var cell = footerRow.GetCell(i) ?? footerRow.CreateCell(i);
+                    cell.CellStyle = cellStyle;
+                }
+
+                // 建立並設定第一行表尾的儲存格
+                footerRow.GetCell(0).SetCellValue($"備註:{order.Remarks}");
+                footerRow.GetCell(2).SetCellValue($"理貨:{order.TallyClerk}");
+                footerRow.GetCell(6).SetCellValue($"合計:{order.TotalAmount}");
+
+                // 第二行表尾
+                footerRow = sheet.CreateRow(footerStartRowIndex + 1);
+
+                footerRow.CreateCell(0).SetCellValue("會計:");
+                footerRow.CreateCell(2).SetCellValue("出貨:");
+                footerRow.CreateCell(4).SetCellValue("客戶簽收:");
+
+                using MemoryStream ms = new MemoryStream();
+                workbook.Write(ms);
+                byte[] fileBytes = ms.ToArray();
+                string fileName = $"{order.OrderNo}_{order.CustomerName}.xlsx";
+
+                return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
+            }
+            catch (Exception)
+            {
+
+                throw;
             }
         }
     }

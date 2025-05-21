@@ -62,7 +62,7 @@
                                         <div class="form-flex f-2">
                                             <div class="form-input">
                                                 <label>結帳日期</label>
-                                                @Html.DropDownListFor(x => x.Dlien, ViewBag.DlienList as IEnumerable<SelectListItem>, new { @class = "form-control" , @disabled = "disabled" })
+                                                @Html.DropDownListFor(x => x.Dlien, ViewBag.DlienList as SelectList, new { @class = "form-control" , @disabled = "disabled"})
                                             </div>
                                         </div>
                                         <div class="form-flex f-2">

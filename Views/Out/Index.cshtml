@@ -717,21 +717,7 @@
 
         // 送出
         $('.tool-btn-confirm').click(function () {
-            $(".popup-wrap.check").addClass("is-active");
-            $(".popup-overlay").addClass("is-active");
-
-            clearCheckClick();
-
-            //取消
-            $('.btn-cancel.small.check').on('click', function () {
-                $(".popup-wrap.check").removeClass("is-active");
-                $(".popup-overlay").removeClass("is-active");
-            });
-
-            //確定
-            $('.btn-submit.small.check').on('click', function () {
-                $('#myForm').submit()
-            });
+            $('#myForm').submit()
         })
 
         // 取消
@@ -903,6 +889,20 @@
             var url='@Url.Action("Print", "Out")'+"?orderNo="+outNo;
 
             window.open(url,'_blank');
+        })
+
+        // 匯出
+        $('.tool-btn-export').on('click',function(){
+            var outNo=$('#OutNo').val()
+
+            if(!outNo){
+                alert("請選擇對象");
+                return;
+            }
+
+            window.location.href='@Url.Action("Export")'+"?outNo="+outNo;
+
+            $('.loading-wrap').hide();
         })
     })
 </script>

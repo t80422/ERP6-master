@@ -18,7 +18,7 @@ namespace ERP6.ViewModels
         /// <summary>
         /// 結帳日選單
         /// </summary>
-        public List<SelectListItem> DlienList { get; set; }
+        public SelectList DlienList { get; set; }
 
         /// <summary>
         /// 稅別選單
@@ -113,16 +113,6 @@ namespace ERP6.ViewModels
                 new SelectListItem{Text="農會",Value="農會"},
                 new SelectListItem{Text="信用合作社",Value="信用合作社"},
                 new SelectListItem{Text="漁會",Value="漁會"},
-            };
-
-            DlienList = new List<SelectListItem>()
-            {
-                new SelectListItem{Text="15",Value="15"},
-                new SelectListItem{Text="20",Value="20"},
-                new SelectListItem{Text="25",Value="25"},
-                new SelectListItem{Text="月底",Value="月底"},
-                new SelectListItem{Text="21",Value="21"},
-                new SelectListItem{Text="31",Value="31"},
             };
 
             TaxTypeList = new List<SelectListItem>()

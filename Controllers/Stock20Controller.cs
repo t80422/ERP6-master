@@ -1,17 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using ERP6.Models;
+using ERP6.ViewModels.Stock20;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using ERP6.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using X.PagedList;
-using NPOI.HSSF.UserModel;
-using NPOI.SS.UserModel;
-using System.IO;
-using ERP6.ViewModels.Stock20;
-using Microsoft.AspNetCore.Http;
 
 namespace ERP6.Controllers
 {
@@ -142,7 +139,7 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -268,7 +265,7 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -321,7 +318,7 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -381,7 +378,7 @@ namespace ERP6.Controllers
                     return NotFound();
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -429,7 +426,7 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
 
                 throw;
@@ -646,7 +643,7 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -677,7 +674,7 @@ namespace ERP6.Controllers
 
                 return Json(data);
             }
-            catch (Exception e)
+            catch (Exception)
             {
 
                 throw;
@@ -828,7 +825,7 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
 
                 throw;
@@ -936,7 +933,7 @@ namespace ERP6.Controllers
                     return NotFound();
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }

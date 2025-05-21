@@ -17,66 +17,66 @@ body {
 
 .top-wrap {
     display: flex;
-    height: 1.2cm;
+    height: 1cm;
 }
 
-.top-wrap > div {
-    flex: 1;
-}
+    .top-wrap > div {
+        flex: 1;
+    }
 
-.top-wrap > div p {
-    line-height: 1.2;
-    margin: 0;
-}
+        .top-wrap > div p {
+            line-height: 1.2;
+            margin: 0;
+        }
 
 .info-wrap {
     display: grid;
-    grid-template-columns: 45% 20% 20% 15%;
+    grid-template-columns: 30% 18% 18% 18% 16%;
     grid-gap: 0.1cm;
 }
 
 .form-table {
     display: flex;
-    height: 9cm;
+    height: 10.5cm;
     padding-top: 0.1cm;
 }
 
-.form-table .table {
-    flex: 1;
-}
+    .form-table .table {
+        flex: 1;
+    }
 
-.form-table .table table {
-    border-collapse: collapse;
-    border-spacing: 0;
-    table-layout: fixed;
-    width: 100%;
-}
+        .form-table .table table {
+            border-collapse: collapse;
+            border-spacing: 0;
+            table-layout: fixed;
+            width: 100%;
+        }
 
-.form-table .table td,
-.form-table .table th {
-    text-align: center;
-    font-size: 0.37cm;
-}
+        .form-table .table td,
+        .form-table .table th {
+            text-align: center;
+            font-size: 0.37cm;
+        }
 
-.form-table .table td {
-    line-height: 0.51cm;
-}
+        .form-table .table td {
+            line-height: 0.62cm;
+        }
 
-.form-table .table th {
-    line-height: 0.55cm;
-    border-bottom: 1px solid #000;
-}
+        .form-table .table th {
+            line-height: 0.55cm;
+            border-bottom: 1px solid #000;
+        }
 
-.form-table .table td:nth-child(1),
-.form-table .table td:nth-child(2) {
-    text-align: left;
-}
+        .form-table .table td:nth-child(1),
+        .form-table .table td:nth-child(2) {
+            text-align: left;
+        }
 
-.form-table .text p {
-    width: 0.3cm;
-    line-height: 1;
-    margin: 0;
-}
+    .form-table .text p {
+        width: 0.3cm;
+        line-height: 1;
+        margin: 0;
+    }
 
 .bottom-wrap {
     border-top: 1px solid #000;
@@ -86,36 +86,36 @@ body {
     padding: 0.2cm 1cm 0 0.5cm;
 }
 
-.bottom-wrap .flex {
-    display: flex;
+    .bottom-wrap .flex {
+        display: flex;
+    }
+
+    .bottom-wrap .item > div {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+.f1{
+    flex:1;
 }
 
-.bottom-wrap .item {
-    flex: 0 1 25%;
+.f2{
+    flex:2;
 }
 
-.bottom-wrap .item:nth-child(4) {
-    flex: 1;
-}
-
-.bottom-wrap .item > div {
-    display: inline-block;
-    vertical-align: middle;
-}
-
-.bottom-wrap .item > div:nth-child(2) {
-    margin-left: 0.1cm;
+.f3{
+    flex:3;
 }
 
 @page {
-    size: 22cm 13.91cm;
+    size: 22cm 13.9cm;
     margin: 0;
     padding: 0;
 }
 
 @media print {
     @page {
-        size: 22cm 13.91cm;
+        size: 22cm 13.9cm;
         margin: 0;
         padding: 0;
     }

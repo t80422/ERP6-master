@@ -63,8 +63,8 @@
 
                         <div class="form-flex f-s">
                             <div class="form-input">
-                                @Html.LabelFor(x => x.Cstm10.Dlien, "結帳日期")
-                                @Html.DropDownListFor(x => x.Cstm10.Dlien, Model.DlienList, "請選擇")
+                                @Html.LabelFor(x => x.Cstm10.Dlien, "結帳日期*")
+                                @Html.DropDownListFor(x => x.Cstm10.Dlien, Model.DlienList, "請選擇", new { @required = "required" })
                             </div>
                         </div>
                     </div>

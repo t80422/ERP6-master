@@ -1,7 +1,5 @@
 ﻿using ERP6.ViewModels.Out;
-using iText.Layout.Element;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using NPOI.HSSF.Record.PivotTable;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -11,6 +9,12 @@ namespace ERP6.Services.Out
     {
         Task<SelectList> GetSalesListAsync();
         Task<ShippingReportVM> GetShippingReportDataAsync(string orderNo);
+
+        /// <summary>
+        /// 取得批次列印資料
+        /// </summary>
+        /// <param name="filter">條件</param>
+        /// <returns></returns>
         Task<List<ShippingReportVM>> GetBatchShippingReportDataAsync(BatchPrintVM filter);
         Task<IndexVM> GetListAsync();
     }

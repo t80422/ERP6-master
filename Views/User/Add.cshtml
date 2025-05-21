@@ -1,0 +1,44 @@
+﻿@{
+    Layout = "~/Views/Shared/STOLayout.cshtml";
+}
+@model ERP6.Models.Users
+
+<div class="container-inner">
+    <!-- top -->
+    <div class="top-wrap">
+        <!-- top-title -->
+        <div class="top-title">
+            <h2>C301_使用者管理_新增</h2>
+        </div>
+        <!-- top-toollist -->
+        <div class="top-toollist">
+            <ul>
+                <li>
+                    <button class="tool-btn-confirm" type="submit" form="form"><span>確認</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-leave"><span>離開</span></button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="container-content">
+        <div class="container-column">
+            <div class="container-col-2">
+                <form id="form" action="Add" method="post">
+                    @Html.AntiForgeryToken()
+                    @await Html.PartialAsync("Form", Model)
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 離開按鈕事件處理
+    $(function() {
+        $(".tool-btn-leave").on("click", function() {
+            window.location.href = "@Url.Action("Index", "User")";
+        });
+    });
+</script>

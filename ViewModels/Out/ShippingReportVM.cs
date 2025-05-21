@@ -1,4 +1,5 @@
-﻿using System;
+﻿using NPOI.HSSF.Record.PivotTable;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -26,13 +27,12 @@ namespace ERP6.ViewModels.Out
                 return (int)Math.Ceiling(Items.Count / (double)ItemsPerPage);
             }
         }
-
-
-        // 送貨相關
         public string DeliverySequence { get; set; }
-        public string Region { get; set; }
 
-        // 明細項目集合
+        /// <summary>
+        /// 地區
+        /// </summary>
+        public string Region { get; set; }
         public List<ShippingReportItemViewModel> Items { get; set; } = new List<ShippingReportItemViewModel>();
 
         // 底部資訊
@@ -43,6 +43,11 @@ namespace ERP6.ViewModels.Out
         /// 理貨員
         /// </summary>
         public string TallyClerk { get; set; }
+
+        /// <summary>
+        /// 打單人員
+        /// </summary>
+        public string OrderPersonnel { get; set; }
 
         public double TotalAmount { get; set; }
 

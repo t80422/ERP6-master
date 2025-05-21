@@ -507,8 +507,8 @@
                                 <button class="filter-del"></button>
                             </li>
                             <li class="filter-label" data-id="c301">
-                                <span>C301_員工資本資料檔(0)</span>
-                                <button class="filter-del"></button>
+                                <span>C301_使用者管理</span>
+                                <button class="filter-del" onclick="window.location.href='@Url.Action("Index","User")'"></button>
                             </li>
                             <li class="filter-label" data-id="c302">
                                 <span>C302_員工薪資設定檔(2</span>
@@ -820,7 +820,7 @@
                     <div class="list" style="background-color: #FCC307;">
                         <ul>
                             <li class="filter-item" data-id="c301">
-                                <a href="">C301_員工資本資料檔(0)</a>
+                                <a href="@Url.Action("Index","User")">C301_使用者管理</a>
                             </li>
                             <li class="filter-item" data-id="c302">
                                 <a href="">C302_員工薪資設定檔(2</a>

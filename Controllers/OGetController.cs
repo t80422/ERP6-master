@@ -1,20 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using ERP6.Models;
+using ERP6.ViewModels.OGet;
+using ERP6.ViewModels.Vendor;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using ERP6.Models;
-using Microsoft.AspNetCore.Http;
-using ERP6.ViewModels.Sales;
-using X.PagedList;
-using ERP6.ViewModels.Vendor;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
-using NPOI.SS.Util;
+using System;
+using System.Collections.Generic;
 using System.IO;
-using ERP6.ViewModels.OGet;
+using System.Linq;
+using System.Threading.Tasks;
+using X.PagedList;
 
 namespace ERP6.Controllers
 {
@@ -123,7 +120,7 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -183,7 +180,7 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -241,7 +238,7 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -343,7 +340,7 @@ namespace ERP6.Controllers
                     return NotFound();
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -439,7 +436,7 @@ namespace ERP6.Controllers
 
                 return Json(true);
             }
-            catch (Exception e)
+            catch (Exception)
             {
 
                 throw;

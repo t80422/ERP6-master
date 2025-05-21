@@ -12,5 +12,6 @@ namespace ERP6.Repositories
         void Update(T entity);
         Task SaveAsync();
         Task<IDbContextTransaction> BeginTransactionAsync();
+        void Delete(T entity);
     }
 }

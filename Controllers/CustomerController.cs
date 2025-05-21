@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
 using ERP6.Services;
 using Newtonsoft.Json;
+using ERP6.Repositories.Phase20;
 
 namespace ERP6.Controllers
 {
@@ -20,13 +21,15 @@ namespace ERP6.Controllers
     {
         private readonly EEPEF01Context _context;
         private ICustomerService _service;
+        private IPhase20Rep _phase20Rep;
         private const string PrimaryKeyConstraintErrorMessage = "違反 PRIMARY KEY 條件約束";
         private const string DuplicateCustomerNumberErrorMessage = "重複的客戶編號";
 
-        public CustomerController(EEPEF01Context context, ICustomerService customerService)
+        public CustomerController(EEPEF01Context context, ICustomerService customerService,IPhase20Rep phase20Rep)
         {
             _context = context;
             _service = customerService;
+            _phase20Rep = phase20Rep;
         }
 
         /// <summary>
@@ -234,6 +237,7 @@ namespace ERP6.Controllers
             vm.DriverList = await _service.GetDriveListAsync();
             vm.AreaList = await _service.GetAreaListAsync();
             vm.PriceTypeList = await _service.GetPriceTypeListAsync();
+            vm.DlienList=await _phase20Rep.GetCheckoutDateDropListAsync();
         }
 
         private void HandleException(Exception ex)

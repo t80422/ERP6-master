@@ -31,15 +31,21 @@ namespace ERP6.Repositories.Out10
             try
             {
                 var query = _dbSet.AsNoTracking();
-                var startDate = filter.StartDate.Replace("-", "");
-                var endDate = filter.EndDate.Replace("-", "");
-
+                
                 //過濾日期
                 if (!string.IsNullOrEmpty(filter.StartDate))
+                {
+                    var startDate = filter.StartDate.Replace("-", "");
                     query = query.Where(x => string.Compare(x.OutDate, startDate) >= 0);
+                }
+                    
 
                 if (!string.IsNullOrEmpty(filter.EndDate))
+                {
+                    var endDate = filter.EndDate.Replace("-", "");
                     query = query.Where(x => string.Compare(x.OutDate, endDate) <= 0);
+                }
+                    
 
                 //客戶範圍查詢
                 if (!string.IsNullOrEmpty(filter.StartCusId))

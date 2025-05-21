@@ -1,16 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using ERP6.Models;
+using ERP6.ViewModels.Bank;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using ERP6.Models;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 using X.PagedList;
-using NPOI.HSSF.UserModel;
-using NPOI.SS.UserModel;
-using System.IO;
-using ERP6.ViewModels.Bank;
 
 namespace ERP6.Controllers
 {
@@ -89,7 +85,7 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -121,7 +117,7 @@ namespace ERP6.Controllers
 
                 return View(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -167,7 +163,7 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -240,7 +236,7 @@ namespace ERP6.Controllers
                     return NotFound();
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -288,7 +284,7 @@ namespace ERP6.Controllers
 
                 return Json(vm);
             }
-            catch (Exception e)
+            catch (Exception)
             {
 
                 throw;
@@ -321,197 +317,11 @@ namespace ERP6.Controllers
 
                 return Json(true);
             }
-            catch (Exception e)
+            catch (Exception)
             {
 
                 throw;
             }
         }
-
-        /// <summary>
-        /// 匯出資料
-        /// </summary>
-        /// <param name="vendorNo"></param>
-        /// <returns></returns>
-        //[HttpGet]
-        //public async Task<IActionResult> Export(string StartVendorNo, string EndVendorNo, string VendorType)
-        //{
-        //    #region SelectList
-
-        //    //廠商清單資料
-        //    var vendorList = from vendor10 in _context.Vendor10
-        //                     select new
-        //                     {
-        //                         VendorNo = vendor10.VendorNo,
-        //                         Vename = vendor10.VendorNo + string.Empty + vendor10.Vename
-        //                     };
-
-        //    //廠商清單
-        //    ViewBag.VendorList = new SelectList(vendorList.ToList(), "VendorNo", "Vename", string.Empty);
-
-        //    #endregion
-
-        //    var vendorListData = await _context.Vendor10.Select(x => new VendorList
-        //    {
-        //        VendorNo = x.VendorNo,
-        //        Vename = x.Vename,
-        //        Uniform = x.Uniform,
-        //        Fax = x.Fax,
-        //        Boss = x.Boss,
-        //        Sales = x.Sales,
-        //        Tel1 = x.Tel1,
-        //        Tel2 = x.Tel2,
-        //        Invoaddr = x.Invoaddr,
-        //        Factaddr = x.Factaddr,
-        //    }).ToListAsync();
-
-        //    if (vendorListData == null)
-        //    {
-        //        return View(new VendorExportViewModel());
-        //    }
-
-        //    //第一筆
-        //    var firstData = _context.Stock10.OrderBy(x => x.PartNo).First().PartNo;
-
-        //    //最後一筆
-        //    var lastData = _context.Stock10.OrderByDescending(x => x.PartNo).First().PartNo;
-
-        //    if (string.IsNullOrEmpty(StartVendorNo) && string.IsNullOrEmpty(EndVendorNo))
-        //    {
-        //        vendorListData = await vendorListData
-        //            .Where(x => x.VendorNo.CompareTo(firstData) >= 0 && x.VendorNo.CompareTo(lastData) <= 0).ToListAsync();
-        //    }
-        //    else if (string.IsNullOrEmpty(StartVendorNo))
-        //    {
-        //        vendorListData = await vendorListData
-        //            .Where(x => x.VendorNo.CompareTo(firstData) >= 0 && x.VendorNo.CompareTo(EndVendorNo) <= 0).ToListAsync();
-        //    }
-        //    else if (string.IsNullOrEmpty(EndVendorNo))
-        //    {
-        //        vendorListData = await vendorListData
-        //            .Where(x => x.VendorNo.CompareTo(StartVendorNo) >= 0 && x.VendorNo.CompareTo(lastData) <= 0).ToListAsync();
-        //    }
-        //    else
-        //    {
-        //        vendorListData = await vendorListData
-        //            .Where(x => x.VendorNo.CompareTo(StartVendorNo) >= 0 && x.VendorNo.CompareTo(EndVendorNo) <= 0).ToListAsync();
-        //    }
-
-        //    VendorExportViewModel vm = new VendorExportViewModel();
-
-        //    vm.vendorList = vendorListData;
-
-        //    return View(vm);
-        //}
-
-        /// <summary>
-        /// 匯出資料
-        /// </summary>
-        /// <param name="vendorNo"></param>
-        /// <returns></returns>
-        //[HttpPost]
-        //public async Task<IActionResult> Export(VendorExportViewModel vm)
-        //{
-        //    var vendorListData = await _context.Vendor10.Select(x => new VendorList
-        //    {
-        //        VendorNo = x.VendorNo,
-        //        Vename = x.Vename,
-        //        Uniform = x.Uniform,
-        //        Fax = x.Fax,
-        //        Boss = x.Boss,
-        //        Sales = x.Sales,
-        //        Tel1 = x.Tel1,
-        //        Tel2 = x.Tel2,
-        //        Invoaddr = x.Invoaddr,
-        //        Factaddr = x.Factaddr,
-        //    }).ToListAsync();
-
-        //    //第一筆
-        //    var firstData = _context.Vendor10.OrderBy(x => x.VendorNo).First().VendorNo;
-
-        //    //最後一筆
-        //    var lastData = _context.Vendor10.OrderByDescending(x => x.VendorNo).First().VendorNo;
-
-        //    if (vendorListData == null)
-        //    {
-        //        return View(new VendorExportViewModel());
-        //    }
-
-        //    if (string.IsNullOrEmpty(vm.StartVendorNo) && string.IsNullOrEmpty(vm.EndVendorNo))
-        //    {
-        //        vendorListData = await vendorListData
-        //            .Where(x => x.VendorNo.CompareTo(firstData) >= 0 && x.VendorNo.CompareTo(lastData) <= 0).ToListAsync();
-        //    }
-        //    else if (string.IsNullOrEmpty(vm.StartVendorNo))
-        //    {
-        //        vendorListData = await vendorListData
-        //            .Where(x => x.VendorNo.CompareTo(firstData) >= 0 && x.VendorNo.CompareTo(vm.EndVendorNo) <= 0).ToListAsync();
-        //    }
-        //    else if (string.IsNullOrEmpty(vm.EndVendorNo))
-        //    {
-        //        vendorListData = await vendorListData
-        //            .Where(x => x.VendorNo.CompareTo(vm.StartVendorNo) >= 0 && x.VendorNo.CompareTo(lastData) <= 0).ToListAsync();
-        //    }
-        //    else
-        //    {
-        //        vendorListData = await vendorListData
-        //            .Where(x => x.VendorNo.CompareTo(vm.StartVendorNo) >= 0 && x.VendorNo.CompareTo(vm.EndVendorNo) <= 0).ToListAsync();
-        //    }
-
-        //    vm.vendorList = vendorListData;
-
-        //    //建立Excel
-        //    HSSFWorkbook hssfworkbook = new HSSFWorkbook(); //建立活頁簿
-        //    ISheet sheet = hssfworkbook.CreateSheet("sheet"); //建立sheet
-
-        //    //設定樣式
-        //    //ICellStyle headerStyle = hssfworkbook.CreateCellStyle();
-        //    //IFont headerfont = hssfworkbook.CreateFont();
-        //    //headerStyle.Alignment = HorizontalAlignment.Center; //水平置中
-        //    //headerStyle.VerticalAlignment = VerticalAlignment.Center; //垂直置中
-        //    //headerfont.FontName = "微軟正黑體";
-        //    //headerfont.FontHeightInPoints = 20;
-        //    //headerfont.Boldweight = (short)FontBoldWeight.Bold;
-        //    //headerStyle.SetFont(headerfont);
-
-        //    //新增標題列
-        //    sheet.CreateRow(0); //需先用CreateRow建立,才可通过GetRow取得該欄位
-        //    //sheet.AddMergedRegion(new CellRangeAddress(0, 1, 0, 2)); //合併1~2列及A~C欄儲存格
-        //    sheet.GetRow(0).CreateCell(0).SetCellValue("廠商編號");
-        //    sheet.GetRow(0).CreateCell(1).SetCellValue("廠商簡稱");
-        //    sheet.GetRow(0).CreateCell(2).SetCellValue("統一編號");
-        //    sheet.GetRow(0).CreateCell(3).SetCellValue("傳真");
-        //    sheet.GetRow(0).CreateCell(4).SetCellValue("負責人");
-        //    sheet.GetRow(0).CreateCell(5).SetCellValue("電話一");
-        //    sheet.GetRow(0).CreateCell(6).SetCellValue("電話二");
-        //    sheet.GetRow(0).CreateCell(7).SetCellValue("通訊地址一");
-        //    sheet.GetRow(0).CreateCell(8).SetCellValue("倉庫地址");
-        //    //sheet.CreateRow(2).CreateCell(0).SetCellValue("學生編號");
-        //    //sheet.GetRow(2).CreateCell(1).SetCellValue("學生姓名");
-        //    //sheet.GetRow(2).CreateCell(2).SetCellValue("就讀科系");
-        //    //sheet.GetRow(0).GetCell(0).CellStyle = headerStyle; //套用樣式
-
-        //    //填入資料
-        //    int rowIndex = 1;
-        //    for (int row = 0; row < vendorListData.Count(); row++)
-        //    {
-        //        sheet.CreateRow(rowIndex).CreateCell(0).SetCellValue(vendorListData[row].VendorNo);
-        //        sheet.GetRow(rowIndex).CreateCell(1).SetCellValue(vendorListData[row].Vename);
-        //        sheet.GetRow(rowIndex).CreateCell(2).SetCellValue(vendorListData[row].Uniform);
-        //        sheet.GetRow(rowIndex).CreateCell(3).SetCellValue(vendorListData[row].Fax);
-        //        sheet.GetRow(rowIndex).CreateCell(4).SetCellValue(vendorListData[row].Boss);
-        //        sheet.GetRow(rowIndex).CreateCell(5).SetCellValue(vendorListData[row].Tel1);
-        //        sheet.GetRow(rowIndex).CreateCell(6).SetCellValue(vendorListData[row].Tel2);
-        //        sheet.GetRow(rowIndex).CreateCell(7).SetCellValue(vendorListData[row].Invoaddr);
-        //        sheet.GetRow(rowIndex).CreateCell(8).SetCellValue(vendorListData[row].Factaddr);
-
-        //        rowIndex++;
-        //    }
-
-        //    var excelDatas = new MemoryStream();
-        //    hssfworkbook.Write(excelDatas);
-
-        //    return File(excelDatas.ToArray(), "application/vnd.ms-excel", string.Format($"廠商通訊錄.xls"));
-        //}
     }
 }

@@ -1,0 +1,138 @@
+﻿@{
+    Layout = "/Views/Shared/STOLayout.cshtml";
+}
+@model ERP6.ViewModels.User.UserListVM
+
+<div class="container-inner">
+    <div class="top-wrap">
+        <div class="top-title">
+            <h2>C301_使用者管理</h2>
+        </div>
+
+        <div class="top-toollist">
+            <ul>
+                @await Html.PartialAsync("_Toolbar")
+                <li>
+                    <button class="tool-btn-del"><span>刪除</span></button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container-content">
+        <div class="container-column">
+            <div class="container-col-1 f-1">
+                <div class="data-wrap">
+                    <div class="data-title">
+                        <div class="f-1">帳號</div>
+                    </div>
+
+                    <div class="data-list">
+                        @foreach (var item in Model.List)
+                        {
+                            <div class="data-item">
+                                <div class="f-1">@item</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="container-col-1 f-9">
+                <form asp-action="Index" method="get" id="Form">
+                    @await Html.PartialAsync("Form", Model.Users)
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/list.js"></script>
+<script src="~/js/script.js"></script>
+
+<script>
+    // 詳細
+    async function getDetail(userId){
+        $('.loading-wrap').show();
+
+        await $.ajax({
+            url:'@Url.Action("Detail")',
+            method:'get',
+            data:{userId},
+            success:function(response){
+                $('#Userid').val(response.userid);
+                $('#Username').val(response.username);
+                $('#psw').val('');
+                $('#comfirmPsw').val('');
+                $('#Description').val(response.description);
+            },
+            error:function(err){
+                alert('發生錯誤，請稍後再試！');
+                console.error(err);
+            }
+        })
+
+        $('.loading-wrap').hide();
+    }
+
+    // 新增
+    $('.tool-btn-add').on('click',function(){
+        window.location.href = '@Url.Action("Add")';
+    })
+
+    // 修改
+    $('.tool-btn-edit').on('click',function(){
+        var userId = $('#Userid').val();
+
+        if(!userId){
+            alert("請選擇使用者！");
+        }
+
+        window.location.href='@Url.Action("Edit")?userId=' + userId;
+    })
+
+    // 刪除
+    $('.tool-btn-del').on('click',function(){
+        var userId = $('#Userid').val();
+        if(!userId){
+            alert("請選擇使用者！");
+            return;
+        }
+        if(confirm("確定要刪除使用者嗎？")){
+            $.ajax({
+                url:'@Url.Action("Delete")',
+                method:'post',
+                data:{userId},
+                success:function(response){
+                    if(response.success){
+                        alert("刪除成功！");
+                        window.location.reload();
+                    }else{
+                        alert("刪除失敗！");
+                    }
+                },
+                error:function(err){
+                    alert('發生錯誤，請稍後再試！');
+                    console.error(err);
+                }
+            })
+        }
+    })
+
+    // 查詢
+    $('.tool-btn-search').on('click',function(){
+        ClearInputs();
+        CloseReadonly();
+    })
+
+    // 查詢-確認
+    $('.tool-btn-confirm').on('click',function(){
+        $('#Form').submit();
+    })
+
+    // 查詢-取消
+    $('.tool-btn-cancel').click(function () {
+        ClearInputs();
+        OpenReadonly()
+    })
+</script>

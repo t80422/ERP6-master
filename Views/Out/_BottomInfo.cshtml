@@ -2,44 +2,28 @@
 
 <div class="bottom-wrap">
     <div class="flex">
-        <div class="item">
-            <div>備註：@Model.Remarks</div>
-            <div></div>
-        </div>
-
-        <div class="item">
+        <div class="item f1">
             <div>理貨：@Model.TallyClerk</div>
         </div>
-
-        <div class="item"></div>
-
-        <div class="item">
+        <div class="item f1">
+            <div>打單：@Model.OrderPersonnel</div>
+        </div>
+        <div class="item f3">
+            <div>備註：@Model.Remarks</div>
+        </div>
+        <div class="item f2">
+            <div>客戶簽收：</div>
+        </div>
+        <div class="item f1">
             <div>小計: @Model.GetCurrentPageSubtotal().ToString("N1")</div>
         </div>
-    </div>
-
-    <div class="flex">
-        <div class="item">
-            <div>會計：</div>
-            <div></div>
-        </div>
-        <div class="item">
-            <div>出貨：</div>
-            <div>@Model.ShippedBy</div>
-        </div>
-        <div class="item">
-            <div>客戶簽收：</div>
-            <div></div>
-        </div>
-        <div class="item">
+        <div class="item f1">
             @if (Model.CurrentPage == Model.TotalPages)
             {
-                <div>合計金額：</div>
-                <div>@Model.TotalAmount.ToString("N1")</div>
+                <div>合計：@Model.TotalAmount.ToString("N1")</div>
             }
             else
             {
-                <div>&nbsp;</div>
                 <div>&nbsp;</div>
             }
         </div>
