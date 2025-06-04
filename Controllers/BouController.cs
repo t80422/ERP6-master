@@ -21,13 +21,19 @@ namespace ERP6.Controllers
             _context = context;
         }
 
+        public async Task<IActionResult> Index(Bou10 filter)
+        {
+
+        }
+
         #region 主表
 
+        [Obsolete]
         /// <summary>
         /// 首頁
         /// </summary>
         /// <returns></returns>
-        public async Task<IActionResult> Index(IndexViewModel vm)
+        public async Task<IActionResult> Index_ord(IndexViewModel vm)
         {
             try
             {

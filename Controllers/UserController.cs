@@ -2,10 +2,8 @@
 using ERP6.Repositories.USERS;
 using ERP6.ViewModels.User;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Http;
 using NETCore.Encrypt;
 using System;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace ERP6.Controllers
@@ -227,7 +225,7 @@ namespace ERP6.Controllers
             {
                 _userRep.Delete(model);
                 await _userRep.SaveAsync();
-                return Json(new {success=true});
+                return Json(new { success = true });
             }
             catch (Exception ex)
             {
