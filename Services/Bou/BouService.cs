@@ -8,7 +8,7 @@ namespace ERP6.Services.Bou
     {
         public Task<IndexViewModel> GetList(Bou10 filter)
         {
-            
+            return null;
         }
     }
 }

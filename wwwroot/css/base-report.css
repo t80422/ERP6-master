@@ -76,36 +76,19 @@ body {
         width: 0.3cm;
         line-height: 1;
         margin: 0;
-        padding-top:0.7cm;
+        padding-top: 0.7cm;
     }
 
-.bottom-wrap {
-    border-top: 1px solid #000;
-    margin-top: 0.2cm;
-    margin-left: -0.5cm;
-    margin-right: -1cm;
-    padding: 0.2cm 1cm 0 0.5cm;
+.f1 {
+    flex: 1;
 }
 
-    .bottom-wrap .flex {
-        display: flex;
-    }
-
-    .bottom-wrap .item > div {
-        display: inline-block;
-        vertical-align: middle;
-    }
-
-.f1{
-    flex:1;
+.f2 {
+    flex: 2;
 }
 
-.f2{
-    flex:2;
-}
-
-.f3{
-    flex:3;
+.f3 {
+    flex: 3;
 }
 
 @page {

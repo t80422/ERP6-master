@@ -1,23 +1,23 @@
 ﻿@model ERP6.ViewModels.Out.ShippingReportVM
 
 <div class="bottom-wrap">
-    <div class="flex">
-        <div class="item f1">
+    <div class="bottom-grid">
+        <div class="item">
             <div>理貨：@Model.TallyClerk</div>
         </div>
-        <div class="item f1">
+        <div class="item">
             <div>打單：@Model.OrderPersonnel</div>
         </div>
-        <div class="item f3">
+        <div class="item">
             <div>備註：@Model.Remarks</div>
         </div>
-        <div class="item f2">
+        <div class="item">
             <div>客戶簽收：</div>
         </div>
-        <div class="item f1">
+        <div class="item">
             <div>小計: @Model.GetCurrentPageSubtotal().ToString("N1")</div>
         </div>
-        <div class="item f1">
+        <div class="item">
             @if (Model.CurrentPage == Model.TotalPages)
             {
                 <div>合計：@Model.TotalAmount.ToString("N1")</div>
@@ -29,3 +29,25 @@
         </div>
     </div>
 </div>
+
+<style>
+    .bottom-wrap {
+        border-top: 1px solid #000;
+        margin-top: 0.2cm;
+    }
+
+        .bottom-wrap .flex {
+            display: flex;
+        }
+
+        .bottom-wrap .bottom-grid {
+            display: grid;
+            grid-template-columns: 12% 12% 32% 20% 12% 12%;
+            align-items: center;
+        }
+
+        .bottom-wrap .item > div {
+            display: inline-block;
+            vertical-align: middle;
+        }
+</style>

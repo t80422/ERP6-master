@@ -21,10 +21,10 @@ namespace ERP6.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index(Bou10 filter)
-        {
+        //public async Task<IActionResult> Index(Bou10 filter)
+        //{
 
-        }
+        //}
 
         #region 主表
 
