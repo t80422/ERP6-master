@@ -1,9 +1,11 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace ERP6.Repositories.Bou10
 {
-    public interface IBou10Rep
+    public interface IBou10Rep : IRepository<Models.Bou10>
     {
-        Task<Models.Bou10> GetList(Models.Bou10 filter);
+        Task<List<string>> GetList(Models.Bou10 filter);
+        Task<string> GetQuNoAsync();
     }
 }

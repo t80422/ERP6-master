@@ -13,5 +13,6 @@ namespace ERP6.Repositories
         Task SaveAsync();
         Task<IDbContextTransaction> BeginTransactionAsync();
         void Delete(T entity);
+        void RemoveRange(IEnumerable<T> entities);
     }
 }

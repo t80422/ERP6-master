@@ -1,5 +1,8 @@
 using ERP6.Models;
 using ERP6.Repositories;
+using ERP6.Repositories.Bou10;
+using ERP6.Repositories.Bou20;
+using ERP6.Repositories.Customer;
 using ERP6.Repositories.In20;
 using ERP6.Repositories.Out10;
 using ERP6.Repositories.Out20;
@@ -90,6 +93,8 @@ namespace ERP6
             services.AddScoped<IAreaRep, AreaRep>();
             services.AddScoped<IPriceTypeRep, PriceTypeRep>();
             services.AddScoped<IUserRep, UsersRep>();
+            services.AddScoped<IBou10Rep, Bou10Rep>();
+            services.AddScoped<IBou20Rep, Bou20Rep>();
 
             // µù¥U Service
             services.AddScoped<IOut3040Service, Out3040Service>();

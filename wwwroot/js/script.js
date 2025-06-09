@@ -30,14 +30,14 @@ $(function () {
     });
 });
 
-//¶}±Ò°ßÅª
+//ï¿½}ï¿½Ò°ï¿½Åª
 function OpenReadonly() {
     $('#Form input').attr('readonly', true);
     $('#Form select').attr('disabled', true);
     ToolsControl(true);
 }
 
-//¸Ñ°£°ßÅª
+//ï¿½Ñ°ï¿½ï¿½ï¿½Åª
 function CloseReadonly() {
     $('#Form input').attr('readonly', false);
     $('#Form select').attr('disabled', false);
@@ -64,7 +64,7 @@ function CloseRequired() {
     $('#Form input, #Form select').prop('required', false);
 }
 
-//¤Á´«Tools
+//ï¿½ï¿½ï¿½ï¿½Tools
 function ToolsControl(isAll) {
     if (isAll) {
         $('.top-toollist ul li').show();
@@ -78,16 +78,21 @@ function ToolsControl(isAll) {
     }
 }
 
-//·j´M
+//ï¿½jï¿½M
 function Search() {
     CloseReadonly();
     ClearInputs();
 }
 
-//²MªÅµe­±
-function ClearInputs() {
-    $('#Form input').val('');
-    $('#Form select').prop('selectedIndex', 0);
+//ï¿½Mï¿½Åµeï¿½ï¿½
+function ClearInputs(form) {
+    if (form) {
+        $(form + ' input').val('');
+        $(form + ' select').prop('selectedIndex', 0);
+    } else {
+        $('#Form input').val('');
+        $('#Form select').prop('selectedIndex', 0);
+    }
 }
 
 // tabs

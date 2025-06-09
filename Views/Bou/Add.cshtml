@@ -1,4 +1,4 @@
-﻿@model ERP6.ViewModels.Bou.AddViewModel
+﻿@model ERP6.ViewModels.Bou.FormVM
 
 @{
     Layout = "~/Views/Shared/STOLayout.cshtml";
@@ -9,14 +9,12 @@
     <div class="top-wrap">
         <!-- top-title -->
         <div class="top-title">
-            <h2>C208_報價單資料建檔</h2>
+            <h2>C208_報價單資料建檔-新增</h2>
         </div>
         <!-- top-toollist -->
         <div class="top-toollist">
             <ul>
-                <li>
-                    <button class="tool-btn-leave"><span>離開</span></button>
-                </li>
+                @await Html.PartialAsync("_Toolbar")
             </ul>
         </div>
     </div>
@@ -25,137 +23,8 @@
         <div class="container-column">
             <div class="container-col-2">
                 <form id="form" method="post">
-                    <div class="inside-wrap">
-                        <div class="inside-overflow">
-                            <div class="form-wrap">
-                                <div class="form-group">
-                                    <div class="form-row">
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">報價日期</label>
-                                                <div>
-                                                    @Html.TextBoxFor(x => x.QuDate, new { type = "date" })
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">客戶編號</label>
-                                                <div class="option">
-                                                    @Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox" })
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">報價單號</label>
-                                                @*@Html.TextBoxFor(x => x.QuNo, new { @readonly = "readonly"})*@
-                                                <input type="text" id="QuNo" name="QuNo" value="系統自動生成" readonly="readonly" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label for="">公司名稱</label>
-                                                @Html.TextBoxFor(x => x.Corp)
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">聯絡人</label>
-                                                @Html.TextBoxFor(x => x.Atte)
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">連絡電話</label>
-                                                @Html.TextBoxFor(x => x.Tel)
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">傳真</label>
-                                                @Html.TextBoxFor(x => x.Fax)
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">生效日期</label>
-                                                <div>
-                                                    @Html.TextBoxFor(x => x.SendDate, new { type = "date" })
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">付款方式</label>
-                                                @Html.DropDownListFor(x => x.Payment, ViewBag.PaymentList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control" })
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">幣別</label>
-                                                <input type="text" id="Ntus" readonly="readonly" name="Ntus" value="NTD" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label for="">送貨地址</label>
-                                                @Html.TextBoxFor(x => x.SendAddr)
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">業務代號</label>
-                                                <input id="Sales" name="Sales" class="easyui-combobox" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">備註</label>
-                                            <input id="Memo" name="Memo" class="easyui-combobox" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">輸入人員</label>
-                                            @Html.TextBoxFor(x => x.Userid, new { @readonly = "readonly" })
-                                        </div>
-                                    </div>
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">表尾</label>
-                                            @*@Html.TextBoxFor(x => x.PaperTail, new { @readonly = "readonly" })*@
-                                            <input id="PaperTail" name="PaperTail" class="easyui-combobox" />
-                                        </div>
-                                    </div>
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">確認</label>
-                                            @Html.TextBoxFor(x => x.YnPass, new { @readonly = "readonly" })
-                                            @*<input id="PaperTail" name="PaperTail" class="easyui-combobox" />*@
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="btn-bottom">
-                                <button type="button" class="btn-clean search">清除條件</button>
-                                <button type="button" id="btnSubmit" class="btn-submit">確定</button>
-                            </div>
-                        </div>
-                    </div>
+                    @Html.AntiForgeryToken()
+                    @await Html.PartialAsync("_Form", Model)
                 </form>
             </div>
         </div>
@@ -164,121 +33,9 @@
 
 <script src="~/js/script.js"></script>
 <script>
-
-    //廠商資料
-    $('#CoNo').combobox({
-        url: "@Url.Action("AjaxCustomerForEasyUI", "Ajaxs")",
-        required: false,
-        valueField: 'id',
-        textField: 'text'
-    });
-
-    //備註資料
-    $('#Memo').combobox({
-        url: "@Url.Action("AjaxCustomerMemoForEasyUI", "Ajaxs")",
-        required: false,
-        valueField: 'id',
-        textField: 'text'
-    });
-
-    //業務人員
-    $('#Sales').combobox({
-        url: "@Url.Action("AjaxSalesForEasyUI", "Ajaxs")",
-        required: false,
-        valueField: 'id',
-        textField: 'text'
-    });
-
-    //表尾資料
-    $('#PaperTail').combobox({
-        url: "@Url.Action("AjaxMemoForEasyUI", "Ajaxs")",
-        required: false,
-        valueField: 'id',
-        textField: 'text'
-    });
-
-    //初始資料
-    $(function () {
-        //先清除所有資料的綁定狀態
-        $('.data-item').each(function (i, v) {
-            $(this).removeClass('active');
-        });
-    });
-
-    //新增資料
-    $(function () {
-        $('#btnSubmit').on('click', function () {
-            //開啟確認視窗
-            $(".popup-wrap.check").addClass("is-active");
-            $(".popup-overlay").addClass("is-active");
-
-            //按下取消按鈕
-            $('.btn-cancel.small.check').on('click', function () {
-
-                $(".popup-wrap.check").removeClass("is-active");
-                $(".popup-overlay").removeClass("is-active");
-
-                window.location.href = "@Url.Action("Index", "Bou")";
-            });
-
-            //按下確認按鈕
-            $('#btnCheck').on('click', function () {
-
-                let fromData = $("#form").serialize();
-
-                $.ajax({
-                    url: "@Url.Action("Add", "Bou")",
-                    data: fromData,
-                    type: 'POST',
-                    success: function (data) {
-                        if (data.isTrue) {
-                            alert("新增成功");
-
-                            let quNo = data.quNo;
-
-                            window.location.href = "@Url.Action("Index", "Bou")/?QuNo=" + quNo;
-
-                        }
-                        else {
-                            alert(data.errorMessage);
-                        }
-                    }
-                });
-
-                $(".popup-wrap.check").removeClass("is-active");
-                $(".popup-overlay").removeClass("is-active")
-
-            });
-        });
-    });
-
-    //清空資料
-    $(function () {
-        $(".btn-clean.search").on('click', function () {
-            //清除資料
-            $("#CoNo").combobox('setValue', '');
-            $("#QuDate").val('');
-            $("#QuNo").val('');
-            $("#Corp").val('');
-            $("#Atte").val('');
-            $("#Tel").val('');
-            $("#Fax").val('');
-            $("#SendDate").val('');
-            $("#Payment").val('');
-            $("#Ntus").val('NTD');
-            $("#SendAddr").val('');
-            $("#Sales").combobox('setValue', '');
-            $("#Userid").val('');
-            $("#PaperTail").combobox('setValue', '');
-            $("#YnPass").val('');
-            $("#Memo").combobox('setText', '');
-        });
-    });
-
-    //離開
-    $(function () {
-        $(".tool-btn-leave").on('click', function () {
-            window.location.href = "@Url.Action("Index", "Bou")";
-        });
-    });
+    // 初始化
+    $(function(){
+        // 初始化工具列
+        ToolsControl(false);
+    })
 </script>

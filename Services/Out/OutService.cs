@@ -1,5 +1,6 @@
 ﻿using ERP6.Models;
 using ERP6.Repositories;
+using ERP6.Repositories.Customer;
 using ERP6.Repositories.Out10;
 using ERP6.Repositories.Out20;
 using ERP6.Repositories.USERS;

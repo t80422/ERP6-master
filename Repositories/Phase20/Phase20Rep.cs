@@ -15,7 +15,7 @@ namespace ERP6.Repositories.Phase20
         {
             try
             {
-                return await _dbSet.AsNoTracking().Where(x=>x.Whereuse =="結帳日期")
+                return await _dbSet.AsNoTracking().Where(x => x.Whereuse == "結帳日期")
                     .Select(x => new SelectListItem
                     {
                         Value = x.Phase,
@@ -36,6 +36,23 @@ namespace ERP6.Repositories.Phase20
                 return new SelectList(datas);
             }
             catch
+            {
+                throw;
+            }
+        }
+
+        public async Task<SelectList> GetPayTypeSelectListAsync()
+        {
+            try
+            {
+                return await _dbSet.AsNoTracking().Where(x => x.Whereuse == "付款方式")
+                    .Select(x => new SelectListItem()
+                    {
+                        Value = x.Phase,
+                        Text = x.Phase
+                    }).ToListAsync().ContinueWith(t => new SelectList(t.Result, "Value", "Text"));
+            }
+            catch (Exception)
             {
                 throw;
             }

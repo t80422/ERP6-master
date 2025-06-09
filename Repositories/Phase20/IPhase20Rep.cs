@@ -12,5 +12,11 @@ namespace ERP6.Repositories.Phase20
         /// </summary>
         /// <returns></returns>
         Task<SelectList> GetCheckoutDateDropListAsync();
+
+        /// <summary>
+        /// 取得付款方式下拉選單
+        /// </summary>
+        /// <returns></returns>
+        Task<SelectList> GetPayTypeSelectListAsync();
     }
 }

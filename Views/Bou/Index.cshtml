@@ -15,6 +15,9 @@
             <ul>
                 @await Html.PartialAsync("_Toolbar")
                 <li>
+                    <button class="tool-btn-del"><span>刪除</span></button>
+                </li>
+                <li>
                     <button class="tool-btn-export"><span>匯出檔案</span></button>
                 </li>
             </ul>
@@ -23,915 +26,123 @@
     <!-- content -->
     <div class="container-content">
         <div class="container-column">
+            <!-- 列表 -->
             <div class="container-col-1 f-1">
                 <div class="data-wrap">
                     <div class="data-title">
                         <div class="f-1 ta-left">報價單號</div>
                     </div>
                     <div class="data-list">
-                        @if (Model.bou10List != null && Model.bou10List.Count > 0)
+                        @foreach (var item in Model.List)
                         {
-                            foreach (var item in Model.bou10List)
-                            {
-                                <div class="data-item">
-                                    <div class="f-1 bou10 ta-left">@item.QuNo</div>
-                                </div>
-                            }
+                            <div class="data-item">
+                                <div class="f-1 bou10 ta-left">@item</div>
+                            </div>
                         }
                     </div>
                 </div>
             </div>
+            <!-- 表單 -->
             <div class="container-col-1 f-7">
                 <form id="form" method="post">
-                    @Html.HiddenFor(x => x.IsSearch)
-                    <div class="inside-wrap">
-                        <div class="inside-overflow">
-                            <div class="form-wrap">
-                                <div class="form-group">
-                                    <div class="form-row">
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">報價日期</label>
-                                                <div>
-                                                    @Html.TextBoxFor(x => x.QuDate, new { @readonly = "readonly", type = "date" })
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">客戶編號</label>
-                                                <div class="option">
-                                                    @Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox", @readonly = "readonly" })
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">報價單號</label>
-                                                @Html.TextBoxFor(x => x.QuNo, new { @readonly = "readonly" })
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label for="">公司名稱</label>
-                                                @Html.TextBoxFor(x => x.Corp, new { @readonly = "readonly" })
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">聯絡人</label>
-                                                @Html.TextBoxFor(x => x.Atte, new { @readonly = "readonly" })
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">連絡電話</label>
-                                                @Html.TextBoxFor(x => x.Tel, new { @readonly = "readonly" })
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">傳真</label>
-                                                @Html.TextBoxFor(x => x.Fax, new { @readonly = "readonly" })
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">生效日期</label>
-                                                <div>
-                                                    @Html.TextBoxFor(x => x.SendDate, new { @readonly = "readonly", type = "date" })
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">付款方式</label>
-                                                @Html.DropDownListFor(x => x.Payment, ViewBag.PaymentList as SelectList, "請選擇", htmlAttributes: new { @class = "form-control" })
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">幣別</label>
-                                                <input type="text" id="Ntus" readonly="readonly" name="Ntus" value="NTD" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-flex f-1">
-                                            <div class="form-input">
-                                                <label for="">送貨地址</label>
-                                                @Html.TextBoxFor(x => x.SendAddr, new { @readonly = "readonly" })
-                                            </div>
-                                        </div>
-                                        <div class="form-flex f-s">
-                                            <div class="form-input">
-                                                <label for="">業務代號</label>
-                                                <input id="Sales" name="Sales" class="easyui-combobox" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-link">
-                                    <button type="button" id="AddDetail" class="link-add">
-                                        <i></i><span>清單資料</span>
-                                    </button>
-                                </div>
-                                <div class="table2-wrap pad-t20 pad-b20 pad-r30 pad-l30">
-                                    <div class="table2-title">
-                                        <div class="tabs-item">明細資料</div>
-                                        <div class="tabs-item">備註</div>
-                                    </div>
-                                    <div class="table2-overflow">
-                                        <div class="table2-main">
-                                            <div class="tabs-content">
-                                                <div class="table-width w-1300">
-                                                    <table>
-                                                        <tr class="sticky">
-                                                            <th class="p-5 ta-center">
-                                                                <span>序號</span>
-                                                            </th>
-                                                            <th class="p-9 ta-center">
-                                                                <span>產品編號</span>
-                                                            </th>
-                                                            <th class="p-18 ta-center">
-                                                                <span>品名規格</span>
-                                                            </th>
-                                                            <th class="p-5 ta-center">
-                                                                <span>數量</span>
-                                                            </th>
-                                                            <th class="p-5 ta-center">
-                                                                <span>單位</span>
-                                                            </th>
-                                                            <th class="p-5 ta-center">
-                                                                <span>稅別</span>
-                                                            </th>
-                                                            <th class="p-5 ta-center">
-                                                                <span>單價</span>
-                                                            </th>
-                                                            <th class="p-5 ta-center">
-                                                                <span>折扣率</span>
-                                                            </th>
-                                                            <th class="p-5 ta-center">
-                                                                <span>金額</span>
-                                                            </th>
-                                                            <th class="p-5 ta-center">
-                                                                <span>建議售價</span>
-                                                            </th>
-                                                            <th class="p-5 ta-center">
-                                                                <span>毛利率</span>
-                                                            </th>
-                                                            <th class="p-17 ta-center">
-                                                                <span>備註</span>
-                                                            </th>
-                                                        </tr>
-                                                        @if (Model.bou20List != null && Model.bou20List.Count > 0)
-                                                        {
-                                                            foreach (var bou20Item in Model.bou20List)
-                                                            {
-                                                                <tr>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.Serno</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.PartNo</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.Spec</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.Qty</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.Unit</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.TaxType</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.Price</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.Discount</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.Amount</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.SPrice</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.Profit</span>
-                                                                    </td>
-                                                                    <td class="ta-center">
-                                                                        <span>@bou20Item.Memo</span>
-                                                                    </td>
-                                                                </tr>
-                                                            }
-                                                        }
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <div class="tabs-content">
-                                                <div class="select-box">
-                                                    <input id="Memo" name="Memo" class="easyui-combobox" readonly="readonly" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">應稅合計</label>
-                                            @Html.TextBoxFor(x => x.Total1, new { @readonly = "readonly" })
-                                        </div>
-                                    </div>
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">免稅合計</label>
-                                            @Html.TextBoxFor(x => x.Total0, new { @readonly = "readonly" })
-                                        </div>
-                                    </div>
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">金額總計</label>
-                                            @Html.TextBoxFor(x => x.Total, new { @readonly = "readonly" })
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">輸入人員</label>
-                                            @Html.TextBoxFor(x => x.Userid, new { @readonly = "readonly" })
-                                        </div>
-                                    </div>
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">表尾</label>
-                                            <input id="PaperTail" name="PaperTail" class="easyui-combobox" />
-                                        </div>
-                                    </div>
-                                    <div class="form-flex f-1">
-                                        <div class="form-input">
-                                            <label for="">確認</label>
-                                            @Html.TextBoxFor(x => x.YnPass, new { @readonly = "readonly" })
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="btn-bottom">
-                                <button type="button" class="btn-clean search">清除條件</button>
-                                <button type="submit" class="btn-submit">確定</button>
-                            </div>
-                        </div>
-                    </div>
+                    @await Html.PartialAsync("_Form", Model)
                 </form>
             </div>
         </div>
     </div>
 </div>
 
-<script src="~/js/script.js"></script>
 <script>
+    // 取得詳細
+    async function getDetail(bouNo) {
+        await $.ajax({
+            url: '@Url.Action("Detail")',
+            method: 'get',
+            data: { bouNo },
+            success: function (data) {
+                var mainData = data.mainData;
 
-    //廠商資料
-    $('#CoNo').combobox({
-        url: "@Url.Action("AjaxCustomerForEasyUI", "Ajaxs")",
-        required: false,
-        valueField: 'id',
-        textField: 'text'
-    });
+                // 將第一個字母轉為大寫
+                var keyToId = function (key) {
+                    return 'Bou10' + '_' + key.charAt(0).toUpperCase() + key.slice(1);
+                };
 
-    //備註資料
-    $('#Memo').combobox({
-        url: "@Url.Action("AjaxCustomerMemoForEasyUI", "Ajaxs")",
-        required: false,
-        valueField: 'id',
-        textField: 'text'
-    });
+                // 主表
+                Object.keys(mainData).forEach(function (key) {
+                    var id = keyToId(key);
+                    var $el = $('#' + id);
+                    var type = $el.attr('type');
+                    var value = mainData[key];
 
-    //業務人員
-    $('#Sales').combobox({
-        url: "@Url.Action("AjaxSalesForEasyUI", "Ajaxs")",
-        required: false,
-        valueField: 'id',
-        textField: 'text'
-    });
+                    // 判斷是否為日期欄位
+                    if (type === 'date' && value && /^\d{8}$/.test(value)) {
+                        value = value.substr(0, 4) + '-' + value.substr(4, 2) + '-' + value.substr(6, 2);
+                    }
 
-    //初始資料
-    $(function () {
-        //先清除所有資料的綁定狀態
-        $('.data-item').each(function (i, v) {
-            $(this).removeClass('active');
-        });
+                    // 判斷是否為 easyui-combobox
+                    if ($el.hasClass('easyui-combobox')) {
+                        $el.combobox('setValue', value);
+                    } else {
+                        $el.val(value);
+                    }
+                });
 
-        let quNo = $("#QuNo").val();
+                // 清除明細表
+                $('.sticky').nextAll('tr').empty();
+
+                // 明細表
+                if (data.items && data.items.length > 0) {
+                    $.each(data.items, function (i, v) {
+                        $('.sticky').after('<tr><td class="ta-center">' + v.serno + '</td>' +
+                            '<td class= "ta-left" > ' + v.partNo + ' ' + v.spec + '</td >' +
+                            '<td class= "ta-center" > ' + v.qty + '</td >' +
+                            '<td class= "ta-center" > ' + v.unit + '</td >' +
+                            '<td class= "ta-center" > ' + v.taxType + '</td >' +
+                            '<td class= "ta-center" > ' + v.price + '</td >' +
+                            '<td class= "ta-center" > ' + v.discount + '</td >' +
+                            '<td class= "ta-center" > ' + v.amount + '</td >' +
+                            '<td class= "ta-center" > ' + v.sPrice + '</td >' +
+                            '<td class= "ta-center" > ' + v.profit + '</td >' +
+                            '<td class= "ta-center" > ' + v.memo + '</td ></tr > ');
+                    });
+                } else {
+                    $('#detailTable tbody').html('<tr><td colspan="10">無資料</td></tr>');
+                }
+            }
+        })
+    }
+
+    // 修改
+    $('.tool-btn-edit').on('click', function () {
+        var quNo = $('.data-item.active').find('.bou10').text();
+        if (quNo) {
+            window.location.href = '@Url.Action("Edit")/?quNo=' + quNo;
+        } else {
+            alert('請選擇報價單號');
+        }
+    })
+
+    // 刪除
+    $('.tool-btn-del').on('click', async function () {
+        var quNo = $('.data-item.active').find('.bou10').text();
 
         if (quNo) {
-            //找出此筆資料
-            $('.data-item').each(function (i, v) {
-                if ($(v).children('.f-1.bou10').text() == quNo) {
-                    $(this).addClass('active');
+            if (confirm('確定要刪除嗎？')) {
+                var response = await fetch('@Url.Action("Delete")/?quNo=' + quNo);
 
-                    return;
+                if (!response.ok) {
+                    alert('刪除失敗');
                 }
-            });
-
-            let el = document.querySelector('.data-item.active');
-
-            if (el) {
-
-                el.scrollIntoView(true);
             }
+        } else {
+            alert('請選擇報價單號');
         }
-    });
+    })
 
-    //新增資料
-    $(function () {
-        $('.tool-btn-add').on('click', function () {
-            $(".popup-wrap.check").addClass("is-active");
-            $(".popup-overlay").addClass("is-active");
-
-            //取消
-            $('.btn-cancel.small.check').on('click', function () {
-
-                $(".popup-wrap.check").removeClass("is-active");
-                $(".popup-overlay").removeClass("is-active");
-            });
-
-            //確定
-            $('.btn-submit.small.check').on('click', function () {
-
-                $(".popup-wrap.check").removeClass("is-active");
-                $(".popup-overlay").removeClass("is-active");
-
-                window.location.href = "@Url.Action("Add", "Bou")";
-            });
-        });
-    });
-
-    //刪除資料
-    $('.tool-btn-del').on('click', function () {
-        $(".popup-wrap.check").addClass("is-active");
-        $(".popup-overlay").addClass("is-active");
-
-        //取消
-        $('.btn-cancel.small.check').on('click', function () {
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-        });
-
-        //確定
-        $('.btn-submit.small.check').on('click', function () {
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-
-            let quNo = $("#QuNo").val()
-
-            if (quNo != '') {
-                $.ajax({
-                    url: "@Url.Action("Delete", "Bou")",
-                    type: 'POST',
-                    data: { QuNo: quNo },
-                    success: function (data) {
-                        if (data) {
-                            alert("刪除成功!");
-
-                            window.location.href = "@Url.Action("Index", "Bou")";
-                        }
-                        else {
-                            alert("刪除失敗!");
-                        }
-                    }
-                });
-            }
-            else {
-                alert("找不到刪除資料!");
-            }
-        });
-    });
-
-    //修改資料
-    $('.tool-btn-edit').on('click', function () {
-        $(".popup-wrap.check").addClass("is-active");
-        $(".popup-overlay").addClass("is-active");
-
-        //取消
-        $('.btn-cancel.small.check').on('click', function () {
-
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-        });
-
-        //確定
-            $('.btn-submit.small.check').on('click', function () {
-
-                $(".popup-wrap.check").removeClass("is-active");
-                $(".popup-overlay").removeClass("is-active");
-
-                let quNo = $("#QuNo").val();
-
-                if (!quNo) {
-                    alert("找不到編輯資料!");
-                }
-                else {
-                    window.location.href = "@Url.Action("Edit", "Bou")/?QuNo=" + quNo;
-                }
-            });
-    });
-
-    //首筆資料
-    $(function () {
-        $('.tool-btn-first').on('click', function () {
-            //先清空錨點
-            let firstDataItem = $('.data-item.active');
-
-            if (firstDataItem.length != 0) {
-                firstDataItem.removeClass('active');
-            }
-
-            $('.data-item').each(function (i, v) {
-                if (i === 0) {
-                    let firstItem = $(v).children('.f-1.bou10').text();
-
-                    $(v).addClass('active');
-
-                    let el = document.querySelector('.data-item.active');
-
-                    el.scrollIntoView(true);
-
-                    $.ajax({
-                        url: "@Url.Action("Search", "Bou")",
-                        type: "POST",
-                        data: { QuNo: firstItem },
-                        success: function (data) {
-                            $("#CoNo").combobox('setValue', data.coNo);
-                            $("#QuDate").val(data.quDate);
-                            $("#QuNo").val(data.quNo);
-                            $("#Corp").val(data.corp);
-                            $("#Atte").val(data.atte);
-                            $("#Tel").val(data.tel);
-                            $("#Fax").val(data.fax);
-                            $("#SendDate").val(data.sendDate);
-                            $("#Payment").val(data.payment);
-                            $("#Ntus").val(data.ntus);
-                            $("#SendAddr").val(data.sendAddr);
-                            $("#Sales").combobox('setValue', data.sales);
-                            $("#Userid").val(data.userid);
-                            $("#PaperTail").combobox('setValue', data.paperTail);
-                            $("#YnPass").val(data.ynPass);
-                            $("#Memo").combobox('setText', data.memo);
-                            $("#Total").val(data.total);
-                            $("#Total0").val(data.total0);
-                            $("#Total1").val(data.total1);
-
-                            //先把清單資料清空
-                            $('.sticky').nextAll('tr').empty();
-                            if (data.bou20List != null && data.bou20List.length > 0) {
-                                $.each(data.bou20List, function (i, v) {
-                                    $('.sticky').after('<tr><td class="ta-center">' + v.serno + '</td>' +
-                                        '<td class= "ta-center" > ' + v.partNo + '</td >' +
-                                        '<td class= "ta-center" > ' + v.spec + '</td >' +
-                                        '<td class= "ta-center" > ' + v.qty + '</td >' +
-                                        '<td class= "ta-center" > ' + v.unit + '</td >' +
-                                        '<td class= "ta-center" > ' + v.taxType + '</td >' +
-                                        '<td class= "ta-center" > ' + v.price + '</td >' +
-                                        '<td class= "ta-center" > ' + v.discount + '</td >' +
-                                        '<td class= "ta-center" > ' + v.amount + '</td >' +
-                                        '<td class= "ta-center" > ' + v.sPrice + '</td >' +
-                                        '<td class= "ta-center" > ' + v.profit + '</td >' +
-                                        '<td class= "ta-center" > ' + v.memo + '</td ></tr > ');
-                                });
-                            }
-
-                        }
-                    });
-
-                    @*window.location.href = "@Url.Action("Index", "Stock20")/?SpNo=" + firstItem;*@
-                }
-            });
-        });
-    });
-
-    //末筆資料
-    $(function () {
-        $('.tool-btn-last').on('click', function () {
-            //先清空錨點
-            let lastDataItem = $('.data-item.active');
-
-            if (lastDataItem.length != 0 ) {
-                lastDataItem.removeClass('active');
-            }
-
-            //找出資料總比數
-            let dataItem = $('.data-item');
-            let length = dataItem.length;
-
-            //找出最後一筆資料
-            dataItem.each(function (i, v) {
-                if (i === (length - 1)) {
-                    let quNo = $(v).children('.f-1.bou10').text();
-                    $(v).addClass('active');
-
-                    let el = document.querySelector('.data-item.active');
-
-                    el.scrollIntoView(true);
-
-                    $.ajax({
-                        url: "@Url.Action("Search", "Bou")",
-                        type: "POST",
-                        data: { QuNo: quNo },
-                        success: function (data) {
-                            $("#CoNo").combobox('setValue', data.coNo);
-                            $("#QuDate").val(data.quDate);
-                            $("#QuNo").val(data.quNo);
-                            $("#Corp").val(data.corp);
-                            $("#Atte").val(data.atte);
-                            $("#Tel").val(data.tel);
-                            $("#Fax").val(data.fax);
-                            $("#SendDate").val(data.sendDate);
-                            $("#Payment").val(data.payment);
-                            $("#Ntus").val(data.ntus);
-                            $("#SendAddr").val(data.sendAddr);
-                            $("#Sales").combobox('setValue', data.sales);
-                            $("#Userid").val(data.userid);
-                            $("#PaperTail").combobox('setValue', data.paperTail);
-                            $("#YnPass").val(data.ynPass);
-                            $("#Memo").combobox('setText', data.memo);
-                            $("#Total").val(data.total);
-                            $("#Total0").val(data.total0);
-                            $("#Total1").val(data.total1);
-
-                            //先把清單資料清空
-                            $('.sticky').nextAll('tr').empty();
-                            if (data.bou20List != null && data.bou20List.length > 0) {
-                                $.each(data.bou20List, function (i, v) {
-                                    $('.sticky').after('<tr><td class="ta-center">' + v.serno + '</td>' +
-                                        '<td class= "ta-center" > ' + v.partNo + '</td >' +
-                                        '<td class= "ta-center" > ' + v.spec + '</td >' +
-                                        '<td class= "ta-center" > ' + v.qty + '</td >' +
-                                        '<td class= "ta-center" > ' + v.unit + '</td >' +
-                                        '<td class= "ta-center" > ' + v.taxType + '</td >' +
-                                        '<td class= "ta-center" > ' + v.price + '</td >' +
-                                        '<td class= "ta-center" > ' + v.discount + '</td >' +
-                                        '<td class= "ta-center" > ' + v.amount + '</td >' +
-                                        '<td class= "ta-center" > ' + v.sPrice + '</td >' +
-                                        '<td class= "ta-center" > ' + v.profit + '</td >' +
-                                        '<td class= "ta-center" > ' + v.memo + '</td ></tr > ');
-                                });
-                            }
-
-                        }
-                    });
-
-                    @*window.location.href = "@Url.Action("Index", "Stock20")/?SpNo=" + spNo;*@
-                }
-            });
-        });
-    });
-
-    //下一筆資料
-    $(function () {
-        $(".tool-btn-next").on('click', function () {
-
-            if ($('.data-item.active').length == 0) {
-                alert("請選擇起始資料");
-
-                return;
-            }
-
-            //找出下一個錨點
-            var nextClass = $('.data-item.active').next();
-            var quNo = $('.data-item.active').next().children('.f-1.bou10').text();
-
-            if (nextClass.length == 0) {
-                alert("已沒有下一筆資料")
-
-                return;
-            }
-
-            //刪除舊錨點，新增新錨點
-            nextClass.addClass('active');
-            nextClass.prev().removeClass('active');
-
-            let el = document.querySelector('.data-item.active');
-
-            el.scrollIntoView(true);
-
-            $.ajax({
-                        url: "@Url.Action("Search", "Bou")",
-                        type: "POST",
-                        data: { QuNo: quNo },
-                        success: function (data) {
-                            $("#CoNo").combobox('setValue', data.coNo);
-                            $("#QuDate").val(data.quDate);
-                            $("#QuNo").val(data.quNo);
-                            $("#Corp").val(data.corp);
-                            $("#Atte").val(data.atte);
-                            $("#Tel").val(data.tel);
-                            $("#Fax").val(data.fax);
-                            $("#SendDate").val(data.sendDate);
-                            $("#Payment").val(data.payment);
-                            $("#Ntus").val(data.ntus);
-                            $("#SendAddr").val(data.sendAddr);
-                            $("#Sales").combobox('setValue', data.sales);
-                            $("#Userid").val(data.userid);
-                            $("#PaperTail").combobox('setValue', data.paperTail);
-                            $("#YnPass").val(data.ynPass);
-                            $("#Memo").combobox('setText', data.memo);
-                            $("#Total").val(data.total);
-                            $("#Total0").val(data.total0);
-                            $("#Total1").val(data.total1);
-
-                            //先把清單資料清空
-                            $('.sticky').nextAll('tr').empty();
-                            if (data.bou20List != null && data.bou20List.length > 0) {
-                                $.each(data.bou20List, function (i, v) {
-                                    $('.sticky').after('<tr><td class="ta-center">' + v.serno + '</td>' +
-                                        '<td class= "ta-center" > ' + v.partNo + '</td >' +
-                                        '<td class= "ta-center" > ' + v.spec + '</td >' +
-                                        '<td class= "ta-center" > ' + v.qty + '</td >' +
-                                        '<td class= "ta-center" > ' + v.unit + '</td >' +
-                                        '<td class= "ta-center" > ' + v.taxType + '</td >' +
-                                        '<td class= "ta-center" > ' + v.price + '</td >' +
-                                        '<td class= "ta-center" > ' + v.discount + '</td >' +
-                                        '<td class= "ta-center" > ' + v.amount + '</td >' +
-                                        '<td class= "ta-center" > ' + v.sPrice + '</td >' +
-                                        '<td class= "ta-center" > ' + v.profit + '</td >' +
-                                        '<td class= "ta-center" > ' + v.memo + '</td ></tr > ');
-                                });
-                            }
-
-                        }
-                    });
-
-            @*window.location.href = "@Url.Action("Index", "Stock20")/?SpNo=" + nextClassValue;*@
-        });
-    });
-
-    //上一筆資料
-    $(function () {
-        $(".tool-btn-prev").on('click', function () {
-
-            if ($('.data-item.active').length == 0) {
-                alert("請選擇起始資料");
-
-                return;
-            }
-
-            //找出上一個錨點
-            var prevClass = $('.data-item.active').prev();
-            var quNo = $('.data-item.active').prev().children('.f-1.bou10').text();
-
-            if (prevClass.length == 0) {
-                alert("已沒有上一筆資料")
-
-                return;
-            }
-
-            //刪除舊錨點，新增新錨點
-            prevClass.addClass('active');
-            prevClass.next().removeClass('active');
-
-            let el = document.querySelector('.data-item.active');
-
-            el.scrollIntoView(true);
-
-            $.ajax({
-                url: "@Url.Action("Search", "Bou")",
-                type: "POST",
-                data: { QuNo: quNo },
-                success: function (data) {
-                    $("#CoNo").combobox('setValue', data.coNo);
-                    $("#QuDate").val(data.quDate);
-                    $("#QuNo").val(data.quNo);
-                    $("#Corp").val(data.corp);
-                    $("#Atte").val(data.atte);
-                    $("#Tel").val(data.tel);
-                    $("#Fax").val(data.fax);
-                    $("#SendDate").val(data.sendDate);
-                    $("#Payment").val(data.payment);
-                    $("#Ntus").val(data.ntus);
-                    $("#SendAddr").val(data.sendAddr);
-                    $("#Sales").combobox('setValue', data.sales);
-                    $("#Userid").val(data.userid);
-                    $("#PaperTail").combobox('setValue', data.paperTail);
-                    $("#YnPass").val(data.ynPass);
-                    $("#Memo").combobox('setText', data.memo);
-                    $("#Total").val(data.total);
-                    $("#Total0").val(data.total0);
-                    $("#Total1").val(data.total1);
-
-                    //先把清單資料清空
-                    $('.sticky').nextAll('tr').empty();
-                    if (data.bou20List != null && data.bou20List.length > 0) {
-                        $.each(data.bou20List, function (i, v) {
-                            $('.sticky').after('<tr><td class="ta-center">' + v.serno + '</td>' +
-                                '<td class= "ta-center" > ' + v.partNo + '</td >' +
-                                '<td class= "ta-center" > ' + v.spec + '</td >' +
-                                '<td class= "ta-center" > ' + v.qty + '</td >' +
-                                '<td class= "ta-center" > ' + v.unit + '</td >' +
-                                '<td class= "ta-center" > ' + v.taxType + '</td >' +
-                                '<td class= "ta-center" > ' + v.price + '</td >' +
-                                '<td class= "ta-center" > ' + v.discount + '</td >' +
-                                '<td class= "ta-center" > ' + v.amount + '</td >' +
-                                '<td class= "ta-center" > ' + v.sPrice + '</td >' +
-                                '<td class= "ta-center" > ' + v.profit + '</td >' +
-                                '<td class= "ta-center" > ' + v.memo + '</td ></tr > ');
-                        });
-                    }
-
-                }
-            });
-
-            @*window.location.href = "@Url.Action("Index", "Stock20")/?SpNo=" + prevClassValue;*@
-        });
-    });
-
-    //找出資料
-    $(function () {
-        $('.data-item').each(function (i, v) {
-            $(this).on('click', function () {
-
-                $('.data-item').each(function (i, v) {
-                   $(this).removeClass('active');
-                });
-
-                let quNo = $(this).children('.f-1.bou10').text();
-
-                $(this).addClass('active');
-
-                $.ajax({
-                url: "@Url.Action("Search", "Bou")",
-                type: "POST",
-                data: { QuNo: quNo },
-                success: function (data) {
-                    $("#CoNo").combobox('setValue', data.coNo);
-                    $("#QuDate").val(data.quDate);
-                    $("#QuNo").val(data.quNo);
-                    $("#Corp").val(data.corp);
-                    $("#Atte").val(data.atte);
-                    $("#Tel").val(data.tel);
-                    $("#Fax").val(data.fax);
-                    $("#SendDate").val(data.sendDate);
-                    $("#Payment").val(data.payment);
-                    $("#Ntus").val(data.ntus);
-                    $("#SendAddr").val(data.sendAddr);
-                    $("#Sales").combobox('setValue', data.sales);
-                    $("#Userid").val(data.userid);
-                    $("#PaperTail").combobox('setValue', data.paperTail);
-                    $("#YnPass").val(data.ynPass);
-                    $("#Memo").combobox('setText', data.memo);
-                    $("#Total").val(data.total);
-                    $("#Total0").val(data.total0);
-                    $("#Total1").val(data.total1);
-
-                    //先把清單資料清空
-                    $('.sticky').nextAll('tr').empty();
-                    if (data.bou20List != null && data.bou20List.length > 0) {
-                        $.each(data.bou20List, function (i, v) {
-                            $('.sticky').after('<tr><td class="ta-center">' + v.serno + '</td>' +
-                                '<td class= "ta-center" > ' + v.partNo + '</td >' +
-                                '<td class= "ta-center" > ' + v.spec + '</td >' +
-                                '<td class= "ta-center" > ' + v.qty + '</td >' +
-                                '<td class= "ta-center" > ' + v.unit + '</td >' +
-                                '<td class= "ta-center" > ' + v.taxType + '</td >' +
-                                '<td class= "ta-center" > ' + v.price + '</td >' +
-                                '<td class= "ta-center" > ' + v.discount + '</td >' +
-                                '<td class= "ta-center" > ' + v.amount + '</td >' +
-                                '<td class= "ta-center" > ' + v.sPrice + '</td >' +
-                                '<td class= "ta-center" > ' + v.profit + '</td >' +
-                                '<td class= "ta-center" > ' + v.memo + '</td ></tr > ');
-                        });
-                    }
-
-                }
-            });
-
-                @*window.location.href = "@Url.Action("Index", "Stock20")/?SpNo=" + spNo;*@
-            });
-        });
-    });
-
-    //收尋
+    // 查詢
     $('.tool-btn-search').on('click', function () {
-        $(".popup-wrap.check").addClass("is-active");
-        $(".popup-overlay").addClass("is-active");
-
-        //取消
-        $('.btn-cancel.small.check').on('click', function () {
-
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-        });
-
-        //確定
-        $('.btn-submit.small.check').on('click', function () {
-            $('#IsSearch').val(true);
-
-            //清除資料
-            $("#CoNo").combobox('setValue', '');
-            $("#QuDate").val('');
-            $("#QuNo").val('');
-            $("#Corp").val('');
-            $("#Atte").val('');
-            $("#Tel").val('');
-            $("#Fax").val('');
-            $("#SendDate").val('');
-            $("#Payment").val('');
-            $("#Ntus").val('NTD');
-            $("#SendAddr").val('');
-            $("#Sales").combobox('setValue', '');
-            $("#Userid").val('');
-            $("#PaperTail").combobox('setValue', '');
-            $("#YnPass").val('');
-            $("#Memo").combobox('setText', '');
-            $("#Total").val('');
-            $("#Total0").val('');
-            $("#Total1").val('');
-
-            //清除readonly屬性
-            $("#CoNo").combobox('readonly', false);
-            $("#QuDate").removeAttr('readonly');
-            $("#QuNo").removeAttr('readonly');
-            $("#Corp").removeAttr('readonly');
-            $("#Atte").removeAttr('readonly');
-            $("#Tel").removeAttr('readonly');
-            $("#Fax").removeAttr('readonly');
-            $("#SendDate").removeAttr('readonly');
-            $("#Payment").removeAttr('readonly');
-            $("#Ntus").val('NTD');
-            $("#SendAddr").removeAttr('readonly');
-            $("#Sales").combobox('readonly', false);
-            $("#Userid").removeAttr('readonly');
-            $("#PaperTail").combobox('readonly', false);
-            $("#YnPass").removeAttr('readonly');
-            $("#Memo").combobox('readonly', false);
-
-            $(".popup-wrap.check").removeClass("is-active");
-            $(".popup-overlay").removeClass("is-active");
-            });
-    });
-
-    //清除搜尋資料
-    $('.btn-clean.search').on('click', function () {
-
-        //先清除所有資料的綁定狀態
-        $('.data-item').each(function (i, v) {
-            $(this).removeClass('active');
-        });
-
-        //清除資料
-        $("#CoNo").combobox('setValue', '');
-        $("#QuDate").val('');
-        $("#QuNo").val('');
-        $("#Corp").val('');
-        $("#Atte").val('');
-        $("#Tel").val('');
-        $("#Fax").val('');
-        $("#SendDate").val('');
-        $("#Payment").val('');
-        $("#Ntus").val('NTD');
-        $("#SendAddr").val('');
-        $("#Sales").combobox('setValue', '');
-        $("#Userid").val('');
-        $("#PaperTail").combobox('setValue', '');
-        $("#YnPass").val('');
-        $("#Memo").combobox('setText', '');
-        $("#Total").val('');
-        $("#Total0").val('');
-        $("#Total1").val('');
-    });
-
-    //新增明細資料
-    $("#AddDetail").on('click', function () {
-        let quNo = $("#QuNo").val();
-
-        if (quNo == '') {
-            alert("請選擇檔案!")
-        }
-        else {
-
-            window.location.href = "@Url.Action("IndexDetail", "Bou")/?QuNo=" + quNo;
-        }
-    });
-
-    // TABs
-    $(function () {
-        $(".tabs-item:first").addClass("is-active");
-        $(".tabs-content:first").addClass("is-active");
-        $(".tabs-item").click(function () {
-            $(this).addClass("is-active");
-            $(this).siblings().removeClass("is-active");
-            $(".tabs-content").siblings().removeClass("is-active");
-            $(".tabs-content").eq($(this).index()).addClass("is-active");
-        });
-    });
+        ClearInputs('#form');
+        $('.sticky').nextAll('tr').empty();
+        ToolsControl(false);
+    })
 </script>

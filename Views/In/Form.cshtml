@@ -341,7 +341,6 @@
                         vendorId:vendorNo
                     })
                     .done(function(response){
-                        console.log(response);
                         if(response.onLoadSuccess && response.data){
                             row.find('[name$=".Price"]').val(response.data.price || '');
                             row.find('[name$=".Discount"]').val(response.data.discount || '');

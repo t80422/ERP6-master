@@ -2,7 +2,7 @@
 
 namespace ERP6.ViewModels.Bou
 {
-    public class IndexViewModels
+    public class IndexViewModel:FormVM
     {
         public List<string> List { get; set; }
     }

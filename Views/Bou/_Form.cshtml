@@ -1,0 +1,432 @@
+﻿@model ERP6.ViewModels.Bou.FormVM
+
+<div class="inside-wrap">
+    <div class="inside-overflow">
+        <div class="form-wrap">
+            <!-- 錯誤訊息 -->
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <!-- 表頭 -->
+            <div class="form-group">
+                <div class="form-row">
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.QuDate">*報價日期</label>
+                            <input asp-for="Bou10.QuDate" type="date" required="@(ViewBag.Type != "Index")" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.CoNo">*客戶編號</label>
+                            <input asp-for="Bou10.CoNo" class="easyui-combobox" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.QuNo">報價單號</label>
+                            <input asp-for="Bou10.QuNo" readonly="@(ViewBag.Type != "Index")" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Corp">公司名稱</label>
+                            <input asp-for="Bou10.Corp" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Atte">聯絡人</label>
+                            <input asp-for="Bou10.Atte" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Tel">連絡電話</label>
+                            <input asp-for="Bou10.Tel" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Fax">傳真</label>
+                            <input asp-for="Bou10.Fax" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.SendDate">生效日期</label>
+                            <input asp-for="Bou10.SendDate" type="date" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Payment">付款方式</label>
+                            <input asp-for="Bou10.Payment" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.SendAddr">送貨地址</label>
+                            <input asp-for="Bou10.SendAddr" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Sales">業務代號</label>
+                            <input asp-for="Bou10.Sales" class="easyui-combobox" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-s">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Memo">備註</label>
+                            <input asp-for="Bou10.Memo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 新增明細 -->
+            @if (ViewBag.Type != "Index")
+            {
+                <div class="form-link">
+                    <button type="button" id="AddDetail" class="link-add">
+                        <i></i><span>新增明細</span>
+                    </button>
+                </div>
+            }
+            <!-- 明細 -->
+            <div class="table2-wrap pad-t20 pad-b20 pad-r30 pad-l30">
+                <!-- 標題 -->
+                <div class="table2-title">
+                    <div class="tabs-item">明細資料</div>
+                </div>
+                <!-- 列表 -->
+                <div class="table2-overflow">
+                    <div class="table2-main">
+                        <div class="tabs-content">
+                            <div class="table-width">
+                                <table>
+                                    <!-- 標題 -->
+                                    <tr class="sticky">
+                                        @if (ViewBag.Type != "Index")
+                                        {
+                                            <th class="p-5 ta-center">
+                                                <span>操作</span>
+                                            </th>
+                                        }
+                                        <th class="p-5 ta-center">
+                                            <span>序號</span>
+                                        </th>
+                                        <th class="p-19 ta-center">
+                                            <span>產品</span>
+                                        </th>
+                                        <th class="p-8 ta-center">
+                                            <span>數量</span>
+                                        </th>
+                                        <th class="p-5 ta-center">
+                                            <span>單位</span>
+                                        </th>
+                                        <th class="p-8 ta-center">
+                                            <span>稅別</span>
+                                        </th>
+                                        <th class="p-8 ta-center">
+                                            <span>單價</span>
+                                        </th>
+                                        <th class="p-8 ta-center">
+                                            <span>折扣率</span>
+                                        </th>
+                                        <th class="p-8 ta-center">
+                                            <span>金額</span>
+                                        </th>
+                                        <th class="p-8 ta-center">
+                                            <span>建議售價</span>
+                                        </th>
+                                        <th class="p-8 ta-center">
+                                            <span>毛利率</span>
+                                        </th>
+                                        <th class="p-10 ta-center">
+                                            <span>備註</span>
+                                        </th>
+                                    </tr>
+                                    <!-- 內容 -->
+                                    @if (Model.Bou20List != null && Model.Bou20List.Count > 0)
+                                    {
+                                        for (int i = 0; i < Model.Bou20List.Count; i++)
+                                        {
+                                            <tr>
+                                                @if (ViewBag.Type != "Index")
+                                                {
+                                                    <td class="ta-center">
+                                                        <span class="delItem">X</span>
+                                                    </td>
+                                                }
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].Serno" class="table-inp" readonly />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].PartNo" class="table-inp easyui-combobox" />
+                                                    <input asp-for="Bou20List[i].Spec" class="table-inp" type="hidden" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].Qty" class="table-inp" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].Unit" class="table-inp" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].TaxType" class="table-inp" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].Price" class="table-inp" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].Discount" class="table-inp" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].Amount" class="table-inp" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].SPrice" class="table-inp" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].Profit" class="table-inp" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].Memo" class="table-inp" />
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 表尾 -->
+            <div class="form-group">
+                <div class="form-row">
+                    <div class="form-flex f-1">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Total1">應稅合計</label>
+                            <input asp-for="Bou10.Total1" readonly />
+                        </div>
+                    </div>
+                    <div class="form-flex f-1">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Total0">免稅合計</label>
+                            <input asp-for="Bou10.Total0" readonly />
+                        </div>
+                    </div>
+                    <div class="form-flex f-1">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Total">金額總計</label>
+                            <input asp-for="Bou10.Total" readonly />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-flex f-1">
+                        <div class="form-input">
+                            <label asp-for="Bou10.Userid">輸入人員</label>
+                            <input asp-for="Bou10.Userid" readonly />
+                        </div>
+                    </div>
+                    <div class="form-flex f-1">
+                        <div class="form-input">
+                            <label asp-for="Bou10.PaperTail">表尾</label>
+                            <input asp-for="Bou10.PaperTail" />
+                        </div>
+                    </div>
+                    <div class="form-flex f-1">
+                        <div class="form-input">
+                            <label asp-for="Bou10.YnPass">確認</label>
+                            <input asp-for="Bou10.YnPass" readonly />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        //初始化所有現有的產品清單
+        initProductCombobox('.table-inp.easyui-combobox');
+
+        // 客戶選單
+        $('#Bou10_CoNo').combobox({
+            url: '@Url.Action("AjaxCustomerForEasyUI", "Ajaxs")',
+            valueField: 'id',
+            textField: 'text',
+            onSelect: function (data) {
+                getCustomerData(data.id);
+            }
+        });
+
+        // 客戶資料
+        async function getCustomerData(coNo) {
+            const response = await fetch(`@Url.Action("GetCustomerInfo")?coNo=${coNo}`);
+
+            if (response.ok) {
+                const data = await response.json();
+
+                $('#Bou10_Corp').val(data.company);
+                $('#Bou10_Atte').val(data.sales);
+                $('#Bou10_Tel').val(data.tel1);
+                $('#Bou10_Fax').val(data.fax);
+                $('#Bou10_Payment').val(data.payment);
+                $('#Bou10_SendAddr').val(data.sendaddr);
+                $('#Bou10_Sales').combobox('setValue', data.peNo);
+            } else {
+                alert('客戶資料取得失敗');
+            }
+        }
+
+        // 業務人員
+        $('#Bou10_Sales').combobox({
+            url: "@Url.Action("AjaxSalesForEasyUI", "Ajaxs")",
+            valueField: 'id',
+            textField: 'text'
+        });
+
+        // 新增明細
+        $("#AddDetail").on("click", function () {
+            var rowIndex = $("table tr").not(".sticky").length; // 計算現有的非 sticky 行數來確定新行的索引
+            var newRowHtml =
+                '<tr>' +
+                '<td class="ta-center">' +
+                '<span class="delItem">X</span>' +
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].Serno" class="table-inp" value="' + (rowIndex + 1) + '" readonly />' +
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].PartNo" class="table-inp easyui-combobox" />' + // 產品
+                '<input name="Bou20List[' + rowIndex + '].Spec" class="table-inp" type="hidden" />' + // 規格
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].Qty" class="table-inp" />' + // 數量
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].Unit" class="table-inp" />' + // 單位
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].TaxType" class="table-inp" />' + // 稅別
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].Price" class="table-inp" />' + // 單價
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].Discount" class="table-inp" />' + // 折扣率
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].Amount" class="table-inp" readonly />' + // 金額
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].SPrice" class="table-inp" />' + // 建議售價
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].Profit" class="table-inp" value="0" />' + // 毛利率
+                '</td>' +
+                '<td class="ta-center">' +
+                '<input name="Bou20List[' + rowIndex + '].Memo" class="table-inp" />' + // 備註
+                '</td>' +
+                '</tr>';
+
+            $("table").append(newRowHtml); // 將新行添加到表格中
+
+            var $newCmb = $('input[name="Bou20List[' + rowIndex + '].PartNo"]');
+            initProductCombobox($newCmb);
+        });
+
+        // 刪除明細
+        $("table").on("click", ".delItem", function () {
+            $(this).closest("tr").remove();
+
+            // 重新計算並更新序號和 input 的 name 屬性及 Serno 值
+            $("table tr").not(".sticky").each(function (index) {
+                var rowIndex = index;
+                // 更新序號顯示以及 Serno 的值
+                $(this).find('input[name$=".Serno"]').val(rowIndex + 1);
+                // 更新 input 元素的 name 屬性中的索引
+                $(this).find("input").each(function () {
+                    var oldName = $(this).attr("name");
+                    if (oldName) {
+                        // 使用正規表達式替換掉 Bou20List[數字].
+                        var newName = oldName.replace(/Bou20List\[\d+\]/, "Bou20List[" + rowIndex + "]");
+                        $(this).attr("name", newName);
+                    }
+                });
+            });
+            updateTotals(); // 重新計算總計
+        });
+
+        //初始化產品列表
+        function initProductCombobox(selector) {
+            $(selector).each(function () {
+                var $this = $(this);
+                $this.combobox({
+                    url: '@Url.Action("GetProducts")',
+                    method: 'get',
+                    valueField: 'id',
+                    textField: 'text',
+                    prompt: '請選擇商品',
+                    onSelect: function (data) {
+                        $row = $this.closest('tr');
+
+                        $row.find('[name$=".Spec"]').val(data.data.spec);
+                        $row.find('[name$=".Unit"]').val(data.data.unit);
+                        $row.find('[name$=".TaxType"]').val(data.data.taxType);
+                        $row.find('[name$=".Price"]').val(data.data.price1);
+                        $row.find('[name$=".SPrice"]').val(data.data.sPrice1);
+                        calculateAmount($row); // 選擇產品後重新計算金額
+                    },
+                });
+            })
+        }
+
+    // 監聽數量、單價、折扣率的變動
+    $("table").on("input", 'input[name$=".Qty"], input[name$=".Price"], input[name$=".Discount"]', function () {
+        var $row = $(this).closest('tr');
+        calculateAmount($row);
+    });
+
+    // 計算金額
+    function calculateAmount(row) {
+        var qty = parseFloat(row.find('input[name$=".Qty"]').val()) || 0;
+        var price = parseFloat(row.find('input[name$=".Price"]').val()) || 0;
+        var discount = parseFloat(row.find('input[name$=".Discount"]').val()) || 0;
+
+        // 公式: 單價 * 數量 * (100 - 折扣率) / 100
+        var amount = price * qty * (100 - discount) / 100;
+
+        row.find('input[name$=".Amount"]').val(amount.toFixed(1)); // 將金額格式化為一位小數
+        updateTotals();
+    }
+
+    // 更新總計
+    function updateTotals() {
+        var totalTaxable = 0; // 應稅合計
+        var totalExempt = 0;  // 免稅合計
+
+        $("table tr").not(".sticky").each(function () {
+            var $row = $(this);
+            var amount = parseFloat($row.find('input[name$=".Amount"]').val()) || 0;
+            var taxType = $row.find('input[name$=".TaxType"]').val();
+
+            if (taxType === "應稅") {
+                totalTaxable += amount;
+            } else if (taxType === "免稅") {
+                totalExempt += amount;
+            }
+        });
+
+        $('#Bou10_Total1').val(totalTaxable.toFixed(1));
+        $('#Bou10_Total0').val(totalExempt.toFixed(1));
+        $('#Bou10_Total').val((totalTaxable + totalExempt).toFixed(1)); // 計算總金額並更新
+    }
+    });
+</script>
