@@ -48,7 +48,11 @@ namespace ERP6.Controllers
         // 詳細
         public async Task<IActionResult> Detail(string bouNo)
         {
-            var bou20s = await _bou20Rep.GetByBouNoAsync(bouNo);
+            var bou10 = await _bou10Rep.GetByIdAsync(bouNo);
+            var cus = await _cusRep.GetByIdAsync(bou10.CoNo);
+            var cusType = cus.PriceType;
+
+            var bou20s = await _bou20Rep.GetByBouNoAsync(bouNo, cusType);
             bou20s.Reverse();
 
             var result = new
@@ -137,12 +141,12 @@ namespace ERP6.Controllers
         }
 
         // 修改
-        public async Task<IActionResult> Edit(string quNo)
+        public async Task<IActionResult> Edit(string quNo, string cusType)
         {
             var vm = new FormVM
             {
                 Bou10 = await _bou10Rep.GetByIdAsync(quNo),
-                Bou20List = await _bou20Rep.GetByBouNoAsync(quNo)
+                Bou20List = await _bou20Rep.GetByBouNoAsync(quNo, cusType)
             };
 
             if (!string.IsNullOrEmpty(vm.Bou10.QuDate))
@@ -282,17 +286,45 @@ namespace ERP6.Controllers
         }
 
         // 取得商品
-        public async Task<IActionResult> GetProducts()
+        public async Task<IActionResult> GetProducts(string cusId)
         {
             var data = await _stock10Rep.GetAllAsync();
+            var cus = await _cusRep.GetByIdAsync(cusId);
+            var cusType = cus.PriceType;
             var result = data.Select(x => new
             {
                 id = x.PartNo,
                 text = $"{x.PartNo} {x.Spec}",
-                data = x
+                data = x,
+                pPrice = cusType switch
+                {
+                    "批發價" => (decimal)(x.Price1 ?? 0.0),
+                    "門市價" => (decimal)(x.Price2 ?? 0.0),
+                    "公教價" => (decimal)(x.Price3 ?? 0.0),
+                    _ => 0.0m // 預設價格，如果沒有匹配的客戶類型
+                }
             });
 
             return Json(result);
+        }
+
+        // 取得所有商品類型
+        public async Task<IActionResult> GetAllProductType()
+        {
+            var data = await _stock10Rep.GetAllProductTypeAsync();
+            return Json(data);
+        }
+
+        // 根據產品類型陣列取得產品清單
+        public async Task<IActionResult> GetProductsByTypes([FromBody] List<string> productTypes)
+        {
+            if (productTypes == null || productTypes.Count == 0)
+            {
+                return Json(new List<string>());
+            }
+
+            var data = await _stock10Rep.GetProductsByTypesAsync(productTypes);
+            return Json(data.Select(x => x.PartNo));
         }
 
         // 驗證資料
@@ -315,262 +347,5 @@ namespace ERP6.Controllers
                 ModelState.AddModelError("Bou20List", "明細不能為空");
             }
         }
-
-
-        //#region 主表
-
-        //[Obsolete]
-        ///// <summary>
-        ///// 首頁
-        ///// </summary>
-        ///// <returns></returns>
-        //public async Task<IActionResult> Index_ord(IndexViewModel vm)
-        //{
-        //    try
-        //    {
-        //        #region SelectList
-
-        //        //付款方式清單資料
-        //        ViewBag.PaymentList = new SelectList(_context.Phase20.Where(x => x.Whereuse == "付款方式").ToList(), "Phase", "Phase", string.Empty);
-
-        //        #endregion SelectList
-
-        //        if (!vm.IsSearch)
-        //        {
-        //            //如果有資料的話，帶出來
-        //            if (!string.IsNullOrEmpty(vm.QuNo))
-        //            {
-        //                vm = await (from bou10 in _context.Bou10
-        //                            where bou10.QuNo == vm.QuNo
-        //                            select new IndexViewModel
-        //                            {
-        //                                QuNo = bou10.QuNo,
-        //                                QuDate = !string.IsNullOrEmpty(bou10.QuDate) ?
-        //                                    DateTime.ParseExact(bou10.QuDate, "yyyyMMdd", null).ToString("yyyy-MM-dd") : null,
-        //                                CoNo = bou10.CoNo,
-        //                                Corp = bou10.Corp,
-        //                                Fax = bou10.Fax,
-        //                                Atte = bou10.Atte,
-        //                                Tel = bou10.Tel,
-        //                                SendAddr = bou10.SendAddr,
-        //                                Payment = bou10.Payment,
-        //                                SendDate = !string.IsNullOrEmpty(bou10.SendDate) ?
-        //                                    DateTime.ParseExact(bou10.SendDate, "yyyyMMdd", null).ToString("yyyy-MM-dd") : null,
-        //                                Memo = bou10.Memo,
-        //                                Sales = bou10.Sales,//業務人員
-        //                                Ntus = bou10.Ntus,
-        //                                Total = bou10.Total,
-        //                                Userid = bou10.Userid,
-        //                                PaperTail = bou10.PaperTail,
-        //                                Total1 = bou10.Total1,
-        //                                Total0 = bou10.Total0,
-        //                                YnPass = bou10.YnPass,
-        //                            }).FirstOrDefaultAsync();
-
-        //                //確認資料
-        //                var checkData = _context.Bou20.Where(x => x.QuNo == vm.QuNo).Any();
-
-        //                //找出子表清單
-        //                if (checkData)
-        //                {
-        //                    vm.bou20List = await (from bou20 in _context.Bou20
-        //                                          join stock10 in _context.Stock10
-        //                                          on bou20.PartNo equals stock10.PartNo
-        //                                          where bou20.QuNo == vm.QuNo
-        //                                          select new Bou20List
-        //                                          {
-        //                                              QuNo = bou20.QuNo,
-        //                                              Serno = bou20.Serno,
-        //                                              PartNo = bou20.PartNo,
-        //                                              Spec = bou20.Spec,
-        //                                              Qty = bou20.Qty,
-        //                                              Unit = bou20.Unit,
-        //                                              Price = bou20.Price,
-        //                                              Amount = bou20.Amount,
-        //                                              Discount = bou20.Discount,
-        //                                              Memo = bou20.Memo,
-        //                                              SPrice = bou20.SPrice,
-        //                                              Profit = bou20.Profit,
-        //                                              TaxType = stock10.TaxType,
-        //                                          }).ToListAsync();
-        //                }
-        //            }
-        //        }
-
-        //        vm.bou10List = await (from bou10 in _context.Bou10
-        //                              select new Bou10List
-        //                              {
-        //                                  QuNo = bou10.QuNo,
-        //                                  QuDate = !string.IsNullOrEmpty(bou10.QuDate) ?
-        //                                      DateTime.ParseExact(bou10.QuDate, "yyyyMMdd", null).ToString("yyyy-MM-dd") : null,
-        //                                  CoNo = bou10.CoNo,
-        //                                  Corp = bou10.Corp,
-        //                                  Fax = bou10.Fax,
-        //                                  Atte = bou10.Atte,
-        //                                  Tel = bou10.Tel,
-        //                                  SendAddr = bou10.SendAddr,
-        //                                  Payment = bou10.Payment,
-        //                                  SendDate = !string.IsNullOrEmpty(bou10.SendDate) ?
-        //                                      DateTime.ParseExact(bou10.SendDate, "yyyyMMdd", null).ToString("yyyy-MM-dd") : null,
-        //                                  Memo = bou10.Memo,
-        //                                  Sales = bou10.Sales,//業務人員
-        //                                  Ntus = bou10.Ntus,
-        //                                  Total = bou10.Total,
-        //                                  Userid = bou10.Userid,
-        //                                  PaperTail = bou10.PaperTail,
-        //                                  Total1 = bou10.Total1,
-        //                                  Total0 = bou10.Total0,
-        //                                  YnPass = bou10.YnPass,
-        //                              }).ToListAsync();
-
-        //        if (vm.IsSearch)
-        //        {
-        //            //報價日期
-        //            if (!string.IsNullOrEmpty(vm.QuDate))
-        //            {
-        //                vm.QuDate = vm.QuDate.Replace("-", "");
-
-        //                vm.bou10List = await vm.bou10List.Where(x => x.QuDate == vm.QuDate).ToListAsync();
-        //            }
-
-        //            //客戶編號
-        //            if (!string.IsNullOrEmpty(vm.CoNo))
-        //            {
-        //                vm.bou10List = await vm.bou10List.Where(x => x.CoNo.Contains(vm.CoNo)).ToListAsync();
-        //            }
-
-        //            //報價單號
-        //            if (!string.IsNullOrEmpty(vm.QuNo))
-        //            {
-        //                vm.bou10List = await vm.bou10List.Where(x => x.QuNo.Contains(vm.QuNo)).ToListAsync();
-        //            }
-
-        //            //公司名稱
-        //            if (!string.IsNullOrEmpty(vm.Corp))
-        //            {
-        //                vm.bou10List = await vm.bou10List.Where(x => x.QuNo.Contains(vm.Corp)).ToListAsync();
-        //            }
-
-        //            //聯絡人
-        //            if (!string.IsNullOrEmpty(vm.Atte))
-        //            {
-        //                vm.bou10List = await vm.bou10List.Where(x => x.Atte.Contains(vm.Atte)).ToListAsync();
-        //            }
-
-        //            //聯絡電話
-        //            if (!string.IsNullOrEmpty(vm.Tel))
-        //            {
-        //                vm.bou10List = await vm.bou10List.Where(x => x.Tel.Contains(vm.Tel)).ToListAsync();
-        //            }
-        //        }
-
-        //        return View(vm);
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        throw;
-        //    }
-        //}
-
-        //public async Task<IActionResult> Search(string QuNo)
-        //{
-        //    //先找出主表資料
-        //    IndexViewModel vm = await (from bou10 in _context.Bou10
-        //                               join pepo10 in _context.Pepo10
-        //                               on bou10.Sales equals pepo10.PeNo into ps
-        //                               from pepo10 in ps.DefaultIfEmpty()
-        //                               where bou10.QuNo == QuNo
-        //                               select new IndexViewModel
-        //                               {
-        //                                   QuNo = bou10.QuNo,
-        //                                   QuDate = !string.IsNullOrEmpty(bou10.QuDate) ?
-        //                                       DateTime.ParseExact(bou10.QuDate, "yyyyMMdd", null).ToString("yyyy-MM-dd") : null,
-        //                                   CoNo = bou10.CoNo,
-        //                                   Corp = bou10.Corp,
-        //                                   Fax = bou10.Fax,
-        //                                   Atte = bou10.Atte,
-        //                                   Tel = bou10.Tel,
-        //                                   SendAddr = bou10.SendAddr,
-        //                                   Payment = bou10.Payment,
-        //                                   SendDate = !string.IsNullOrEmpty(bou10.SendDate) ?
-        //                                       DateTime.ParseExact(bou10.SendDate, "yyyyMMdd", null).ToString("yyyy-MM-dd") : null,
-        //                                   Memo = bou10.Memo,
-        //                                   Sales = bou10.Sales,//業務人員
-        //                                   Ntus = bou10.Ntus,
-        //                                   Total = bou10.Total,
-        //                                   Userid = bou10.Userid,
-        //                                   PaperTail = bou10.PaperTail,
-        //                                   Total1 = bou10.Total1,
-        //                                   Total0 = bou10.Total0,
-        //                                   YnPass = bou10.YnPass,
-        //                               }).FirstOrDefaultAsync();
-
-        //    //子表列表資料
-        //    var bou20List = await (from bou20 in _context.Bou20
-        //                           join stock10 in _context.Stock10
-        //                           on bou20.PartNo equals stock10.PartNo
-        //                           where bou20.QuNo == QuNo
-        //                           select new Bou20List
-        //                           {
-        //                               QuNo = bou20.QuNo,
-        //                               Serno = bou20.Serno,
-        //                               PartNo = bou20.PartNo,
-        //                               Spec = bou20.Spec,
-        //                               Qty = bou20.Qty,
-        //                               Unit = bou20.Unit,
-        //                               Price = bou20.Price,
-        //                               Amount = bou20.Amount,
-        //                               Discount = bou20.Discount,
-        //                               Memo = bou20.Memo,
-        //                               SPrice = bou20.SPrice,
-        //                               Profit = bou20.Profit,
-        //                               TaxType = stock10.TaxType,
-        //                           }).ToListAsync();
-
-        //    if (bou20List != null)
-        //    {
-        //        vm.bou20List = bou20List;
-        //    }
-
-        //    return Json(vm);
-        //}
-
-       
-
-        //public async Task<IActionResult> SearchDetail(string PartNo, int SerNo)
-        //{
-        //    try
-        //    {
-        //        var data = await (from bou20 in _context.Bou20
-        //                          join stock10 in _context.Stock10
-        //                          on bou20.PartNo equals stock10.PartNo
-        //                          where bou20.PartNo == PartNo && bou20.Serno == SerNo
-        //                          select new
-        //                          {
-        //                              QuNo = bou20.QuNo,
-        //                              Serno = bou20.Serno,
-        //                              PartNo = bou20.PartNo,
-        //                              Spec = bou20.Spec,
-        //                              Qty = bou20.Qty,
-        //                              Unit = bou20.Unit,
-        //                              Price = bou20.Price,
-        //                              Amount = bou20.Amount,
-        //                              Discount = bou20.Discount,
-        //                              Memo = bou20.Memo,
-        //                              SPrice = bou20.SPrice,
-        //                              Profit = bou20.Profit,
-        //                              TaxType = stock10.TaxType,
-        //                          }).FirstOrDefaultAsync();
-
-        //        return Json(data);
-        //    }
-        //    catch (Exception e)
-        //    {
-
-        //        throw;
-        //    }
-        //}
-
-       
     }
 }

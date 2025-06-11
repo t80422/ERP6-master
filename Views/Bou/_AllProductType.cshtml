@@ -1,0 +1,390 @@
+<div id="productSelectorModal" class="simple-modal" style="display: none;">
+    <div class="simple-modal-overlay" onclick="closeModal('productSelectorModal')"></div>
+    <div class="simple-modal-content">
+        <!-- 標題列 -->
+        <div class="simple-modal-header">
+            <h3>全品項輸入</h3>
+            <button type="button" class="simple-modal-close"
+                onclick="closeModal('productSelectorModal')">&times;</button>
+        </div>
+
+        <!-- 內容區域 -->
+        <div class="simple-modal-body">
+            <div class="modal-row">
+                <!-- 左側選項區域 -->
+                <div class="modal-left">
+                    <!-- 全選區域 -->
+                    <div class="select-all-area">
+                        <label>
+                            <input type="checkbox" id="productSelectorModalSelectAll"> 全選項目
+                        </label>
+                    </div>
+
+                    <!-- 項目列表 -->
+                    <div class="items-list" id="productSelectorModalItemList">
+                        <div class="loading-message">載入中...</div>
+                    </div>
+                </div>
+
+                <!-- 右側操作區域 -->
+                <div class="modal-right">
+                    <div class="action-buttons">
+                        <button type="button" class="btn-confirm"
+                            onclick="confirmSelection('productSelectorModal')">確定選擇</button>
+                        <button type="button" class="btn-cancel"
+                            onclick="closeModal('productSelectorModal')">取消</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .simple-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+    }
+
+    .simple-modal-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .simple-modal-content {
+        position: relative;
+        background: white;
+        margin: 50px auto;
+        width: 80%;
+        max-width: 800px;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .simple-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .simple-modal-header h3 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .simple-modal-close {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: white;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .simple-modal-close:hover {
+        opacity: 0.7;
+    }
+
+    .simple-modal-body {
+        padding: 0;
+    }
+
+    .modal-row {
+        display: flex;
+        min-height: 400px;
+    }
+
+    .modal-left {
+        flex: 2;
+        border-right: 1px solid #eee;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modal-right {
+        flex: 1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .select-all-area {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .select-all-area label {
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .items-list {
+        flex: 1;
+        overflow-y: auto;
+        max-height: 300px;
+    }
+
+    .item-row {
+        padding: 10px 15px;
+        border-bottom: 1px solid #f0f0f0;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .item-row:hover {
+        background-color: #f8f9fa;
+    }
+
+    .item-row.selected {
+        background-color: #e7f3ff;
+    }
+
+    .item-row label {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .item-row input {
+        margin-right: 10px;
+    }
+
+    .item-text {
+        font-weight: 500;
+    }
+
+    .item-description {
+        font-size: 12px;
+        color: #666;
+        margin-top: 2px;
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .action-buttons button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+    .btn-confirm {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-confirm:hover {
+        background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    }
+
+    .btn-cancel {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-cancel:hover {
+        background: #c82333;
+    }
+
+    .loading-message {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+    }
+</style>
+
+<script>
+    // 全域變數
+    window.modalData = window.modalData || {};
+    window.modalData['productSelectorModal'] = {
+        selectedItems: [],
+        allItems: []
+    };
+
+    // 開啟彈出視窗
+    function openModal(modalId) {
+        document.getElementById(modalId).style.display = 'block';
+    }
+
+    // 關閉彈出視窗
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+    }
+
+    // 載入數據
+    function loadModalData(modalId, data) {
+        window.modalData[modalId].allItems = data;
+        renderItems(modalId, data);
+    }
+
+    // 渲染項目列表
+    function renderItems(modalId, items) {
+        const container = document.getElementById(modalId + 'ItemList');
+        const data = window.modalData[modalId];
+
+        if (items.length === 0) {
+            container.innerHTML = '<div class="loading-message">沒有找到符合條件的項目</div>';
+            return;
+        }
+
+        const itemsHtml = items.map(item => {
+            const isSelected = data.selectedItems.find(x => x.id === item.id);
+
+            return `
+            <div class="item-row ${isSelected ? 'selected' : ''}" onclick="toggleItem('${modalId}', '${item.id}')">
+                <label>
+                    <input type="checkbox" ${isSelected ? 'checked' : ''} 
+                           onchange="handleItemChange('${modalId}', '${item.id}', this.checked)">
+                    <div class="item-text">${item.text}</div>
+                </label>
+            </div>
+            `;
+        }).join('');
+
+        container.innerHTML = itemsHtml;
+    }
+
+    // 處理項目選擇變更
+    function handleItemChange(modalId, itemId, isChecked) {
+        const data = window.modalData[modalId];
+        const item = data.allItems.find(x => x.id === itemId);
+
+        if (isChecked) {
+            if (!data.selectedItems.find(x => x.id === itemId)) {
+                data.selectedItems.push(item);
+            }
+        } else {
+            data.selectedItems = data.selectedItems.filter(x => x.id !== itemId);
+        }
+
+        // 更新選取狀態的視覺效果
+        const itemRow = document.querySelector(`[onclick="toggleItem('${modalId}', '${itemId}')"]`);
+        if (itemRow) {
+            if (isChecked) {
+                itemRow.classList.add('selected');
+            } else {
+                itemRow.classList.remove('selected');
+            }
+        }
+
+        updateSelectAllState(modalId);
+    }
+
+    // 切換項目選擇
+    function toggleItem(modalId, itemId) {
+        const checkbox = event.target.closest('.item-row').querySelector('input');
+        checkbox.checked = !checkbox.checked;
+        handleItemChange(modalId, itemId, checkbox.checked);
+    }
+
+    // 更新全選狀態
+    function updateSelectAllState(modalId) {
+        const selectAllCheckbox = document.getElementById(modalId + 'SelectAll');
+        if (!selectAllCheckbox) return;
+
+        const data = window.modalData[modalId];
+        const totalItems = data.allItems.length;
+        const selectedItems = data.selectedItems.length;
+
+        if (selectedItems === 0) {
+            selectAllCheckbox.checked = false;
+            selectAllCheckbox.indeterminate = false;
+        } else if (selectedItems === totalItems) {
+            selectAllCheckbox.checked = true;
+            selectAllCheckbox.indeterminate = false;
+        } else {
+            selectAllCheckbox.checked = false;
+            selectAllCheckbox.indeterminate = true;
+        }
+    }
+
+    // 全選功能
+    function handleSelectAll(modalId) {
+        const selectAllCheckbox = document.getElementById(modalId + 'SelectAll');
+        const data = window.modalData[modalId];
+
+        if (selectAllCheckbox.checked) {
+            data.selectedItems = [...data.allItems];
+        } else {
+            data.selectedItems = [];
+        }
+
+        renderItems(modalId, data.allItems);
+    }
+
+    // 確認選擇
+    function confirmSelection(modalId) {
+        const selectedItems = window.modalData[modalId].selectedItems;
+        const selectedIds = selectedItems.map(item => item.id);
+        if (typeof window[modalId + 'OnConfirm'] === 'function') {
+            window[modalId + 'OnConfirm'](selectedIds);
+        }
+        closeModal(modalId);
+    }
+
+    // 設定事件監聽器
+    document.addEventListener('DOMContentLoaded', function () {
+        const modalId = 'productSelectorModal';
+
+        // 全選事件
+        const selectAllCheckbox = document.getElementById(modalId + 'SelectAll');
+        if (selectAllCheckbox) {
+            selectAllCheckbox.addEventListener('change', () => handleSelectAll(modalId));
+        }
+    });
+
+    // 提供給外部使用的函數
+    window['productSelectorModalLoadData'] = function (data) {
+        loadModalData('productSelectorModal', data);
+    };
+
+    window['productSelectorModalGetSelected'] = function () {
+        return window.modalData['productSelectorModal'].selectedItems;
+    };
+
+    window['productSelectorModalSetSelected'] = function (items) {
+        window.modalData['productSelectorModal'].selectedItems = items || [];
+        renderItems('productSelectorModal', window.modalData['productSelectorModal'].allItems);
+    };
+
+    window['openproductSelectorModal'] = function () {
+        openModal('productSelectorModal');
+    };
+</script>

@@ -1,0 +1,20 @@
+﻿<li>
+    <button class="tool-btn-confirm"><span>確認</span></button>
+</li>
+<li>
+    <button class="tool-btn-cancel"><span>取消</span></button>
+</li>
+
+<script src="~/js/script.js"></script>
+
+<script>
+    // 確認
+    $('.tool-btn-confirm').on('click', function () {
+        document.getElementById('form').requestSubmit();
+    })
+
+    // 取消
+    $('.tool-btn-cancel').on('click', function () {
+        window.location.href = '@Url.Action("Index")';
+    })
+</script>

@@ -14,5 +14,11 @@
         public double SPrice { get; set; }
         public double Profit { get; set; }
         public string Memo { get; set; }
+
+        /// <summary>
+        /// 客戶牌價
+        /// </summary>
+        /// <value></value>
+        public decimal PPrice { get; set; }
     }
 }

@@ -14,7 +14,10 @@
         <!-- top-toollist -->
         <div class="top-toollist">
             <ul>
-                @await Html.PartialAsync("_Toolbar")
+                @await Html.PartialAsync("_Toolbar_Form")
+                <li>
+                    <button class="tool-btn-material" onclick="openProductSelectorModal()"><span>全品項輸入</span></button>
+                </li>
             </ul>
         </div>
     </div>
@@ -30,12 +33,3 @@
         </div>
     </div>
 </div>
-
-<script src="~/js/script.js"></script>
-<script>
-    // 初始化
-    $(function(){
-        // 初始化工具列
-        ToolsControl(false);
-    })
-</script>

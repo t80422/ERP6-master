@@ -105,7 +105,12 @@
 
     // 確認
     $('.tool-btn-confirm').on('click',function(){
-        document.getElementById('form').requestSubmit();
+        const form = document.getElementById('form') || document.getElementById('myForm');
+        if (form) {
+            form.requestSubmit();
+        } else {
+            console.error('找不到表單元素');
+        }
     })
 
     // 取消

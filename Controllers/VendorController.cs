@@ -1,4 +1,5 @@
 ﻿using ERP6.Models;
+using ERP6.Repositories.Phase20;
 using ERP6.Services;
 using ERP6.ViewModels.Vendor;
 using Microsoft.AspNetCore.Mvc;
@@ -23,11 +24,13 @@ namespace ERP6.Controllers
     {
         private readonly EEPEF01Context _context;
         private IVendorService _service;
+        private IPhase20Rep _phase20Rep;
 
-        public VendorController(EEPEF01Context context, IVendorService service)
+        public VendorController(EEPEF01Context context, IVendorService service,IPhase20Rep phase20Rep)
         {
             _context = context;
             _service = service;
+            _phase20Rep = phase20Rep;
         }
 
         public async Task<IActionResult> Index(VendorVM vm)
@@ -947,6 +950,7 @@ namespace ERP6.Controllers
         private async Task PrepareVM(VendorVM vm)
         {
             vm.Accno10List = await _service.GetAccno10List();
+            vm.DlienList=await _phase20Rep.GetCheckoutDateDropListAsync();
         }
     }
 }

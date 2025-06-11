@@ -95,6 +95,7 @@
                     </button>
                 </div>
             }
+
             <!-- 明細 -->
             <div class="table2-wrap pad-t20 pad-b20 pad-r30 pad-l30">
                 <!-- 標題 -->
@@ -115,37 +116,41 @@
                                                 <span>操作</span>
                                             </th>
                                         }
+
                                         <th class="p-5 ta-center">
                                             <span>序號</span>
                                         </th>
-                                        <th class="p-19 ta-center">
+                                        <th class="p-20 ta-center">
                                             <span>產品</span>
                                         </th>
-                                        <th class="p-8 ta-center">
+                                        <th class="p-7 ta-center">
                                             <span>數量</span>
                                         </th>
-                                        <th class="p-5 ta-center">
+                                        <th class="p-7 ta-center">
                                             <span>單位</span>
                                         </th>
-                                        <th class="p-8 ta-center">
+                                        <th class="p-7 ta-center">
                                             <span>稅別</span>
                                         </th>
-                                        <th class="p-8 ta-center">
+                                        <th class="p-7 ta-center">
                                             <span>單價</span>
                                         </th>
-                                        <th class="p-8 ta-center">
+                                        <th class="p-7 ta-center">
+                                            <span>牌價</span>
+                                        </th>
+                                        <th class="p-7 ta-center">
                                             <span>折扣率</span>
                                         </th>
-                                        <th class="p-8 ta-center">
+                                        <th class="p-7 ta-center">
                                             <span>金額</span>
                                         </th>
-                                        <th class="p-8 ta-center">
+                                        <th class="p-7 ta-center">
                                             <span>建議售價</span>
                                         </th>
-                                        <th class="p-8 ta-center">
+                                        <th class="p-7 ta-center">
                                             <span>毛利率</span>
                                         </th>
-                                        <th class="p-10 ta-center">
+                                        <th class="p-7 ta-center">
                                             <span>備註</span>
                                         </th>
                                     </tr>
@@ -161,6 +166,7 @@
                                                         <span class="delItem">X</span>
                                                     </td>
                                                 }
+
                                                 <td class="ta-center">
                                                     <input asp-for="Bou20List[i].Serno" class="table-inp" readonly />
                                                 </td>
@@ -181,7 +187,10 @@
                                                     <input asp-for="Bou20List[i].Price" class="table-inp" />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Discount" class="table-inp" />
+                                                    <input asp-for="Bou20List[i].PPrice" class="table-inp" />
+                                                </td>
+                                                <td class="ta-center">
+                                                    <input asp-for="Bou20List[i].Discount" class="table-inp" value="0" />
                                                 </td>
                                                 <td class="ta-center">
                                                     <input asp-for="Bou20List[i].Amount" class="table-inp" />
@@ -198,6 +207,7 @@
                                             </tr>
                                         }
                                     }
+
                                 </table>
                             </div>
                         </div>
@@ -250,6 +260,8 @@
         </div>
     </div>
 </div>
+<!-- 引入產品選擇彈出視窗 -->
+@await Html.PartialAsync("_AllProductType")
 
 <script>
     $(function () {
@@ -294,52 +306,7 @@
 
         // 新增明細
         $("#AddDetail").on("click", function () {
-            var rowIndex = $("table tr").not(".sticky").length; // 計算現有的非 sticky 行數來確定新行的索引
-            var newRowHtml =
-                '<tr>' +
-                '<td class="ta-center">' +
-                '<span class="delItem">X</span>' +
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].Serno" class="table-inp" value="' + (rowIndex + 1) + '" readonly />' +
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].PartNo" class="table-inp easyui-combobox" />' + // 產品
-                '<input name="Bou20List[' + rowIndex + '].Spec" class="table-inp" type="hidden" />' + // 規格
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].Qty" class="table-inp" />' + // 數量
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].Unit" class="table-inp" />' + // 單位
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].TaxType" class="table-inp" />' + // 稅別
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].Price" class="table-inp" />' + // 單價
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].Discount" class="table-inp" />' + // 折扣率
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].Amount" class="table-inp" readonly />' + // 金額
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].SPrice" class="table-inp" />' + // 建議售價
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].Profit" class="table-inp" value="0" />' + // 毛利率
-                '</td>' +
-                '<td class="ta-center">' +
-                '<input name="Bou20List[' + rowIndex + '].Memo" class="table-inp" />' + // 備註
-                '</td>' +
-                '</tr>';
-
-            $("table").append(newRowHtml); // 將新行添加到表格中
-
-            var $newCmb = $('input[name="Bou20List[' + rowIndex + '].PartNo"]');
-            initProductCombobox($newCmb);
+            addDetailRow();
         });
 
         // 刪除明細
@@ -364,35 +331,109 @@
             updateTotals(); // 重新計算總計
         });
 
-        //初始化產品列表
-        function initProductCombobox(selector) {
-            $(selector).each(function () {
-                var $this = $(this);
-                $this.combobox({
-                    url: '@Url.Action("GetProducts")',
-                    method: 'get',
-                    valueField: 'id',
-                    textField: 'text',
-                    prompt: '請選擇商品',
-                    onSelect: function (data) {
-                        $row = $this.closest('tr');
+        // 監聽數量、單價、折扣率的變動
+        $("table").on("input", 'input[name$=".Qty"], input[name$=".Price"], input[name$=".Discount"]', function () {
+            var $row = $(this).closest('tr');
+            calculateAmount($row);
+        });
+    });
 
-                        $row.find('[name$=".Spec"]').val(data.data.spec);
-                        $row.find('[name$=".Unit"]').val(data.data.unit);
-                        $row.find('[name$=".TaxType"]').val(data.data.taxType);
-                        $row.find('[name$=".Price"]').val(data.data.price1);
-                        $row.find('[name$=".SPrice"]').val(data.data.sPrice1);
-                        calculateAmount($row); // 選擇產品後重新計算金額
-                    },
-                });
-            })
+    // 新增明細行函數
+    function addDetailRow(partNo = null) {
+        var $cusId = $('#Bou10_CoNo').val();
+
+        if (!$cusId) {
+            alert('請先選擇客戶');
+            return;
         }
 
-    // 監聽數量、單價、折扣率的變動
-    $("table").on("input", 'input[name$=".Qty"], input[name$=".Price"], input[name$=".Discount"]', function () {
-        var $row = $(this).closest('tr');
-        calculateAmount($row);
-    });
+        var rowIndex = $("table tr").not(".sticky").length; // 計算現有的非 sticky 行數來確定新行的索引
+        var newRowHtml =
+            '<tr>' +
+            '<td class="ta-center">' +
+            '<span class="delItem">X</span>' +
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].Serno" class="table-inp" value="' + (rowIndex + 1) + '" readonly />' +
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].PartNo" class="table-inp easyui-combobox" />' + // 產品
+            '<input name="Bou20List[' + rowIndex + '].Spec" class="table-inp" type="hidden" />' + // 規格
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].Qty" class="table-inp" />' + // 數量
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].Unit" class="table-inp" />' + // 單位
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].TaxType" class="table-inp" />' + // 稅別
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].Price" class="table-inp" />' + // 單價
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].PPrice" class="table-inp" />' + // 牌價
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].Discount" class="table-inp" />' + // 折扣率
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].Amount" class="table-inp" readonly />' + // 金額
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].SPrice" class="table-inp" />' + // 建議售價
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].Profit" class="table-inp" value="0" />' + // 毛利率
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].Memo" class="table-inp" />' + // 備註
+            '</td>' +
+            '</tr>';
+
+        $("table").append(newRowHtml); // 將新行添加到表格中
+
+        var $newCmb = $('input[name="Bou20List[' + rowIndex + '].PartNo"]');
+        initProductCombobox($newCmb);
+
+        // 如果指定了 partNo，設定產品值
+        if (partNo) {
+            setTimeout(function () {
+                $newCmb.combobox('setValue', partNo);
+            }, 100);
+        }
+    }
+
+    //初始化產品列表
+    function initProductCombobox(selector) {
+        var $cusId = $('#Bou10_CoNo').val();
+
+        $(selector).each(function () {
+            var $this = $(this);
+            $this.combobox({
+                url: '@Url.Action("GetProducts")?cusId=' + $cusId,
+                method: 'get',
+                valueField: 'id',
+                textField: 'text',
+                prompt: '請選擇商品',
+                onSelect: function (data) {
+                    $row = $this.closest('tr');
+
+                    $row.find('[name$=".Spec"]').val(data.data.spec);
+                    $row.find('[name$=".Unit"]').val(data.data.unit);
+                    $row.find('[name$=".TaxType"]').val(data.data.taxType);
+                    var $price = $row.find('[name$=".Price"]');
+                    if ($price.val() == "") {
+                        $price.val(data.pPrice);
+                    }
+                    $row.find('[name$=".SPrice"]').val(data.data.sPrice1);
+                    $row.find('[name$=".PPrice"]').val(data.pPrice);
+                    calculateAmount($row); // 選擇產品後重新計算金額
+                },
+            });
+        })
+    }
 
     // 計算金額
     function calculateAmount(row) {
@@ -428,5 +469,92 @@
         $('#Bou10_Total0').val(totalExempt.toFixed(1));
         $('#Bou10_Total').val((totalTaxable + totalExempt).toFixed(1)); // 計算總金額並更新
     }
-    });
+
+    // 開啟產品選擇彈出視窗
+    function openProductSelectorModal() {
+        var cusId = $('#Bou10_CoNo').val();
+        if (cusId == '') {
+            alert('請先選擇客戶');
+            return;
+        }
+
+        // 開啟彈出視窗
+        openModal('productSelectorModal');
+
+        // 載入產品數據
+        fetch('@Url.Action("GetAllProductType", "Bou")', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                const formattedData = data.map(item => ({
+                    id: item,
+                    text: item
+                }));
+                // 載入數據到彈出視窗
+                productSelectorModalLoadData(formattedData);
+            })
+            .catch(error => {
+                console.error('Fetch error:', error);
+                alert('載入產品資料失敗，請稍後再試。');
+            })
+            .finally(() => {
+                $('.loading-wrap').hide();
+            });
+    }
+
+    // 產品選擇確認回調函數
+    window.productSelectorModalOnConfirm = function (selectedIds) {
+        var cusId = $('#Bou10_CoNo').val();
+        if (cusId == '') {
+            alert('請先選擇客戶');
+            return;
+        }
+
+        if (selectedIds.length === 0) {
+            alert('請選擇至少一個產品類型');
+            return;
+        }
+
+        $('.loading-wrap').show();
+
+        // 發送請求獲取產品清單
+        fetch('/Bou/GetProductsByTypes', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(selectedIds)
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(partNos => {
+                // 為每個產品編號新增明細行
+                partNos.forEach(partNo => {
+                    addDetailRow(partNo);
+                });
+
+                // 關閉彈出視窗
+                closeModal('productSelectorModal');
+            })
+            .catch(error => {
+                console.error('Fetch error:', error);
+                alert('載入產品失敗，請稍後再試。');
+            })
+            .finally(() => {
+                $('.loading-wrap').hide();
+            });
+    };
 </script>

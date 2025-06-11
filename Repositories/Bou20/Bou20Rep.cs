@@ -13,7 +13,7 @@ namespace ERP6.Repositories.Bou20
         {
         }
 
-        public Task<List<Bou20ListDTO>> GetByBouNoAsync(string bouNo)
+        public Task<List<Bou20ListDTO>> GetByBouNoAsync(string bouNo,string cusType)
         {
             return _context.Bou20
                 .Where(x => x.QuNo == bouNo)
@@ -32,7 +32,11 @@ namespace ERP6.Repositories.Bou20
                     Amount = x.b20.Amount ?? 0,
                     SPrice = x.b20.SPrice ?? 0,
                     Profit = x.b20.Profit ?? 0,
-                    Memo = x.b20.Memo ?? ""
+                    Memo = x.b20.Memo ?? "",
+                    PPrice = cusType == "批發價" ? (decimal)x.s10.Price1 :
+                             cusType == "門市價" ? (decimal)x.s10.Price2 :
+                             cusType == "公教價" ? (decimal)x.s10.Price3 :
+                             0.0m // 預設價格，如果沒有匹配的客戶類型
                 }).ToListAsync();
         }
 

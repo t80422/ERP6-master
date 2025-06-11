@@ -7,27 +7,13 @@ html,
 body {
     margin: 0;
     width: 22cm;
-    height: 13.91cm;
+    height: 14cm;
 }
 
 .form-area {
     font-size: 0.35cm;
-    padding: 0.5cm 1cm 0 0.5cm;
+    padding: 0.2cm 1cm 0 0.5cm;
 }
-
-.top-wrap {
-    display: flex;
-    height: 1cm;
-}
-
-    .top-wrap > div {
-        flex: 1;
-    }
-
-        .top-wrap > div p {
-            line-height: 1.2;
-            margin: 0;
-        }
 
 .info-wrap {
     display: grid;
@@ -91,16 +77,22 @@ body {
     flex: 3;
 }
 
+.page {
+    height: 13.88cm;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+}
+
 @page {
-    size: 22cm 13.9cm;
+    size: 22cm 13.88cm;
     margin: 0;
     padding: 0;
 }
 
 @media print {
-    @page {
-        size: 22cm 13.9cm;
-        margin: 0;
-        padding: 0;
+    .page {
+        break-after: page;
+        page-break-after: always;
     }
 }
