@@ -1,0 +1,103 @@
+﻿@model ERP6.ViewModels.Bou.BouPrintVM
+@{
+    Layout = null;
+}
+
+<html lang="zh-tw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>報價單列印</title>
+    <style>
+        body {
+            font-family: 'Microsoft JhengHei', 'DFKai-SB', Arial, sans-serif;
+            margin: 0;
+            font-size: 10pt;
+        }
+
+        .container {
+            width: 21cm;
+            height: 29.7cm;
+            margin: 0 auto;
+            border: 1px solid #ccc;
+            padding: 30px;
+        }
+
+        .product-table {
+            font-size: 10pt;
+            border-bottom: 1px solid #000;
+            width: 99.9%;
+            border-collapse: collapse;
+        }
+
+        .product-table th {
+            text-align: center;
+            background-color: #f2f2f2;
+            border: 1px solid #000;
+            vertical-align: top;
+        }
+
+        .product-table td {
+            border-left: 1px solid #000;
+            border-right: 1px solid #000;
+            border-top: none;
+            border-bottom: none;
+            vertical-align: top;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+    <link rel="stylesheet" href="~/css/BouPrint.css">
+</head>
+
+<body>
+    @for (int page = 1; page <= Model.TotalPages; page++)
+    {
+        Model.CurrentPage = page;
+
+        <div class="container">
+                @await Html.PartialAsync("_TopInfo", Model)
+
+                <div class="form-table">
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">No.</th>
+                                <th style="width: 15%;">商品條碼</th>
+                                <th style="width: 29%;">品名規格</th>
+                                <th style="width: 5%;">數量</th>
+                                <th style="width: 5%;">單位</th>
+                                <th style="width: 9%;">單價</th>
+                                <th style="width: 9%;">參考售價</th>
+                                <th style="width: 7%;">毛利%</th>
+                                <th style="width: 6%;">稅別</th>
+                                <th style="width: 10%;">備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.GetCurrentPageItems())
+                            {
+                                <tr>
+                                    <td style="text-align: center;">@item.No.ToString()</td>
+                                    <td style="text-align: center;">@item.BarCode</td>
+                                    <td>@item.ProductName</td>
+                                    <td style="text-align: center;">@item.Quantity.ToString()</td>
+                                    <td style="text-align: center;">@item.Unit</td>
+                                    <td style="text-align: right;">@item.UnitPrice.ToString("F2")</td>
+                                    <td style="text-align: right;">@item.ReferencePrice.ToString("F2")</td>
+                                    <td style="text-align: right;">@item.GrossProfitPercentage.ToString("F2")</td>
+                                    <td style="text-align: center;">@item.TaxType</td>
+                                    <td>@item.Remark</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            @await Html.PartialAsync("_BottomInfo", Model)
+        </div>
+    }
+</body>
+</html>

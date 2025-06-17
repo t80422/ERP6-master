@@ -8,6 +8,7 @@ using ERP6.Repositories.Out10;
 using ERP6.Repositories.Out20;
 using ERP6.Repositories.Phase20;
 using ERP6.Repositories.Stock10;
+using ERP6.Repositories.StockType;
 using ERP6.Repositories.USERS;
 using ERP6.Services;
 using ERP6.Services.Out;
@@ -95,6 +96,7 @@ namespace ERP6
             services.AddScoped<IUserRep, UsersRep>();
             services.AddScoped<IBou10Rep, Bou10Rep>();
             services.AddScoped<IBou20Rep, Bou20Rep>();
+            services.AddScoped<IStockTypeRep, StockTypeRep>();
 
             // µù¥U Service
             services.AddScoped<IOut3040Service, Out3040Service>();

@@ -133,10 +133,10 @@
                                             <span>稅別</span>
                                         </th>
                                         <th class="p-7 ta-center">
-                                            <span>單價</span>
+                                            <span>牌價</span>
                                         </th>
                                         <th class="p-7 ta-center">
-                                            <span>牌價</span>
+                                            <span>單價</span>
                                         </th>
                                         <th class="p-7 ta-center">
                                             <span>折扣率</span>
@@ -171,35 +171,35 @@
                                                     <input asp-for="Bou20List[i].Serno" class="table-inp" readonly />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].PartNo" class="table-inp easyui-combobox" />
+                                                    <input asp-for="Bou20List[i].PartNo" class="table-inp easyui-combobox" required/>
                                                     <input asp-for="Bou20List[i].Spec" class="table-inp" type="hidden" />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Qty" class="table-inp" />
+                                                    <input asp-for="Bou20List[i].Qty" class="table-inp" required/>
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Unit" class="table-inp" />
+                                                    <input asp-for="Bou20List[i].Unit" class="table-inp" readonly/>
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].TaxType" class="table-inp" />
+                                                    <input asp-for="Bou20List[i].TaxType" class="table-inp" readonly/>
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Price" class="table-inp" />
+                                                    <input asp-for="Bou20List[i].PPrice" class="table-inp" readonly/>
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].PPrice" class="table-inp" />
+                                                    <input asp-for="Bou20List[i].Price" class="table-inp"/>
                                                 </td>
                                                 <td class="ta-center">
                                                     <input asp-for="Bou20List[i].Discount" class="table-inp" value="0" />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Amount" class="table-inp" />
+                                                    <input asp-for="Bou20List[i].Amount" class="table-inp" readonly/>
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].SPrice" class="table-inp" />
+                                                    <input asp-for="Bou20List[i].SPrice" class="table-inp" readonly/>
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Profit" class="table-inp" />
+                                                    <input asp-for="Bou20List[i].Profit" class="table-inp" readonly/>
                                                 </td>
                                                 <td class="ta-center">
                                                     <input asp-for="Bou20List[i].Memo" class="table-inp" />
@@ -335,6 +335,7 @@
         $("table").on("input", 'input[name$=".Qty"], input[name$=".Price"], input[name$=".Discount"]', function () {
             var $row = $(this).closest('tr');
             calculateAmount($row);
+            calculateProfit($row);
         });
     });
 
@@ -357,35 +358,35 @@
             '<input name="Bou20List[' + rowIndex + '].Serno" class="table-inp" value="' + (rowIndex + 1) + '" readonly />' +
             '</td>' +
             '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].PartNo" class="table-inp easyui-combobox" />' + // 產品
+            '<input name="Bou20List[' + rowIndex + '].PartNo" class="table-inp easyui-combobox" required/>' + // 產品
             '<input name="Bou20List[' + rowIndex + '].Spec" class="table-inp" type="hidden" />' + // 規格
             '</td>' +
             '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].Qty" class="table-inp" />' + // 數量
+            '<input name="Bou20List[' + rowIndex + '].Qty" class="table-inp" required/>' + // 數量
             '</td>' +
             '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].Unit" class="table-inp" />' + // 單位
+            '<input name="Bou20List[' + rowIndex + '].Unit" class="table-inp" readonly/>' + // 單位
             '</td>' +
             '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].TaxType" class="table-inp" />' + // 稅別
+            '<input name="Bou20List[' + rowIndex + '].TaxType" class="table-inp" readonly/>' + // 稅別
+            '</td>' +
+            '<td class="ta-center">' +
+            '<input name="Bou20List[' + rowIndex + '].PPrice" class="table-inp" readonly/>' + // 牌價
             '</td>' +
             '<td class="ta-center">' +
             '<input name="Bou20List[' + rowIndex + '].Price" class="table-inp" />' + // 單價
             '</td>' +
             '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].PPrice" class="table-inp" />' + // 牌價
-            '</td>' +
-            '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].Discount" class="table-inp" />' + // 折扣率
+            '<input name="Bou20List[' + rowIndex + '].Discount" class="table-inp" value="0"/>' + // 折扣率
             '</td>' +
             '<td class="ta-center">' +
             '<input name="Bou20List[' + rowIndex + '].Amount" class="table-inp" readonly />' + // 金額
             '</td>' +
             '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].SPrice" class="table-inp" />' + // 建議售價
+            '<input name="Bou20List[' + rowIndex + '].SPrice" class="table-inp" readonly/>' + // 建議售價
             '</td>' +
             '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].Profit" class="table-inp" value="0" />' + // 毛利率
+            '<input name="Bou20List[' + rowIndex + '].Profit" class="table-inp" value="0" readonly/>' + // 毛利率
             '</td>' +
             '<td class="ta-center">' +
             '<input name="Bou20List[' + rowIndex + '].Memo" class="table-inp" />' + // 備註
@@ -468,6 +469,17 @@
         $('#Bou10_Total1').val(totalTaxable.toFixed(1));
         $('#Bou10_Total0').val(totalExempt.toFixed(1));
         $('#Bou10_Total').val((totalTaxable + totalExempt).toFixed(1)); // 計算總金額並更新
+    }
+
+    // 計算毛利率
+    function calculateProfit(row) {
+        var amount = parseFloat(row.find('input[name$=".Amount"]').val()) || 0;
+        var qty = parseFloat(row.find('input[name$=".Qty"]').val()) || 0;
+        var sPrice = parseFloat(row.find('input[name$=".SPrice"]').val()) || 0;
+        var sAmount = sPrice * qty;
+
+        var profit = ((sAmount - amount) / sAmount * 100).toFixed(1);
+        row.find('input[name$=".Profit"]').val(profit);
     }
 
     // 開啟產品選擇彈出視窗

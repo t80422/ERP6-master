@@ -10,11 +10,6 @@ namespace ERP6.Repositories.Stock10
     {
         public Stock10Rep(EEPEF01Context context) : base(context){}
 
-        public async Task<List<string>> GetAllProductTypeAsync()
-        {
-            return await _dbSet.Select(x => x.Type).Distinct().ToListAsync();
-        }
-
         public async Task<List<Models.Stock10>> GetProductsByTypesAsync(List<string> productTypes)
         {
             return await _dbSet.Where(x => productTypes.Contains(x.Type)).ToListAsync();

@@ -3,6 +3,7 @@ using ERP6.Repositories.Bou10;
 using ERP6.Repositories.Bou20;
 using ERP6.Repositories.Customer;
 using ERP6.Repositories.Stock10;
+using ERP6.Repositories.StockType;
 using ERP6.Repositories.USERS;
 using ERP6.ViewModels.Bou;
 using Microsoft.AspNetCore.Http;
@@ -11,6 +12,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Hosting;
+using System.IO;
+using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel;
+
 
 namespace ERP6.Controllers
 {
@@ -22,20 +28,32 @@ namespace ERP6.Controllers
         private readonly ICustomerRep _cusRep;
         private readonly IStock10Rep _stock10Rep;
         private readonly IUserRep _userRep;
+        private readonly IStockTypeRep _stockTypeRep;
+        private readonly IWebHostEnvironment _webHostEnv;
 
-        public BouController(IBou10Rep bou10Rep, IBou20Rep bou20Rep, ICustomerRep cusRep, IStock10Rep stock10Rep, IUserRep userRep)
+        public BouController(
+            IBou10Rep bou10Rep, 
+            IBou20Rep bou20Rep, 
+            ICustomerRep cusRep, 
+            IStock10Rep stock10Rep, 
+            IUserRep userRep, 
+            IStockTypeRep stockTypeRep,
+            IWebHostEnvironment webHostEnv
+        )
         {
             _bou10Rep = bou10Rep;
             _bou20Rep = bou20Rep;
             _cusRep = cusRep;
             _stock10Rep = stock10Rep;
             _userRep = userRep;
+            _stockTypeRep = stockTypeRep;
+            _webHostEnv = webHostEnv;
         }
 
         // 列表
-        public async Task<IActionResult> Index(IndexViewModel filter = null)
+        public async Task<IActionResult> Index(IndexVM filter = null)
         {
-            var vm = new IndexViewModel()
+            var vm = new IndexVM()
             {
                 List = await _bou10Rep.GetList(filter.Bou10),
             };
@@ -98,7 +116,7 @@ namespace ERP6.Controllers
                 bou10 = model.Bou10;
                 bou10.QuNo = quNo;
                 bou10.QuDate = model.Bou10.QuDate.Replace("-", "");
-                bou10.SendDate = model.Bou10.SendDate.Replace("-", "");
+                bou10.SendDate = model.Bou10.SendDate?.Replace("-", "");
 
                 await _bou10Rep.AddAsync(bou10);
 
@@ -288,7 +306,8 @@ namespace ERP6.Controllers
         // 取得商品
         public async Task<IActionResult> GetProducts(string cusId)
         {
-            var data = await _stock10Rep.GetAllAsync();
+            var productpes = await _stockTypeRep.GetNamesByIsOpen();
+            var data = await _stock10Rep.GetProductsByTypesAsync(productpes);
             var cus = await _cusRep.GetByIdAsync(cusId);
             var cusType = cus.PriceType;
             var result = data.Select(x => new
@@ -311,7 +330,7 @@ namespace ERP6.Controllers
         // 取得所有商品類型
         public async Task<IActionResult> GetAllProductType()
         {
-            var data = await _stock10Rep.GetAllProductTypeAsync();
+            var data = await _stockTypeRep.GetNamesByIsOpen();
             return Json(data);
         }
 
@@ -346,6 +365,108 @@ namespace ERP6.Controllers
             {
                 ModelState.AddModelError("Bou20List", "明細不能為空");
             }
+        }
+
+        // 列印
+        public async Task<IActionResult> Print(string bouNo)
+        {
+            var vm = await GetBouPrintVM(bouNo);
+            return View(vm);
+        }
+
+        // 匯出
+        public async Task<IActionResult> Export(string bouNo)
+        {
+            var data = await GetBouPrintVM(bouNo);
+
+            var reportPath = Path.Combine(_webHostEnv.WebRootPath, "report", "C208匯出範本檔.xlsx");
+            using FileStream fs = new FileStream(reportPath, FileMode.Open);
+
+            IWorkbook workbook = new XSSFWorkbook(fs);
+            ISheet sheet = workbook.GetSheetAt(0);
+
+            // 表頭資訊
+            sheet.GetRow(2).GetCell(0).SetCellValue($"客戶名稱: {data.CustomerName}");
+            sheet.GetRow(2).GetCell(3).SetCellValue($"聯絡人員: {data.ContactPerson}");
+            sheet.GetRow(2).GetCell(8).SetCellValue($"報價單號: {data.QuoteNumber}");
+            sheet.GetRow(3).GetCell(0).SetCellValue($"聯絡電話: {data.Phone}");
+            sheet.GetRow(3).GetCell(3).SetCellValue($"傳真電話: {data.Fax}");
+            sheet.GetRow(3).GetCell(8).SetCellValue($"報價日期: {data.QuoteDate.ToString("yyyy/MM/dd")}");
+            sheet.GetRow(4).GetCell(0).SetCellValue($"付款方式: {data.PaymentMethod}");
+            sheet.GetRow(4).GetCell(3).SetCellValue($"生效日期: {data.EffectiveDate.ToString("yyyy/MM/dd")}");
+            sheet.GetRow(5).GetCell(0).SetCellValue($"送貨地址: {data.DeliveryAddress}");
+
+            // 明細
+            for (int i = 0; i < data.Items.Count; i++)
+            {
+                var row = sheet.GetRow(7 + i) ?? sheet.CreateRow(7 + i);
+                var item = data.Items[i];
+
+                row.CreateCell(0).SetCellValue(i + 1); // No.
+                row.CreateCell(1).SetCellValue(item.BarCode); // 商品條碼
+                row.CreateCell(2).SetCellValue(item.ProductName); // 品名規格
+                row.CreateCell(4).SetCellValue(item.Quantity); // 數量
+                row.CreateCell(5).SetCellValue(item.Unit); // 單位
+                row.CreateCell(6).SetCellValue(item.UnitPrice); // 單價
+                row.CreateCell(7).SetCellValue(item.ReferencePrice); // 參考售價
+                row.CreateCell(8).SetCellValue(item.GrossProfitPercentage); // 毛利率
+                row.CreateCell(9).SetCellValue(item.TaxType); // 稅
+                row.CreateCell(10).SetCellValue(item.Remark); // 備註
+            }
+
+            // 設定儲存格樣式的框線
+            ICellStyle cellStyle = workbook.CreateCellStyle();
+            cellStyle.BorderTop = BorderStyle.Thin;
+
+            // 表尾資訊
+            var footerStartRowIndex = 7 + data.Items.Count;
+            var footerRow = sheet.CreateRow(footerStartRowIndex);
+
+            // 建立儲存格並套用樣式
+
+            // 為第一行表尾的所有使用到的儲存格套用樣式
+            for (int i = 0; i <= 10; i++)
+            {
+                var cell = footerRow.GetCell(i) ?? footerRow.CreateCell(i);
+                cell.CellStyle = cellStyle;
+            }
+
+            // 建立並設定第一行表尾的儲存格
+            footerRow.GetCell(0).SetCellValue($"備註:{data.Note}");
+
+            // 第二行表尾
+            footerRow = sheet.CreateRow(footerStartRowIndex + 1);
+
+            footerRow.CreateCell(0).SetCellValue("客戶確認回簽:");
+            footerRow.CreateCell(8).SetCellValue($"報價人:{data.Quoter}");
+
+            using MemoryStream ms = new MemoryStream();
+            workbook.Write(ms);
+            byte[] fileBytes = ms.ToArray();
+            string fileName = $"{data.QuoteNumber}_{data.CustomerName}.xlsx";
+
+            return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
+        }
+        
+        public async Task<BouPrintVM> GetBouPrintVM(string bouNo){
+            var bou10 = await _bou10Rep.GetByIdAsync(bouNo);
+            var bou20s = await _bou20Rep.GetByBouNoAsync(bouNo);
+
+            return new BouPrintVM
+            {
+                QuoteNumber = bou10.QuNo,
+                QuoteDate = DateTime.ParseExact(bou10.QuDate, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture),
+                EffectiveDate = DateTime.ParseExact(bou10.SendDate, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture),
+                CustomerName = bou10.Corp,
+                Phone = bou10.Tel,
+                Fax = bou10.Fax,
+                ContactPerson = bou10.Atte,
+                PaymentMethod = bou10.Payment,
+                DeliveryAddress = bou10.SendAddr,
+                Note = bou10.Memo,
+                Quoter = bou10.Sales,
+                Items = bou20s
+            };
         }
     }
 }

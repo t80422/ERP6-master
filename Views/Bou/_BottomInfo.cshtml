@@ -1,0 +1,18 @@
+﻿@model ERP6.ViewModels.Bou.BouPrintVM
+
+<div>備註:@Model.Note</div>
+<div class="signature-section">
+    <div>客戶確認回簽:</div>
+    <div></div>
+    <div>報價人:@Model.Quoter</div>
+    <div></div>
+</div>
+
+<style>
+    .signature-section {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        font-size: 10pt;
+    }
+</style>

@@ -1,7 +1,7 @@
 ﻿@{
     Layout = "~/Views/Shared/STOLayout.cshtml";
 }
-@model ERP6.ViewModels.Bou.IndexViewModel
+@model ERP6.ViewModels.Bou.IndexVM
 
 <div class="container-inner">
     <!-- top -->
@@ -19,6 +19,9 @@
                 </li>
                 <li>
                     <button class="tool-btn-export"><span>匯出檔案</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-print"><span>列印</span></button>
                 </li>
             </ul>
         </div>
@@ -98,8 +101,8 @@
                             '<td class= "ta-center" > ' + v.qty + '</td >' +
                             '<td class= "ta-center" > ' + v.unit + '</td >' +
                             '<td class= "ta-center" > ' + v.taxType + '</td >' +
-                            '<td class= "ta-center" > ' + v.price + '</td >' +
                             '<td class= "ta-center" > ' + v.pPrice + '</td >' +
+                            '<td class= "ta-center" > ' + v.price + '</td >' +
                             '<td class= "ta-center" > ' + v.discount + '</td >' +
                             '<td class= "ta-center" > ' + v.amount + '</td >' +
                             '<td class= "ta-center" > ' + v.sPrice + '</td >' +
@@ -145,5 +148,26 @@
         ClearInputs('#form');
         $('.sticky').nextAll('tr').empty();
         ToolsControl(false);
+    })
+
+    // 列印
+    $('.tool-btn-print').on('click', function () {
+        var quNo = $('.data-item.active').find('.bou10').text();
+        if (quNo) {
+            window.open('@Url.Action("Print")/?bouNo=' + quNo, '_blank');
+        } else {
+            alert('請選擇報價單號');
+        }
+    })
+
+    // 匯出
+    $('.tool-btn-export').on('click', function () {
+        var quNo = $('.data-item.active').find('.bou10').text();
+        if (quNo) {
+            window.location.href='@Url.Action("Export")'+"?bouNo="+quNo;
+            $('.loading-wrap').hide();
+        } else {
+            alert('請選擇報價單號');
+        }
     })
 </script>

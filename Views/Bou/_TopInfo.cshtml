@@ -1,0 +1,86 @@
+﻿@model ERP6.ViewModels.Bou.BouPrintVM
+
+<div class="top-wrap">
+    <div>頁數：@Model.CurrentPage/@Model.TotalPages</div>
+
+    <div class="title-container">
+        <h2>弘隆食品有限公司</h2>
+        <div class="report-type">報價單</div>
+    </div>
+
+    <div>
+        <p>地址：苗栗縣竹南鎮中美里10鄰52-18號</p>
+        <p>電話：(037)461-779</p>
+    </div>
+</div>
+
+<div class="info-wrap">
+    <div class="info-column">
+        <div>客戶名稱: @Model.CustomerName</div>
+        <div>聯絡電話: @Model.Phone</div>
+        <div>付款方式: @Model.PaymentMethod</div>
+        <div>送貨地址: @Model.DeliveryAddress</div>
+    </div>
+
+    <div class="info-column">
+        <div>聯絡人員: @Model.ContactPerson</div>
+        <div>傳真電話: @Model.Fax</div>
+        <div>生效日期: @Model.EffectiveDate.ToString("yyyy/MM/dd")</div>
+        <div></div>
+    </div>
+
+    <div class="info-column">
+        <div>報價單號: @Model.QuoteNumber</div>
+        <div>報價日期: @Model.QuoteDate.ToString("yyyy/MM/dd")</div>
+        <div></div>
+        <div></div>
+    </div>
+</div>
+
+<style>
+    .top-wrap {
+        display: flex;
+
+    }
+
+    .top-wrap>div {
+        flex: 1;
+    }
+
+    .top-wrap>div p {
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .title-container h2 {
+        text-align: center;
+        font-size: 0.6cm;
+        letter-spacing: .1cm;
+        margin: 0;
+    }
+
+    .report-type {
+        font-size: 0.35cm;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .info-wrap {
+        display: grid;
+        grid-template-columns: 33.3% 33.3% 33.3%;
+        grid-gap: 0.1cm;
+        margin-bottom: 10px;
+    }
+    .info-column {
+        display: grid;
+        grid-gap: 0.1cm;
+    }
+
+    .info-column>div {
+        height: 0.4cm;
+        line-height: 0.4cm;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>
