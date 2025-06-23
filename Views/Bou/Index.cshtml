@@ -30,16 +30,18 @@
     <div class="container-content">
         <div class="container-column">
             <!-- 列表 -->
-            <div class="container-col-1 f-1">
+            <div class="container-col-1 f-2">
                 <div class="data-wrap">
                     <div class="data-title">
                         <div class="f-1 ta-left">報價單號</div>
+                        <div class="f-1 ta-left">客戶簡稱</div>
                     </div>
                     <div class="data-list">
                         @foreach (var item in Model.List)
                         {
                             <div class="data-item">
-                                <div class="f-1 bou10 ta-left">@item</div>
+                                <div class="f-1 ta-left" id="pk">@item.QuNo</div>
+                                <div class="f-1 ta-left">@item.CusName</div>
                             </div>
                         }
                     </div>

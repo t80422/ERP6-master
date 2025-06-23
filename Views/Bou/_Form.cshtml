@@ -168,38 +168,38 @@
                                                 }
 
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Serno" class="table-inp" readonly />
+                                                    <input asp-for="Bou20List[i].Serno" class="table-inp" />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].PartNo" class="table-inp easyui-combobox" required/>
+                                                    <input asp-for="Bou20List[i].PartNo" class="table-inp easyui-combobox" />
                                                     <input asp-for="Bou20List[i].Spec" class="table-inp" type="hidden" />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Qty" class="table-inp" required/>
+                                                    <input asp-for="Bou20List[i].Qty" class="table-inp" />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Unit" class="table-inp" readonly/>
+                                                    <input asp-for="Bou20List[i].Unit" class="table-inp" readonly />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].TaxType" class="table-inp" readonly/>
+                                                    <input asp-for="Bou20List[i].TaxType" class="table-inp" readonly />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].PPrice" class="table-inp" readonly/>
+                                                    <input asp-for="Bou20List[i].PPrice" class="table-inp" readonly />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Price" class="table-inp"/>
+                                                    <input asp-for="Bou20List[i].Price" class="table-inp" />
                                                 </td>
                                                 <td class="ta-center">
                                                     <input asp-for="Bou20List[i].Discount" class="table-inp" value="0" />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Amount" class="table-inp" readonly/>
+                                                    <input asp-for="Bou20List[i].Amount" class="table-inp" readonly />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].SPrice" class="table-inp" readonly/>
+                                                    <input asp-for="Bou20List[i].SPrice" class="table-inp" readonly />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].Profit" class="table-inp" readonly/>
+                                                    <input asp-for="Bou20List[i].Profit" class="table-inp" readonly />
                                                 </td>
                                                 <td class="ta-center">
                                                     <input asp-for="Bou20List[i].Memo" class="table-inp" />
@@ -358,11 +358,11 @@
             '<input name="Bou20List[' + rowIndex + '].Serno" class="table-inp" value="' + (rowIndex + 1) + '" readonly />' +
             '</td>' +
             '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].PartNo" class="table-inp easyui-combobox" required/>' + // 產品
+            '<input name="Bou20List[' + rowIndex + '].PartNo" class="table-inp easyui-combobox" />' + // 產品
             '<input name="Bou20List[' + rowIndex + '].Spec" class="table-inp" type="hidden" />' + // 規格
             '</td>' +
             '<td class="ta-center">' +
-            '<input name="Bou20List[' + rowIndex + '].Qty" class="table-inp" required/>' + // 數量
+            '<input name="Bou20List[' + rowIndex + '].Qty" class="table-inp" />' + // 數量
             '</td>' +
             '<td class="ta-center">' +
             '<input name="Bou20List[' + rowIndex + '].Unit" class="table-inp" readonly/>' + // 單位
@@ -539,7 +539,7 @@
         $('.loading-wrap').show();
 
         // 發送請求獲取產品清單
-        fetch('/Bou/GetProductsByTypes', {
+        fetch('@Url.Action("GetProductsByTypes", "Bou")', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

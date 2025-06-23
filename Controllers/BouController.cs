@@ -17,7 +17,6 @@ using System.IO;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 
-
 namespace ERP6.Controllers
 {
     // 報價單
@@ -32,11 +31,11 @@ namespace ERP6.Controllers
         private readonly IWebHostEnvironment _webHostEnv;
 
         public BouController(
-            IBou10Rep bou10Rep, 
-            IBou20Rep bou20Rep, 
-            ICustomerRep cusRep, 
-            IStock10Rep stock10Rep, 
-            IUserRep userRep, 
+            IBou10Rep bou10Rep,
+            IBou20Rep bou20Rep,
+            ICustomerRep cusRep,
+            IStock10Rep stock10Rep,
+            IUserRep userRep,
             IStockTypeRep stockTypeRep,
             IWebHostEnvironment webHostEnv
         )
@@ -102,11 +101,13 @@ namespace ERP6.Controllers
         {
             ValidateData(model);
 
+            // 如果驗證失敗，返回錯誤
             if (!ModelState.IsValid)
+            {
                 return View(model);
+            }
 
             var quNo = await _bou10Rep.GetQuNoAsync();
-
             var transaction = await _bou10Rep.BeginTransactionAsync();
 
             try
@@ -153,7 +154,7 @@ namespace ERP6.Controllers
             catch (Exception e)
             {
                 await transaction.RollbackAsync();
-                ModelState.AddModelError("", e.Message);
+                ModelState.AddModelError("", $"儲存資料時發生錯誤：{e.Message}");
                 return View(model);
             }
         }
@@ -335,6 +336,7 @@ namespace ERP6.Controllers
         }
 
         // 根據產品類型陣列取得產品清單
+        [HttpPost]
         public async Task<IActionResult> GetProductsByTypes([FromBody] List<string> productTypes)
         {
             if (productTypes == null || productTypes.Count == 0)
@@ -349,21 +351,72 @@ namespace ERP6.Controllers
         // 驗證資料
         private void ValidateData(FormVM vm)
         {
-            if (string.IsNullOrEmpty(vm.Bou10.QuDate))
+            try
             {
-                ModelState.AddModelError("Bou10.QuDate", "報價日期不能為空");
+                // 驗證主表必填欄位
+                if (string.IsNullOrEmpty(vm.Bou10.QuDate))
+                    ModelState.AddModelError("Bou10.QuDate", "❌ 報價日期為必填欄位");
+
+                if (string.IsNullOrEmpty(vm.Bou10.CoNo))
+                    ModelState.AddModelError("Bou10.CoNo", "❌ 客戶編號為必填欄位");
+
+                if (string.IsNullOrEmpty(vm.Bou10.Sales))
+                    ModelState.AddModelError("Bou10.Sales", "❌ 業務人員為必填欄位");
+
+                // 處理明細資料
+                if (vm.Bou20List != null && vm.Bou20List.Count > 0)
+                {
+                    // 移除空項目並重新排序序號
+                    vm.Bou20List.RemoveAll(item => string.IsNullOrWhiteSpace(item.PartNo));
+
+                    // 清除所有 Bou20List 相關的 ModelState 錯誤
+                    ClearBou20ListModelStateErrors();
+
+                    // 重新排序序號
+                    for (int i = 0; i < vm.Bou20List.Count; i++)
+                    {
+                        vm.Bou20List[i].Serno = i + 1;
+                    }
+
+                    // 驗證剩餘項目的數量必填
+                    for (int i = 0; i < vm.Bou20List.Count; i++)
+                    {
+                        var item = vm.Bou20List[i];
+
+                        // 檢查數量是否有填寫且大於0
+                        if (item.Qty <= 0)
+                        {
+                            ModelState.AddModelError($"Bou20List[{i}].Qty", $"❌ 第 {i + 1} 行：數量為必填欄位且必須大於0");
+                        }
+                    }
+                }
+
+                // 檢查最終是否還有明細
+                if (vm.Bou20List == null || vm.Bou20List.Count == 0)
+                    ModelState.AddModelError("Bou20List", "❌ 至少需要一筆明細資料");
             }
-            if (string.IsNullOrEmpty(vm.Bou10.CoNo))
+            catch (Exception e)
             {
-                ModelState.AddModelError("Bou10.CoNo", "客戶編號不能為空");
+                throw e;
             }
-            if (string.IsNullOrEmpty(vm.Bou10.Sales))
+        }
+
+        // 清除 Bou20List 相關的 ModelState 錯誤
+        private void ClearBou20ListModelStateErrors()
+        {
+            var keysToRemove = new List<string>();
+
+            foreach (var key in ModelState.Keys)
             {
-                ModelState.AddModelError("Bou10.Sales", "業務人員不能為空");
+                if (key.StartsWith("Bou20List["))
+                {
+                    keysToRemove.Add(key);
+                }
             }
-            if (vm.Bou20List == null || vm.Bou20List.Count == 0)
+
+            foreach (var key in keysToRemove)
             {
-                ModelState.AddModelError("Bou20List", "明細不能為空");
+                ModelState.Remove(key);
             }
         }
 
@@ -447,8 +500,9 @@ namespace ERP6.Controllers
 
             return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
         }
-        
-        public async Task<BouPrintVM> GetBouPrintVM(string bouNo){
+
+        public async Task<BouPrintVM> GetBouPrintVM(string bouNo)
+        {
             var bou10 = await _bou10Rep.GetByIdAsync(bouNo);
             var bou20s = await _bou20Rep.GetByBouNoAsync(bouNo);
 
