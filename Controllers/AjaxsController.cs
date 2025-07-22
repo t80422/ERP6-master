@@ -18,8 +18,6 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
-//// iText 1.7.18
-
 namespace ERP6.Controllers
 {
     public class AjaxsController : Controller
@@ -210,23 +208,23 @@ namespace ERP6.Controllers
 
         public async Task<string> UploadFile(IFormFile file, string path)
         {
-            if (file.Length > 0 && !String.IsNullOrEmpty(path))
+            if (file != null && !string.IsNullOrEmpty(path))
             {
                 path = $"{_hostingEnviroment.WebRootPath}/{path}";
 
-                if (!System.IO.Directory.Exists(path))
+                if (!Directory.Exists(path))
                 {
-                    System.IO.Directory.CreateDirectory(path);
+                    Directory.CreateDirectory(path);
                 }
 
-                string extension = System.IO.Path.GetExtension(file.FileName);
+                string extension = Path.GetExtension(file.FileName);
                 string fileName = $"{Guid.NewGuid()}{extension}";
-                var filePath = System.IO.Path.Combine(path, fileName);
+                var filePath = Path.Combine(path, fileName);
 
                 while (System.IO.File.Exists(filePath))
                 {
                     fileName = $"{Guid.NewGuid()}{extension}";
-                    filePath = System.IO.Path.Combine(path, fileName);
+                    filePath = Path.Combine(path, fileName);
                 }
 
                 using (var stream = System.IO.File.Create(filePath))

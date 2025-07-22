@@ -196,7 +196,7 @@
                                                     <input asp-for="Bou20List[i].Amount" class="table-inp" readonly />
                                                 </td>
                                                 <td class="ta-center">
-                                                    <input asp-for="Bou20List[i].SPrice" class="table-inp" readonly />
+                                                    <input asp-for="Bou20List[i].SPrice" class="table-inp" />
                                                 </td>
                                                 <td class="ta-center">
                                                     <input asp-for="Bou20List[i].Profit" class="table-inp" readonly />
@@ -331,8 +331,8 @@
             updateTotals(); // 重新計算總計
         });
 
-        // 監聽數量、單價、折扣率的變動
-        $("table").on("input", 'input[name$=".Qty"], input[name$=".Price"], input[name$=".Discount"]', function () {
+        // 監聽數量、單價、折扣率、建議售價的變動
+        $("table").on("input", 'input[name$=".Qty"], input[name$=".Price"], input[name$=".Discount"], input[name$=".SPrice"]', function () {
             var $row = $(this).closest('tr');
             calculateAmount($row);
             calculateProfit($row);

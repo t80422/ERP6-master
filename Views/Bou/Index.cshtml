@@ -120,7 +120,7 @@
 
     // 修改
     $('.tool-btn-edit').on('click', function () {
-        var quNo = $('.data-item.active').find('.bou10').text();
+        var quNo = $('.data-item.active').find('#pk').text();
         if (quNo) {
             window.location.href = '@Url.Action("Edit")/?quNo=' + quNo;
         } else {
@@ -130,7 +130,7 @@
 
     // 刪除
     $('.tool-btn-del').on('click', async function () {
-        var quNo = $('.data-item.active').find('.bou10').text();
+        var quNo = $('.data-item.active').find('#pk').text();
 
         if (quNo) {
             if (confirm('確定要刪除嗎？')) {
