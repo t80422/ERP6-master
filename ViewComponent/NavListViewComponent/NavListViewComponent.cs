@@ -15,7 +15,7 @@ namespace ERP6.ViewComponent.NavListViewComponent
             _service = service;
         }
 
-        public IViewComponentResult InvokeAsync(string userAc)
+        public async Task<IViewComponentResult> InvokeAsync(string userAc)
         {
             var weather = _service.GetNavListData(userAc);
 
