@@ -13505,11 +13505,6 @@ button.btn-more {
 .form-input input:-moz-read-only, .form-input textarea:-moz-read-only {
   color: #B9B9B9;
 }
-.form-input input:read-only, .form-input input:disabled,
-.form-input textarea:read-only,
-.form-input textarea:disabled {
-  color: #B9B9B9;
-}
 .form-input input,
 .form-input select {
   height: 32px;
@@ -13738,7 +13733,7 @@ button.btn-more {
 }
 
 .table-width {
-  min-width: 1440px;
+/*  min-width: 1440px;*/
 }
 .table-width.w-full {
   width: 100%;

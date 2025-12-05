@@ -144,40 +144,43 @@ namespace ERP6.Controllers
             var OUT10LIST = await _context.Out10.OrderByDescending(x => x.OutNo).ToListAsync();
 
             // 所有按照區域、客戶排序的出貨單
-            vm.Out10List = await OUT10LIST.Join(CSTMLIST, x => x.CoNo, y => y.CONO, (x, y) => new Out10List
-            {
-                OutNo = x.OutNo ?? "",
-                Area_Order = y.ORDER ?? 0,
-                Area = y.AREA ?? "",
-                OutType = x.OutType ?? "",
-                OutDate = !string.IsNullOrEmpty(x.OutDate) ?
-                                        DateTime.ParseExact(x.OutDate, "yyyyMMdd", null).ToString("yyyy-MM-dd") : "",
-                Paymonth = !string.IsNullOrEmpty(x.Paymonth) ?
-                                        DateTime.ParseExact(x.Paymonth, "yyyyMM", null).ToString("yyyy-MM") : "",
-                Ntus = x.Ntus ?? "",
-                CoNo = x.CoNo ?? "",
-                CoName = _context.Cstm10.Find(x.CoNo)?.Coname,
-                Memo = x.Memo ?? "",
-                Total1 = (double)Math.Round((decimal)(x.Total1 ?? 0), 2),
-                Userid = x.Userid ?? "",
-                StockPass = x.StockPass ?? "",
-                YnClose = x.YnClose ?? "",
-                PeNo = x.PeNo ?? "",
-                KeyinDate = !string.IsNullOrEmpty(x.KeyinDate) ?
-                                        DateTime.ParseExact((x.KeyinDate).PadRight(12, '0'), "yyyyMMddHHmm", null).ToString("yyyy-MM-dd") : "",
-                YesGet = (double)Math.Round((decimal)(x.YesGet ?? 0), 2),
-                CashDis = (double)Math.Round((decimal)(x.CashDis ?? 0), 2),
-                SubTot = (double)Math.Round((decimal)(x.SubTot ?? 0), 2),
-                NotGet = (double)Math.Round((decimal)(x.NotGet ?? 0), 2),
-                Total0 = (double)Math.Round((decimal)(x.Total0 ?? 0), 2),
-                Total = (double)Math.Round((decimal)(x.Total ?? 0), 2),
-                DriveNo = x.DriveNo ?? "",
-                Discount = x.Discount ?? 0,
-                Tax = x.Tax ?? 0,
-                Kg = x.Kg ?? 0,
-                Promotion_No = x.Promotion_No ?? "",
-                Dlien = y.Dlien ?? ""
-            }).OrderByDescending(z => z.OutDate).ThenBy(x => x.Area).ToListAsync();
+            vm.Out10List = OUT10LIST.GroupJoin(CSTMLIST, x => x.CoNo, y => y.CONO, (x, y) => new { x, y })
+            .SelectMany(
+                z => z.y.DefaultIfEmpty(),
+                (z, y) => new Out10List
+                {
+                    OutNo = z.x.OutNo ?? "",
+                    Area_Order = y?.ORDER ?? 0,
+                    Area = y?.AREA ?? "",
+                    OutType = z.x.OutType ?? "",
+                    OutDate = !string.IsNullOrEmpty(z.x.OutDate) ?
+                                            DateTime.ParseExact(z.x.OutDate, "yyyyMMdd", null).ToString("yyyy-MM-dd") : "",
+                    Paymonth = !string.IsNullOrEmpty(z.x.Paymonth) ?
+                                            DateTime.ParseExact(z.x.Paymonth, "yyyyMM", null).ToString("yyyy-MM") : "",
+                    Ntus = z.x.Ntus ?? "",
+                    CoNo = z.x.CoNo ?? "",
+                    CoName = _context.Cstm10.Find(z.x.CoNo)?.Coname,
+                    Memo = z.x.Memo ?? "",
+                    Total1 = (double)Math.Round((decimal)(z.x.Total1 ?? 0), 2),
+                    Userid = z.x.Userid ?? "",
+                    StockPass = z.x.StockPass ?? "",
+                    YnClose = z.x.YnClose ?? "",
+                    PeNo = z.x.PeNo ?? "",
+                    KeyinDate = !string.IsNullOrEmpty(z.x.KeyinDate) ?
+                                            DateTime.ParseExact((z.x.KeyinDate).PadRight(12, '0'), "yyyyMMddHHmm", null).ToString("yyyy-MM-dd") : "",
+                    YesGet = (double)Math.Round((decimal)(z.x.YesGet ?? 0), 2),
+                    CashDis = (double)Math.Round((decimal)(z.x.CashDis ?? 0), 2),
+                    SubTot = (double)Math.Round((decimal)(z.x.SubTot ?? 0), 2),
+                    NotGet = (double)Math.Round((decimal)(z.x.NotGet ?? 0), 2),
+                    Total0 = (double)Math.Round((decimal)(z.x.Total0 ?? 0), 2),
+                    Total = (double)Math.Round((decimal)(z.x.Total ?? 0), 2),
+                    DriveNo = z.x.DriveNo ?? "",
+                    Discount = z.x.Discount ?? 0,
+                    Tax = z.x.Tax ?? 0,
+                    Kg = z.x.Kg ?? 0,
+                    Promotion_No = z.x.Promotion_No ?? "",
+                    Dlien = y?.Dlien ?? ""
+                }).OrderByDescending(z => z.OutDate).ThenBy(x => x.Area).ToList();
 
             // 如果有搜尋條件
             if (vm.IsSearch)

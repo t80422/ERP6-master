@@ -1,0 +1,171 @@
+﻿@{
+    Layout = "~/Views/Shared/STOLayout.cshtml";
+}
+@* @model ERP6.Models.Users *@
+
+<div class="container-inner">
+    <!-- top -->
+    <div class="top-wrap">
+        <!-- top-title -->
+        <div class="top-title">
+            <h2>配方管理-新增</h2>
+        </div>
+        <!-- top-toollist -->
+        <div class="top-toollist">
+            <ul>
+                <li>
+                    <button class="tool-btn-confirm" onclick="location.href='@Url.Action("Index")'"><span>確認</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-leave" onclick="location.href='@Url.Action("Index")'"><span>離開</span></button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="container-content">
+        <div class="container-column">
+            <div class="container-col-2">
+                <form id="form" action="Add" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="inside-wrap">
+                        <div class="form-wrap">
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger">
+                                    <div asp-validation-summary="All" class="text-danger"></div>
+                                </div>
+                            }
+                            <div class="form-group">
+                                <div class="form-row">
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label>產品名稱</label>
+                                            <input value="502231-1 耆盛關廟麵(粗)" />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label>備註</label>
+                                            <input value="測試備註" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-link">
+                                    <button type="button" id="addItem" class="link-add">
+                                        <i></i><span>新增明細</span>
+                                    </button>
+                                </div>
+                                <div class="table2-wrap pad-t20 pad-b20 pad-r30 pad-l30">
+                                    <div class="table2-title">
+                                        <div class="tabs-item">配方明細</div>
+                                    </div>
+                                    <div class="table2-overflow h-800">
+                                        <div class="table2-main">
+                                            <div class="tabs-content is-active">
+                                                <div class="table-width w-100pc">
+                                                    <table>
+                                                        <tr class="sticky">
+                                                            <th class="p-5 ta-center">
+                                                                <span>產品</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>數量</span>
+                                                            </th>
+                                                            <th class="p-5 ta-center">
+                                                                <span>單位</span>
+                                                            </th>
+                                                        </tr>
+                                                        @* @if (Model.out20List != null && Model.out20List.Count() > 0)
+                                                        {
+                                                            foreach (var out20Item in Model.out20List)
+                                                            {
+                                                                <tr>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.Serno</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <input type="checkbox" value="" readonly disabled />
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <input type="checkbox" id="star1_1" readonly disabled />
+                                                                        <label for="star1_1"></label>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.PartNo</span>
+                                                                    </td>
+                                                                    <td href="#" class="ta-center">
+                                                                        <span>@out20Item.Spec</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.Qty</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.Unit</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.TaxType</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.PPrice</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.Price</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.Discount</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.Amount</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.SPrice</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.SPrice</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.STQty</span>
+                                                                    </td>
+                                                                    <td class="ta-center">
+                                                                        <span>@out20Item.Memo</span>
+                                                                    </td>
+                                                                </tr>
+                                                            }
+                                                        } *@
+                                                        <tr>
+                                                            <td class="ta-left">
+                                                                <span>071002 中筋麵粉\22kg</span>
+                                                            </td>
+                                                            <td class="ta-center">
+                                                                <span>10</span>
+                                                            </td>
+                                                            <td class="ta-center">
+                                                                <span>袋</span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="ta-left">
+                                                                <span>0910009-1 袋子 3色關廟粗(360*235+55)</span>
+                                                            </td>
+                                                            <td class="ta-center">
+                                                                <span>1</span>
+                                                            </td>
+                                                            <td class="ta-center">
+                                                                <span>只</span>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

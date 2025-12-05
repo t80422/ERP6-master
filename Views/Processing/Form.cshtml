@@ -1,0 +1,462 @@
+﻿<form id="myForm" method="post">
+    <div class="inside-wrap">
+        <div class="inside-overflow">
+            <div class="form-wrap">
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>產品名稱</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox font-16", @readonly = "readonly" })  *@
+                                    <input value="502231-1 耆盛關廟麵(粗)" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>製造日期</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="date" value="2026-03-07" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>有效日期</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="date" value="2026-03-07" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>加工單號</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input value="202508001" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>預計生產數量</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox font-16", @readonly = "readonly" })  *@
+                                    <input type="number" value="10" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>實際生產數量</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="number" value="10" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>水電費單價</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="number" value="3.5" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>工資單價</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="number" value="8" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>總成本</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox font-16", @readonly = "readonly" })  *@
+                                    <input type="number" value="37900" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>單位成本</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="number" value="3790" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>備註</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input value="測試備註" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table2-wrap pad-t20 pad-b20 pad-r30 pad-l30">
+                    <div class="table2-title">
+                        <div class="tabs-item">配方明細</div>
+                    </div>
+                    <div class="table2-overflow h-800">
+                        <div class="table2-main">
+                            <div class="tabs-content is-active">
+                                <div class="table-width w-100pc">
+                                    <table>
+                                        <tr class="sticky">
+                                            <th class="ta-center p-2">
+                                                <span>產品</span>
+                                            </th>
+                                            <th class="ta-center p-1">
+                                                <span>每份數量</span>
+                                            </th>
+                                            <th class="ta-center p-1">
+                                                <span>領用數量</span>
+                                            </th>
+                                            <th class="ta-center p-1">
+                                                <span>單位</span>
+                                            </th>
+                                            <th class="ta-center p-1">
+                                                <span>單價</span>
+                                            </th>
+                                            <th class="ta-center p-1">
+                                                <span>金額</span>
+                                            </th>
+                                            @if (ViewBag.Type != "Index")
+                                            {
+                                                <th class="ta-center p-1">
+                                                    <span>操作</span>
+                                                </th>
+                                            }
+                                        </tr>
+                                        <tr>
+                                            <td class="ta-left">
+                                                <span>071002 中筋麵粉\22kg</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>10</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>100</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>袋</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>37,500</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>37,500</span>
+                                            </td>
+                                            @if (ViewBag.Type != "Index")
+                                            {
+                                                <td class="ta-center">
+                                                    <span><a href="javascript:void(0);"
+                                                            class="open-source-modal">連結</a></span>
+                                                </td>
+                                            }
+                                        </tr>
+                                        <tr>
+                                            <td class="ta-left">
+                                                <span>0910009-1 袋子 3色關廟粗(360*235+55)</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>10</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>100</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>袋</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>37,500</span>
+                                            </td>
+                                            <td class="ta-center">
+                                                <span>37,500</span>
+                                            </td>
+                                            @if (ViewBag.Type != "Index")
+                                            {
+                                                <td class="ta-center">
+                                                    <span><a href="javascript:void(0);"
+                                                            class="open-source-modal">連結</a></span>
+                                                </td>
+                                            }
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>外觀檢查</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox font-16", @readonly = "readonly" })  *@
+                                    <input type="checkbox" checked />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>水分檢驗</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="checkbox" checked />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>檢查重量</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="checkbox" checked />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>封口檢查</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="checkbox" checked />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>日期檢查</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="checkbox" checked />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>包裝室溫度</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox font-16", @readonly = "readonly" })  *@
+                                    <input type="number" value="30" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>包裝室濕度</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="number" value="30" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-flex f-1">
+                            <div class="form-input">
+                                <label>封口機溫度</label>
+                                <div>
+                                    @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                    <input type="number" value="30" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- 彈出視窗結構 -->
+<div id="sourceModal" class="custom-modal" style="display: none;">
+    <div class="custom-modal-overlay"></div>
+    <div class="custom-modal-container">
+        <div class="custom-modal-content">
+            <div id="sourceModalBody">
+                <!-- AJAX 載入的內容會顯示在這裡 -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 彈出視窗樣式 */
+    .custom-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+    }
+
+    .custom-modal-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .custom-modal-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .custom-modal-content {
+        position: relative;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        max-width: 1200px;
+        width: 100%;
+        max-height: 90vh;
+        overflow: hidden;
+        animation: modalFadeIn 0.3s ease-out;
+    }
+
+    @@keyframes modalFadeIn
+    {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .custom-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: #f0f0f0;
+            color: #333;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .custom-modal-close:hover {
+            background: #e0e0e0;
+            color: #000;
+        }
+
+        #sourceModalBody {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            // 開啟彈出視窗 - 使用事件委派
+            $(document).on('click', '.open-source-modal', function (e) {
+                e.preventDefault();
+                openSourceModal();
+            });
+
+            // 點擊遮罩關閉
+            $(document).on('click', '.custom-modal-overlay', function (e) {
+                e.preventDefault();
+                closeSourceModal();
+            });
+
+            // 點擊容器背景關閉（但不包括內容區域）
+            $(document).on('click', '.custom-modal-container', function (e) {
+                if (e.target === this) {
+                    closeSourceModal();
+                }
+            });
+
+            // 防止點擊內容區域時關閉
+            $(document).on('click', '.custom-modal-content', function (e) {
+                e.stopPropagation();
+            });
+
+            // ESC 鍵關閉
+            $(document).on('keydown', function (e) {
+                if (e.key === 'Escape' && $('#sourceModal').is(':visible')) {
+                    closeSourceModal();
+                }
+            });
+        });
+
+        function openSourceModal() {
+            // 使用 AJAX 載入 Source.cshtml
+            $.ajax({
+                url: '@Url.Action("Source", "Processing")',
+                type: 'GET',
+                success: function (data) {
+                    $('#sourceModalBody').html(data);
+                    $('#sourceModal').fadeIn(300);
+                    $('body').css('overflow', 'hidden'); // 防止背景滾動
+
+                    // 綁定視窗內的關閉按鈕事件
+                    bindModalCloseButtons();
+                },
+                error: function () {
+                    alert('載入失敗，請稍後再試');
+                }
+            });
+        }
+
+        function closeSourceModal() {
+            $('#sourceModal').fadeOut(300, function () {
+                $('#sourceModalBody').html('');
+            });
+            $('body').css('overflow', ''); // 恢復背景滾動
+        }
+
+        function bindModalCloseButtons() {
+            // 綁定載入內容中的確認和離開按鈕
+            $('#sourceModalBody').find('.tool-btn-confirm, .tool-btn-leave').on('click', function (e) {
+                e.preventDefault();
+                closeSourceModal();
+            });
+        }
+    </script>

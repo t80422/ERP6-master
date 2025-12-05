@@ -1,0 +1,599 @@
+﻿@* @model ERP6.ViewModels.Out.IndexViewModel *@
+@{
+    Layout = "/Views/Shared/STOLayout.cshtml";
+}
+
+<div class="container-inner">
+    <div class="top-wrap">
+        <div class="top-title">
+            <h2>加工管理</h2>
+        </div>
+
+        <div class="top-toollist">
+            <ul>
+                <li>
+                    <button class="tool-btn-first"><span>首筆</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-prev"><span>前筆</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-next"><span>次筆</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-last"><span>末筆</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-add" onclick="location.href='@Url.Action("Add")'"><span>新增</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-edit"><span>修改</span></button>
+                </li>
+                <li>
+                    <button class="tool-btn-search"><span>查詢</span></button>
+                </li>
+                <li style="display:none;">
+                    <button class="tool-btn-confirm"><span>確認</span></button>
+                </li>
+                <li style="display:none;">
+                    <button class="tool-btn-cancel"><span>取消</span></button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container-content">
+        <div class="container-column">
+            <div class="container-col-1">
+                <div class="data-wrap">
+                    <div class="data-title">
+                        <div class="f-2 ta-left">產品名稱</div>
+                        <div class="f-1 ta-left">加工日期</div>
+                    </div>
+                    <div class="data-list">
+                        @* @if (Model.Out10List != null && Model.Out10List.Count() > 0)
+                        {
+                            foreach (var outNO in Model.Out10List)
+                            {
+                                <div class="data-item">
+                                    <div class="f-1 out10 ta-left">@outNO.OutNo</div>
+                                    <div class="f-1 ta-left pl-0">@outNO.CoName</div>
+                                </div>
+                            }
+                        } *@
+                        <div class="data-item">
+                            <div class="f-2 out10 ta-left">502231-1 耆盛關廟麵(粗)</div>
+                            <div class="f-1 ta-left">2026/03/07</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-col-2 f-3">
+               @await Html.PartialAsync("Form")
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <script>
+    function clearCheckClick() {
+        $('.btn-cancel.smaill.check').off('click');
+        $('.btn-submit.smaill.check').off('click');
+    }
+
+    //初始資料
+    $(function () {
+        //先清除所有資料的綁定狀態
+        $('.data-item').each(function (i, v) {
+            $(this).removeClass('active');
+        });
+
+        let outNo = $("#OutNo").val();
+
+        if (outNo) {
+            //找出此筆資料
+            $('.data-item').each(function (i, v) {
+                if ($(v).children('.f-1.out10').text() == outNo) {
+                    $(this).addClass('active');
+
+                    return;
+                }
+            });
+
+            let el = document.querySelector('.data-item.active');
+
+            if (el) {
+
+                el.scrollIntoView(true);
+            }
+        }
+    });
+
+    // Combobox 資料帶入
+    $(function () {
+        //客戶資料
+        $('#CoNo').combobox({
+            url: "@Url.Action("AjaxCustomerForEasyUI", "Ajaxs")",
+            required: false,
+            valueField: 'id',
+            textField: 'text'
+        });
+
+        //備註資料
+        $('#Memo').combobox({
+            url: "@Url.Action("AjaxCustomerMemoForEasyUI", "Ajaxs")",
+            required: false,
+            valueField: 'id',
+            textField: 'text'
+        });
+
+        //司機人員
+        $('#DriveNo').combobox({
+            url: "@Url.Action("AjaxDriveNoForEasyUI", "Ajaxs")",
+            required: false,
+            valueField: 'id',
+            textField: 'text'
+        });
+    });
+
+    function ChangeTable(outType) {
+        var NewSticky = "";
+        if (outType == "1") {
+            NewSticky = '<th class="p-5 ta-center"><span>序號</span></th>'+
+                        '<th class="p-5 ta-center"><span>促銷</span></th>'+
+                        '<th class="p-5 ta-center"><span>狀態</span></th>'+
+                        '<th class="p-9 ta-center"><span>產品編號</span></th>'+
+                        '<th class="p-21 ta-center"><span>品名規格</span></th>'+
+                        '<th class="p-5 ta-center"><span>數量</span></th>'+
+                        '<th class="p-5 ta-center"><span>單位</span></th>'+
+                        '<th class="p-5 ta-center"><span>稅別</span></th>'+
+                        '<th class="p-5 ta-center"><span>牌價</span></th>'+
+                        '<th class="p-5 ta-center"><span>單價</span></th>'+
+                        '<th class="p-6 ta-center"><span>折扣率</span></th>'+
+                        '<th class="p-5 ta-center"><span>金額</span></th>'+
+                        '<th class="p-7 ta-center"><span>建議售價</span></th>'+
+                        '<th class="p-6 ta-center"><span>庫存</span></th>'+
+                        '<th class="p-17 ta-center"><span>備註</span></th>';
+        } else if (outType == "2") {
+            NewSticky = '<th class="p-5 ta-center"><span>序號</span></th>'+
+                        '<th class="p-5 ta-center"><span>促銷</span></th>'+
+                        '<th class="p-5 ta-center"><span>狀態</span></th>'+
+                        '<th class="p-9 ta-center"><span>產品編號</span></th>'+
+                        '<th class="p-21 ta-center"><span>品名規格</span></th>'+
+                        '<th class="p-5 ta-center"><span>破包退回</span></th>' +
+                        '<th class="p-5 ta-center"><span>過期退回</span></th>' +
+                        '<th class="p-5 ta-center"><span>良品入庫</span></th>' +
+                        '<th class="p-5 ta-center"><span>經銷退回</span></th>' +
+                        '<th class="p-5 ta-center"><span>單位</span></th>'+
+                        '<th class="p-5 ta-center"><span>稅別</span></th>'+
+                        '<th class="p-5 ta-center"><span>牌價</span></th>'+
+                        '<th class="p-5 ta-center"><span>單價</span></th>'+
+                        '<th class="p-6 ta-center"><span>折扣率</span></th>'+
+                        '<th class="p-5 ta-center"><span>金額</span></th>'+
+                        '<th class="p-17 ta-center"><span>備註</span></th>';
+        }
+        $('.tabs-content').find('.sticky').html(NewSticky);
+    }
+
+    function AddDetail(outType , data){
+        if (data != null && data.length > 0) {
+            if(outType == "2"){
+                $.each(data, function (i, v) {
+                    var IsSale = v.isSale ? 'checked' : '';
+                    var IsState = v.isState ? 'checked' : '';;
+                    $('.sticky').parent().append('<tr><td class="ta-center">' + v.serno + '</td>' +
+                        '<td class= "ta-center" > <div class="order-input-promot"> <input type="checkbox" disabled ' + IsSale + '> </div> </td >' +
+                        '<td class= "ta-center" > <div class="order-input-stat"> <input type="checkbox" disabled ' + IsState + '><label for=""></label>  </div> </td >' +
+                        '<td class= "ta-center" > ' + v.partNo + '</td >' +
+                        '<td class= "ta-center"><a href=' + "@Url.Action("Index", "Stock")/?PartNo=" + v.partNo + '>' + v.spec + '</a></td >' +
+                        '<td class= "ta-center" > ' + v.bqty + '</td >' +
+                        '<td class= "ta-center" > ' + v.eqty + '</td >' +
+                        '<td class= "ta-center" > ' + v.pqty + '</td >' +
+                        '<td class= "ta-center" > ' + v.oqty + '</td >' +
+                        '<td class= "ta-center" > ' + v.unit + '</td >' +
+                        '<td class= "ta-center" > ' + v.taxType + '</td >' +
+                        '<td class= "ta-center" > ' + v.pPrice + '</td >' +
+                        '<td class= "ta-center" > ' + v.price + '</td >' +
+                        '<td class= "ta-center" > ' + v.discount + '</td >' +
+                        '<td class= "ta-center" > ' + v.amount + '</td >' +
+                        '<td class= "ta-center" > ' + v.memo + '</td ></tr > ');
+
+                    KendoCheckBox($('.tabs-content tr:not(.sticky)').last().find('.order-input-promot').find('input[type="checkbox"]'));
+                });
+            }else if(outType == "1"){
+                $.each(data, function (i, v) {
+                    var IsSale = v.isSale ? 'checked' : '';
+                    var IsState = v.isState ? 'checked' : '';;
+                    $('.sticky').parent().append('<tr><td class="ta-center">' + v.serno + '</td>' +
+                        '<td class= "ta-center" > <div class="order-input-promot"> <input type="checkbox" disabled ' + IsSale + '> </div> </td >' +
+                        '<td class= "ta-center" > <div class="order-input-stat"> <input type="checkbox" disabled ' + IsState + '><label for=""></label>  </div> </td >' +
+                        '<td class= "ta-center" > ' + v.partNo + '</td >' +
+                        '<td class= "ta-center"><a href=' + "@Url.Action("Index", "Stock")/?PartNo=" + v.partNo + '>' + v.spec + '</a></td >' +
+                        '<td class= "ta-center" > ' + v.qty + '</td >' +
+                        '<td class= "ta-center" > ' + v.unit + '</td >' +
+                        '<td class= "ta-center" > ' + v.taxType + '</td >' +
+                        '<td class= "ta-center" > ' + v.pPrice + '</td >' +
+                        '<td class= "ta-center" > ' + v.price + '</td >' +
+                        '<td class= "ta-center" > ' + v.discount + '</td >' +
+                        '<td class= "ta-center" > ' + v.amount + '</td >' +
+                        '<td class= "ta-center" > ' + v.sPrice + '</td >' +
+                        '<td class= "ta-center" > ' + v.stQty + '</td >' +
+                        '<td class= "ta-center" > ' + v.memo + '</td ></tr > ');
+
+                    KendoCheckBox($('.tabs-content tr:not(.sticky)').last().find('.order-input-promot').find('input[type="checkbox"]'));
+                });
+            }
+        }
+    }
+
+    // 翻閱資料相關動作
+    $(function () {
+        // 找出資料
+        async function FindData(outNo) {
+            $('.loading-wrap').show();
+            await $.ajax({
+                url: "@Url.Action("Search", "Out")",
+                method: "POST",
+                data: { OutNo: outNo },
+                success: function (data) {
+                    $("#OutNo").val(data.outNo);
+                    $("#OutType").val(data.outType);
+                    $("#OutDate").val(data.outDate);
+                    $("#Paymonth").val(data.paymonth);
+                    $("#Ntus").val(data.ntus);
+                    $("#CoNo").combobox('setValue', data.coNo);
+                    $("#Memo").combobox('setText', data.memo);
+                    $("#Total1").val(data.total1);
+                    $("#Userid").val(data.userid);
+                    $("#StockPass").val(data.stockPass);
+                    $("#YnClose").val(data.ynClose);
+                    $('#PeNo').val(data.peNo)
+                    $("#KeyinDate").val(data.keyinDate);
+                    $("#YesGet").val(data.yesGet);
+                    $("#CashDis").val(data.cashDis);
+                    $("#SubTot").val(data.subTot);
+                    $("#NotGet").val(data.notGet);
+                    $("#Total0").val(data.total0);
+                    $("#Total").val(data.total);
+                    $("#DriveNo").combobox('setValue', data.driveNo);
+                    $("#Discount").val(data.discount);
+                    $("#Tax").val(data.tax);
+                    $("#Kg").val(data.kg);
+                    $("#Promotion_No").val(data.promotion_No);
+                    $('#Dlien').val(data.dlien);
+                    $('#Editid').val(data.editid);
+                    $('#Tallyid').val(data.tallyid);
+                    // 明細標題選擇
+                    ChangeTable(data.outType)
+                    //先把清單資料清空
+                    $('.sticky').nextAll('tr').empty();
+                    // 加入明細
+                    AddDetail(data.outType , data.out20List)
+                },
+                error: function (err) {
+                    alert('發生錯誤');
+                    console.log(err)
+                }
+            });
+            $('.loading-wrap').hide();
+        }
+
+        // var OUTNO = "@Model.OutNo";
+
+        if (OUTNO) {
+            FindData(OUTNO);
+        }
+
+        // 點擊單筆資料
+        $('.data-item').click(function () {
+            openReadonly();
+            FindData($(this).find('.out10').text());
+
+
+            $('.data-item').removeClass('active');
+            $(this).addClass('active');
+        })
+
+        // 首筆
+        $('.tool-btn-first').click(function () {
+            openReadonly();
+            FindData($('.data-item').first().find('.f-1.out10').text());
+
+            $('.data-item').removeClass('active');
+            $('.data-item').first().addClass('active');
+        })
+
+        // 末筆
+        $('.tool-btn-last').click(function () {
+            openReadonly();
+            FindData($('.data-item').last().find('.f-1.out10').text());
+
+            $('.data-item').removeClass('active');
+            $('.data-item').last().addClass('active');
+        })
+
+        // 下一筆
+        $('.tool-btn-next').click(function () {
+            openReadonly();
+            var Item = $('.data-item.active').length > 0 ? $('.data-item.active').next() : $('.data-item').first();
+
+            if (Item.length <= 0) {
+                alert("已沒有下一筆資料");
+                return;
+            }
+
+            FindData(Item.find('.f-1.out10').text());
+
+            $('.data-item').removeClass('active');
+            Item.addClass('active');
+        })
+
+        // 上一筆
+        $('.tool-btn-prev').click(function () {
+            openReadonly();
+            var Item = $('.data-item.active').length > 0 ? $('.data-item.active').prev() : $('.data-item').first();
+
+            if (Item.length <= 0) {
+                alert("已沒有上一筆資料");
+                return;
+            }
+
+            FindData(Item.find('.f-1.out10').text());
+
+            $('.data-item').removeClass('active');
+            Item.addClass('active');
+        })
+
+        // 關閉輸入狀態
+        function openReadonly() {
+            $('#IsSearch').val(false)
+
+            $('.top-toollist ul li').show();
+            $('.tool-btn-confirm').parent('li').hide();
+            $('.tool-btn-cancel').parent('li').hide();
+
+            $(".nottoCstm").addClass('toCstm');
+            $(".nottoCstm").removeClass('nottoCstm')
+            $("#OutType").attr('disabled',true);
+            $("#OutDate").attr('readonly', true);
+            $('#OutNo').attr('readonly', true);
+            $("#Paymonth").attr('readonly',true);
+            $("#Ntus").attr('disabled',true);
+            $("#CoNo").combobox('readonly', true);
+            $("#Memo").combobox('readonly', true);
+            $("#Total1").attr('readonly',true);
+            $("#Userid").attr('readonly',true);
+            $("#StockPass").attr('readonly',true);
+            $("#YnClose").attr('readonly',true);
+            $('#PeNo').attr('disabled',true)
+            $("#KeyinDate").attr('readonly',true);
+            $("#YesGet").attr('readonly',true);
+            $("#CashDis").attr('readonly',true);
+            $("#SubTot").attr('readonly',true);
+            $("#NotGet").attr('readonly',true);
+            $("#Total0").attr('readonly',true);
+            $("#Total").attr('readonly',true);
+            $("#DriveNo").combobox('readonly', true);
+            $("#Discount").attr('readonly',true);
+            $("#Tax").attr('readonly',true);
+            $("#Kg").attr('readonly', true);
+            $("#Promotion_No").attr('readonly', true);
+            $('#Dlien').attr('disabled', true);
+            $('#Editid').attr('readonly', true);
+        }
+
+    })
+
+    // 搜尋相關
+    $(function () {
+        // 搜尋
+        $('.tool-btn-search').click(function () {
+            $('#IsSearch').val(true);
+            $('.top-toollist ul li').hide();
+            $('.tool-btn-confirm').parent('li').show();
+            $('.tool-btn-cancel').parent('li').show();
+            clearInput();
+            clearReadonly();
+        })
+
+        // 清除條件
+        $('.btn-clean.search').click(function () {
+            //先清除所有資料的綁定狀態
+            $('.data-item').each(function (i, v) {
+                $(this).removeClass('active');
+            });
+
+            clearInput();
+        })
+
+        // 送出
+        $('.tool-btn-confirm').click(function () {
+            $('#myForm').submit()
+        })
+
+        // 取消
+        $('.tool-btn-cancel').on('click', function () {
+            $('#IsSearch').val(false)
+
+            $('.top-toollist ul li').show();
+            $('.tool-btn-confirm').parent('li').hide();
+            $('.tool-btn-cancel').parent('li').hide();
+
+            $(".nottoCstm").addClass('toCstm');
+            $(".nottoCstm").removeClass('nottoCstm')
+            $("#OutType").attr('disabled', true);
+            $("#OutDate").attr('readonly', true);
+            $('#OutNo').attr('readonly', true);
+            $("#Paymonth").attr('readonly', true);
+            $("#Ntus").attr('disabled', true);
+            $("#CoNo").combobox('readonly', true);
+            $("#Memo").combobox('readonly', true);
+            $("#Total1").attr('readonly', true);
+            $("#Userid").attr('readonly', true);
+            $("#StockPass").attr('readonly', true);
+            $("#YnClose").attr('readonly', true);
+            $("#PeNo").combobox('readonly', true);
+            $("#KeyinDate").attr('readonly', true);
+            $("#YesGet").attr('readonly', true);
+            $("#CashDis").attr('readonly', true);
+            $("#SubTot").attr('readonly', true);
+            $("#NotGet").attr('readonly', true);
+            $("#Total0").attr('readonly', true);
+            $("#Total").attr('readonly', true);
+            $("#DriveNo").combobox('readonly', true);
+            $("#Discount").attr('readonly', true);
+            $("#Tax").attr('readonly', true);
+            $("#Kg").attr('readonly', true);
+            $("#Promotion_No").attr('readonly', true);
+            $('#Dlien').attr('disabled', true);
+            $('#Editid').attr('readonly', true);
+
+        })
+
+        // 清除資料
+        function clearInput() {
+            $("#OutNo").val('');
+            $("#OutType").val('');
+            $("#OutDate").val('');
+            $("#Paymonth").val('');
+            $("#Ntus").val('');
+            $("#CoNo").combobox('setValue', '');
+            $("#Memo").combobox('setValue', '');
+            $("#Total1").val('');
+            $("#Userid").val('');
+            $("#StockPass").val('');
+            $("#YnClose").val('');
+            $("#PeNo").val('');
+            $("#KeyinDate").val('');
+            $("#YesGet").val('');
+            $("#CashDis").val('');
+            $("#SubTot").val('');
+            $("#NotGet").val('');
+            $("#Total0").val('');
+            $("#Total").val('');
+            $("#DriveNo").combobox('setValue', '');
+            $("#Discount").val('');
+            $("#Tax").val('');
+            $("#Kg").val('');
+            $("#Promotion_No").val('');
+            $('.sticky').nextAll('tr').empty();
+            $('#Dlien').val('');
+            $('#Editid').val('');
+        }
+
+        // 開啟輸入狀態
+        function clearReadonly() {
+            $(".toCstm").addClass('nottoCstm');
+            $(".toCstm").removeClass('toCstm')
+            $("#OutType").removeAttr('disabled');
+            $("#OutDate").removeAttr('readonly');
+            $('#OutNo').removeAttr('readonly');
+            $("#Paymonth").removeAttr('readonly');
+            $("#Ntus").removeAttr('disabled');
+            $("#CoNo").combobox('readonly', false);
+            $("#Memo").combobox('readonly', false);
+            $("#Total1").removeAttr('readonly');
+            $("#Userid").removeAttr('readonly');
+            $("#StockPass").removeAttr('readonly');
+            $("#YnClose").removeAttr('readonly');
+            $("#PeNo").removeAttr('disabled');
+            $("#KeyinDate").removeAttr('readonly');
+            $("#YesGet").removeAttr('readonly');
+            $("#CashDis").removeAttr('readonly');
+            $("#SubTot").removeAttr('readonly');
+            $("#NotGet").removeAttr('readonly');
+            $("#Total0").removeAttr('readonly');
+            $("#Total").removeAttr('readonly');
+            $("#DriveNo").combobox('readonly', false);
+            $("#Discount").removeAttr('readonly');
+            $("#Tax").removeAttr('readonly');
+            $("#Kg").removeAttr('readonly');
+            $("#Promotion_No").removeAttr('readonly');
+            $('#Dlien').removeAttr('disabled');
+            $('#Editid').removeAttr('readonly');
+        }
+
+    })
+
+    // 連結前往
+    $(function () {
+        // 新增
+        $('.tool-btn-add').click(function () {
+            window.location.href='@Url.Action("Add", "Out")';
+        })
+
+        // 編輯
+        $('.tool-btn-edit').click(function () {
+            var outNo = $('#OutNo').val()
+            if (!outNo) {
+                alert("找不到編輯資料!");
+            } else {
+                window.location.href = "@Url.Action("Edit", "Out")/?OutNo=" + outNo;
+            }
+        })
+
+        // 刪除
+        $('.tool-btn-del').on('click', function () {
+            clearCheckClick();
+
+            let outNo = $("#OutNo").val()
+            if (!outNo) {
+                alert("找不到編輯資料!");
+                return;
+            }
+
+            $(".popup-wrap.check").addClass("is-active");
+            $(".popup-overlay").addClass("is-active");
+
+            //取消
+            $('.btn-cancel.small.check').on('click', function () {
+                $(".popup-wrap.check").removeClass("is-active");
+                $(".popup-overlay").removeClass("is-active");
+            });
+
+            //確定
+            $('.btn-submit.small.check').on('click', function () {
+                window.location.href = '@Url.Action("Delete", "Out")' + "?OutNo=" + outNo;
+            });
+        });
+
+        $('.toCstm').click(function () {
+            var cono = $('input[name="CoNo"]').val()
+            if (cono) {
+                window.open("@Url.Action("Index", "Customer")" + "?CoNo=" + cono + "&Back=true&IsSearch=true")
+            }
+        })
+
+        // 相關資料
+        $('.tool-btn-material').on('click', function () {
+            window.location.href='@Url.Action("Index", "OutDetail")';
+        })
+
+        // 列印
+        $('.tool-btn-print').on('click', function () {
+            var outNo = $('#OutNo').val()
+
+            if (!outNo) {
+                alert("找不到編輯資料!");
+                return;
+            }
+            var url='@Url.Action("Print", "Out")'+"?orderNo="+outNo;
+
+            window.open(url,'_blank');
+        })
+
+        // 匯出
+        $('.tool-btn-export').on('click',function(){
+            var outNo=$('#OutNo').val()
+
+            if(!outNo){
+                alert("請選擇對象");
+                return;
+            }
+
+            window.location.href='@Url.Action("Export")'+"?outNo="+outNo;
+
+            $('.loading-wrap').hide();
+        })
+    })
+</script> *@

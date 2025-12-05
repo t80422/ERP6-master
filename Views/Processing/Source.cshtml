@@ -1,0 +1,203 @@
+﻿<style>
+    /* 自定義 Tooltip 樣式 */
+    .has-tooltip {
+        position: relative;
+        cursor: help;
+    }
+
+    .has-tooltip:hover {
+        background-color: #f0f8ff;
+    }
+
+    .custom-tooltip {
+        visibility: hidden;
+        opacity: 0;
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-5px);
+        background-color: #333;
+        color: #fff;
+        padding: 10px 15px;
+        border-radius: 6px;
+        font-size: 14px;
+        white-space: nowrap;
+        z-index: 1000;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        pointer-events: none;
+        margin-bottom: 8px;
+    }
+
+    /* 箭頭 */
+    .custom-tooltip::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 6px solid transparent;
+        border-top-color: #333;
+    }
+
+    /* 懸浮時顯示 */
+    .has-tooltip:hover .custom-tooltip {
+        visibility: visible;
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+</style>
+
+<!-- top -->
+<div class="top-wrap">
+    <!-- top-title -->
+    <div class="top-title">
+        <h2>原料來源</h2>
+    </div>
+    <!-- top-toollist -->
+    <div class="top-toollist">
+        <ul>
+            <li>
+                <button class="tool-btn-confirm"><span>確認</span></button>
+            </li>
+            <li>
+                <button class="tool-btn-leave"><span>離開</span></button>
+            </li>
+        </ul>
+    </div>
+</div>
+<!-- content -->
+<div class="container-content">
+    <div class="container-column">
+        <div class="container-col-2">
+            <form id="myForm" method="post">
+                <div class="inside-wrap">
+                    <div class="inside-overflow">
+                        <div class="form-wrap">
+                            <div class="form-group">
+                                <div class="form-row">
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label>產品名稱</label>
+                                            <div>
+                                                @* @Html.TextBoxFor(x => x.CoNo, new { @class = "easyui-combobox font-16", @readonly = "readonly" })  *@
+                                                <input value="071002 中筋麵粉\22kg" readonly />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label>需求數量</label>
+                                            <div>
+                                                @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                                <input type="number" value="100" readonly />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-flex f-1">
+                                        <div class="form-input">
+                                            <label>已選數量</label>
+                                            <div>
+                                                @* @Html.TextBoxFor(x => x.KeyinDate, new { @readonly = "readonly", type = "date" }) *@
+                                                <input type="number" value="21" readonly />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table2-wrap pad-t20 pad-b20 pad-r30 pad-l30">
+                                <div class="table2-title">
+                                    <div class="tabs-item">進貨單選擇</div>
+                                </div>
+                                <div class="table2-overflow h-800">
+                                    <div class="table2-main">
+                                        <div class="tabs-content is-active">
+                                            <div class="table-width w-100pc">
+                                                <table>
+                                                    <!-- header -->
+                                                    <tr class="sticky">
+                                                        <th class="ta-center p-2">
+                                                            <span>進貨單號</span>
+                                                        </th>
+                                                        <th class="ta-center p-1">
+                                                            <span>進貨日期</span>
+                                                        </th>
+                                                        <th class="ta-center p-1">
+                                                            <span>有效日期</span>
+                                                        </th>
+                                                        <th class="ta-center p-1">
+                                                            <span>剩餘庫存量</span>
+                                                        </th>
+                                                        <th class="ta-center p-1">
+                                                            <span>選擇數量</span>
+                                                        </th>
+                                                        <th class="ta-center p-1">
+                                                            <span>單位</span>
+                                                        </th>
+                                                        <th class="ta-center p-1">
+                                                            <span>單價</span>
+                                                        </th>
+                                                    </tr>
+                                                    <!-- data -->
+                                                    <tr>
+                                                        <td class="ta-left">
+                                                            <span>202508001</span>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>2025-08-01</span>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>2025-08-31</span>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>100</span>
+                                                        </td>
+                                                        <td class="ta-center has-tooltip">
+                                                            <input type="number" value="10" />
+                                                            <div class="custom-tooltip ">這是進貨單選擇的數量，會自動運算"已選數量"</div>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>袋</span>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>300</span>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="ta-left">
+                                                            <span>202508002</span>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>2025-08-02</span>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>2025-08-31</span>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>10</span>
+                                                        </td>
+                                                        <td class="ta-center has-tooltip">
+                                                            <input type="number" value="1" />
+                                                            <div class="custom-tooltip">這是進貨單選擇的數量，會自動運算"已選數量"</div>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>箱</span>
+                                                        </td>
+                                                        <td class="ta-center">
+                                                            <span>200</span>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
