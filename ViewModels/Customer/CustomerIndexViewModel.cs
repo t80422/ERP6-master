@@ -46,6 +46,7 @@ namespace ERP6.ViewModels.Customer
         public string DriveNo { get; set; }
         public bool IsSearch { get; set; }
         public string ParentId { get; set; }
+        public bool IsCooperating { get; set; }
         public List<CSTMList> customerList { get; set; }
 
         #region 子公司相關欄位

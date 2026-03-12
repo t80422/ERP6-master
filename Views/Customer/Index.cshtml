@@ -1,4 +1,4 @@
-﻿@model ERP6.ViewModels.Customer.CustomerVM
+@model ERP6.ViewModels.Customer.CustomerVM
 @{
     Layout = "~/Views/Shared/STOLayout.cshtml";
 }
@@ -334,6 +334,8 @@
                             var id = keyToId(key);
                             if (key == "parentId") {
                                 $('#' + id).combobox('setValue', data[key])
+                            } else if (key == "isCooperating") {
+                                $('#' + id).prop('checked', data[key]);
                             } else {
                                 $('#' + id).val(data[key]);
                             }

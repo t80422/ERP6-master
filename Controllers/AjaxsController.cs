@@ -1,4 +1,4 @@
-﻿using ERP6.Models;
+using ERP6.Models;
 using ERP6.ViewModels.Ajax;
 using ERP6.ViewModels.OGet;
 using iText.Html2pdf;
@@ -439,7 +439,8 @@ namespace ERP6.Controllers
                 PriceType = x.PriceType,
                 DriveNo = x.DriveNo,
                 ParentId = x.ParentId ?? "",
-                OldCoNo = x.CoNo
+                OldCoNo = x.CoNo,
+                IsCooperating = x.IsCooperating
             }).FirstOrDefault();
 
             if (data == null)
@@ -997,7 +998,8 @@ namespace ERP6.Controllers
 
                 if (STOCK.id == "200591")
                 {
-                };
+                }
+                ;
 
                 re.Add("id", STOCK.id);
                 re.Add("text", STOCK.text);

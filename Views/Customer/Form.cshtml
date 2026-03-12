@@ -1,4 +1,4 @@
-﻿@model ERP6.ViewModels.Customer.CustomerVM
+@model ERP6.ViewModels.Customer.CustomerVM
 
 <form id="Form" method="post">
     <div class="inside-wrap">
@@ -164,7 +164,7 @@
                         <div class="form-flex f-s">
                             <div class="form-input">
                                 <label><a href="@Url.Action("Area")">區域類別*</a></label>
-                                @Html.DropDownListFor(x => x.Cstm10.AreaNo, Model.AreaList, "請選擇", new { @class = "form-control", @required = "required" })
+                                @Html.DropDownListFor(x => x.Cstm10.AreaNo, Model.AreaList, "請選擇", new { @class = "form-control"})
                             </div>
                         </div>
                     </div>
@@ -204,6 +204,15 @@
                             <div class="form-input">
                                 @Html.LabelFor(x => x.Cstm10.Ntus, "計價幣別")
                                 @Html.DropDownListFor(x => x.Cstm10.Ntus, Model.NtusList, "請選擇")
+                            </div>
+                        </div>
+
+                        <div class="form-flex f-s">
+                            <div class="form-input">
+                                @Html.LabelFor(x => x.Cstm10.IsCooperating, "是否合作")
+                                <div style="padding-top: 10px;">
+                                    @Html.CheckBoxFor(x => x.Cstm10.IsCooperating)
+                                </div>
                             </div>
                         </div>
                     </div>

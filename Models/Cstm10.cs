@@ -1,7 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-
 // Code scaffolded by EF Core assumes nullable reference types (NRTs) are not used or disabled.
 // If you have enabled NRTs for your project, then un-comment the following line:
 // #nullable disable
@@ -21,13 +17,8 @@ namespace ERP6.Models
         public string Sales { get; set; }
         public string Memo { get; set; }
         public string TaxType { get; set; }
-
-        [RegularExpression(@"^[\d-]{8,14}$", ErrorMessage = "電話格式不正確")]
         public string Tel1 { get; set; }
-
-        [RegularExpression(@"^[\d-]{8,14}$", ErrorMessage = "電話格式不正確")]
         public string Tel2 { get; set; }
-
         public string Uniform { get; set; }
         public string Compaddr { get; set; }
         public string Sendaddr { get; set; }
@@ -49,14 +40,12 @@ namespace ERP6.Models
         public int? ChehkDay { get; set; }
         public string Ntus { get; set; }
         public double? Taxrate { get; set; }
-
-        [RegularExpression(@"^[\d-]{8,14}$", ErrorMessage = "電話格式不正確")]
         public string Mobile { get; set; }
-
         public double? Discount { get; set; }
         public string CusType { get; set; }
         public string PriceType { get; set; }
         public string DriveNo { get; set; }
         public string ParentId { get; set; }
+        public bool IsCooperating { get; set; }
     }
 }
